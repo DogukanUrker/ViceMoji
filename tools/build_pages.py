@@ -5,6 +5,7 @@
   site/avatars/<id>/thumb_cutout.webp   small cut-out head for the grid
   site/avatars/<id>/og.jpg              share image for /<id>
   site/<id>.html                        the landing page with that avatar's title and share tags
+  site/sitemap.xml, site/robots.txt     every page, for search engines
 
     python tools/build_pages.py /path/to/Inter-variable.ttf [ids...]
 
@@ -79,3 +80,13 @@ for a in data['avatars']:
     d = os.path.join(SITE, 'avatars', a['id'])
     thumbs(a, d); og(a, d); page(a, shell)
     print(a['id'], 'ok')
+
+# sitemap and robots, so search engines find every avatar page
+if not ONLY:
+    import datetime
+    day = datetime.date.today().isoformat()
+    urls = [URL + '/'] + [f"{URL}/{a['id']}" for a in data['avatars']] + [URL + '/wallpaper', URL + '/generator']
+    xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{u}</loc><lastmod>{day}</lastmod></url>\n' for u in urls) + '</urlset>\n'
+    open(os.path.join(SITE, 'sitemap.xml'), 'w', encoding='utf8').write(xml)
+    open(os.path.join(SITE, 'robots.txt'), 'w', encoding='utf8').write(f'User-agent: *\nAllow: /\n\nSitemap: {URL}/sitemap.xml\n')
+    print('sitemap.xml', len(urls), 'urls')
