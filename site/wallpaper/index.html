@@ -55,6 +55,7 @@ h3 button { border: 0; background: none; color: #cfcfcf; font-size: 13px; font-w
 .row { display: flex; align-items: center; gap: 10px; color: #cfcfcf; font-size: 13.5px; margin-top: 10px; }
 .row[hidden] { display: none; }
 .row input[type=range] { flex: 1; accent-color: #fff; }
+.row button { border: 0; background: var(--chip); font-weight: 700; font-size: 13.5px; padding: 8px 14px; border-radius: 999px; cursor: pointer; }
 .row output { min-width: 34px; text-align: right; color: var(--dim); font-variant-numeric: tabular-nums; }
 .sw { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
 .sw[hidden] { display: none; }
@@ -90,6 +91,7 @@ footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line);
     <h3>layout</h3>
     <div class="seg" id="layout"></div>
     <div class="row" id="r-cols"><span>columns</span><input type="range" id="cols" min="2" max="8" step="1" value="3"><output id="cols-o">3</output></div>
+    <div class="row" id="r-mix"><button type="button" id="mix">shuffle the order</button></div>
     <div class="row" id="r-size"><span>head size</span><input type="range" id="scale" min="50" max="140" step="1" value="100"><output id="scale-o">100</output></div>
     <div class="row" id="r-clock"><label><input type="checkbox" id="clockbox" checked> keep the top free for the lock screen clock</label></div>
     <h3 id="h-bg">background</h3>
@@ -110,7 +112,7 @@ const $ = (id) => document.getElementById(id);
 const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
 const LAYOUTS = [['bands', 'bands'], ['crew', 'crew'], ['tiles', 'tiles'], ['pattern', 'pattern']];
 const SIZES = [['phone', 1290, 2796, 'phone'], ['tall', 1440, 3200, 'tall phone'], ['desk', 2560, 1440, 'desktop'], ['4k', 3840, 2160, '4k']];
-const S = { sel: ['jason', 'lucia'], layout: 'bands', size: 'phone', cols: 3, scale: 100, clock: true, bg: null };
+const S = { sel: ['jason', 'lucia'], layout: 'bands', size: 'phone', cols: 3, scale: 100, clock: true, bg: null, seed: 7 };
 const cv = $('cv'), g = cv.getContext('2d'), heads = new Map();
 
 // a cut-out head and the box its pixels really fill, so heads can sit close together
@@ -133,6 +135,8 @@ function put(h, cx, cy, bw, bh) {
   g.drawImage(h.im, h.x, h.y, h.w, h.h, cx - w / 2, cy - hh / 2, w, hh); return k;
 }
 
+// small seeded random, so the same mix comes back until you shuffle
+const rng = (seed) => () => { seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 let A = [], byId = {}, job = 0;
 async function draw() {
   const mine = ++job, [, W, H] = SIZES.find((s) => s[0] === S.size), list = S.sel.map((id) => byId[id]), n = list.length, tall = H > W, z = S.scale / 100;
@@ -169,9 +173,20 @@ async function draw() {
       put(hs[i], c * t + t / 2, y0 + r * t + t / 2, t * 0.8 * z, t * 0.8 * z);
     }
   } else {
-    // pattern: small heads in shifted rows on one colour
-    const cols = S.cols, t = W / cols, rows = Math.ceil(H / t) + 1; let k = 0;
-    for (let r = 0; r < rows; r++) for (let c = -1; c <= cols; c++) put(hs[k++ % n], c * t + t / 2 + (r % 2 ? t / 2 : 0), r * t + t * 0.2, t * 0.62 * z, t * 0.62 * z);
+    // pattern: small heads in shifted rows on one colour, in a mixed order.
+    // a head is never next to itself, and never right above itself two rows up, as long as enough are picked
+    const cols = S.cols, t = W / cols, rows = Math.ceil(H / t) + 1, w = cols + 2, cell = [], used = new Array(n).fill(0), rnd = rng(S.seed);
+    for (let r = 0; r < rows; r++) for (let c = 0; c < w; c++) {
+      const at = (rr, cc) => (rr >= 0 && cc >= 0 && cc < w ? cell[rr * w + cc] : -1), odd = r % 2;
+      const near = [at(r, c - 1), at(r - 1, odd ? c : c - 1), at(r - 1, odd ? c + 1 : c), at(r - 2, c), at(r - 1, odd ? c - 1 : c + 1), at(r, c - 2)];
+      let ok = [];
+      for (let k = near.length; k >= 0 && !ok.length; k--) { const no = new Set(near.slice(0, k)); ok = hs.map((_, i) => i).filter((i) => !no.has(i)); }
+      // prefer the ones used least so far, so everyone shows up about as often
+      const low = Math.min(...ok.map((i) => used[i])), wt = ok.map((i) => 1 / (1 + used[i] - low) ** 2); let x = rnd() * wt.reduce((a, b) => a + b, 0), pick = ok[ok.length - 1];
+      for (let i = 0; i < ok.length; i++) { x -= wt[i]; if (x <= 0) { pick = ok[i]; break; } }
+      cell.push(pick); used[pick]++;
+      put(hs[pick], (c - 1) * t + t / 2 + (odd ? t / 2 : 0), r * t + t * 0.2, t * 0.62 * z, t * 0.62 * z);
+    }
   }
   $('note').textContent = `${W} × ${H} px. the heads come from 1024 px pictures, so one very big head gets a little soft.`;
 }
@@ -183,6 +198,7 @@ function ui() {
   [...$('size').children].forEach((b) => b.classList.toggle('on', b.dataset.v === S.size));
   [...$('picks').children].forEach((b) => { const i = S.sel.indexOf(b.dataset.id); b.classList.toggle('on', i >= 0); b.querySelector('b').textContent = i + 1; });
   $('count').textContent = S.sel.length ? `avatars · ${S.sel.length} picked, in this order` : 'avatars · pick at least one';
+  $('r-mix').hidden = S.layout !== 'pattern';
   $('r-cols').hidden = !grid; $('cols-o').textContent = S.cols; $('scale-o').textContent = S.scale;
   $('r-clock').hidden = !tall || S.layout === 'tiles' || S.layout === 'pattern';
   $('h-bg').hidden = $('bg').hidden = !flatBg;
@@ -199,6 +215,7 @@ $('dl').onclick = async () => { const b = await blob(), u = URL.createObjectURL(
 const canShare = (() => { try { return !!navigator.canShare && navigator.canShare({ files: [new File([new Blob(['x'], { type: 'image/png' })], 'a.png', { type: 'image/png' })] }); } catch { return false; } })();
 $('share').hidden = !canShare;
 $('share').onclick = async () => { try { const b = await blob(); await navigator.share({ files: [new File([b], fileName(), { type: 'image/png' })] }); } catch {} };
+$('mix').onclick = () => { S.seed = (Math.random() * 1e9) | 0; redraw(); };
 $('cols').oninput = (e) => { S.cols = +e.target.value; ui(); };
 $('scale').oninput = (e) => { S.scale = +e.target.value; ui(); };
 $('clockbox').onchange = (e) => { S.clock = e.target.checked; ui(); };
