@@ -16,7 +16,7 @@ if (fs.existsSync(path.join(HERE, '.env'))) for (const l of fs.readFileSync(path
 const PORT = +(ENV.PORT || 1124), HOST = ENV.HOST || '0.0.0.0', REFS_N = +(ENV.VICEMOJI_REFS || 2), PY = ENV.VICEMOJI_PYTHON || 'python3';
 
 // style images: the official avatars. pick the ones that share the most features with the request
-const TAGS = { stefanie: ['f', 'glasses', 'curls'], kenton: ['m', 'hat', 'glasses', 'beard', 'locs', 'smoke'], roxy: ['f', 'curls', 'tongue'], baeluxe: ['f', 'braids', 'teeth', 'makeup'], unnamed: ['m', 'glasses', 'beard', 'teeth'], andy: ['f', 'glasses', 'braids'], mia: ['f', 'bob'], donnie: ['m', 'hat', 'teeth', 'braids'], cal: ['m', 'hat', 'glasses', 'smoke', 'beard'], brian: ['m', 'glasses', 'beard', 'smoke'], vicki: ['f', 'makeup', 'buns'], lucia: ['f', 'pony'], jason: ['m', 'hat', 'beard'] };
+const TAGS = { stefanie: ['f', 'glasses', 'curls'], kenton: ['m', 'hat', 'glasses', 'beard', 'locs', 'smoke'], roxy: ['f', 'curls', 'tongue'], baeluxe: ['f', 'braids', 'teeth', 'makeup'], nate: ['m', 'glasses', 'beard', 'teeth'], andy: ['f', 'glasses', 'braids'], mia: ['f', 'bob'], donnie: ['m', 'hat', 'teeth', 'braids'], cal: ['m', 'hat', 'glasses', 'smoke', 'beard'], brian: ['m', 'glasses', 'beard', 'smoke'], vicki: ['f', 'makeup', 'buns'], lucia: ['f', 'pony'], jason: ['m', 'hat', 'beard'] };
 function pickRefs(cfg) {
   const w = cfg.wear ?? {}, want = new Set(), hs = cfg.hair?.style ?? '';
   if (w.hat?.style && w.hat.style !== 'none') want.add('hat');

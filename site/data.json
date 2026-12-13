@@ -157,10 +157,10 @@
    "upscale_by": "fan"
   },
   {
-   "id": "unnamed",
-   "label": "unnamed (blond, aviators)",
+   "id": "nate",
+   "label": "Nate",
    "texture": null,
-   "note": "name not known yet. open an issue if you know it",
+   "note": "name from a player",
    "bg": "#96d8e1",
    "files": {
     "square": "square.png",
