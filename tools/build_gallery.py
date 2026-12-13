@@ -5,7 +5,7 @@
     python tools/build_gallery.py            # all
     python tools/build_gallery.py andy cal   # only these
 
-per avatar it reads original.* (or upscaled.png when there is one) and writes
+per avatar it reads the upscale (upscale.jpg or upscale.png) and writes
 square.png, circle.png, cutout.png (1024 px), vector.svg and vector_cutout.svg,
 then updates the colour and svg sizes in site/data.json.
 """
@@ -102,7 +102,7 @@ def main():
     for a in data['avatars']:
         if only and a['id'] not in only: continue
         d = os.path.join(SITE, 'avatars', a['id'])
-        src = os.path.join(d, 'upscaled.png') if os.path.exists(os.path.join(d, 'upscaled.png')) else os.path.join(d, a['files']['original'])
+        src = os.path.join(d, a['files']['upscale'])
         im = crop_circle(Image.open(src).convert('RGB')).resize((1024, 1024), Image.LANCZOS)
         col = bg_colour(im); a['bg'] = '#%02x%02x%02x' % col
         cut = cutout(im, col, TINT.get(a['id'], ()), SHRINK.get(a['id'], 0))

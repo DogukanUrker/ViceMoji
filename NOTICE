@@ -11,9 +11,9 @@ They are shown here as fan content. This project is not affiliated with or
 endorsed by Rockstar Games or Take-Two.
 
 Picture sources:
-- 1000 px avatars: fan upscales posted on X by @SourceVI
+- upscale.jpg (1000 px avatars): fan upscales posted on X by @SourceVI
   https://x.com/SourceVI/status/2131827980569583641
-- 128 px game textures (contact_*): extracted from the game files by
+- original.png and site/contacts (128 px game textures): extracted from the game files by
   GTA VI Explorer, https://six.mics.dev/phone-pictures
 - cutouts, flat squares, circles and svg tracings: made with tools/build_gallery.py
 

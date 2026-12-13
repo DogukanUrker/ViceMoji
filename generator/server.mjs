@@ -28,7 +28,7 @@ function pickRefs(cfg) {
   if (cfg.makeup?.shadow?.style && cfg.makeup.shadow.style !== 'none') want.add('makeup').add('f');
   if (/curls|waves|afro/.test(hs)) want.add('curls'); if (/raid/.test(hs)) want.add('braids'); if (/locs|twists/.test(hs)) want.add('locs');
   if (/bob|fringe|long/.test(hs)) want.add('bob'); if (/pony|bun$/.test(hs)) want.add('pony'); if (hs === 'buns') want.add('buns');
-  return Object.entries(TAGS).map(([n, t]) => [n, t.filter((x) => want.has(x)).length + Math.random() * 0.9]).sort((a, b) => b[1] - a[1]).slice(0, REFS_N).map(([n]) => path.join(SITE, 'avatars', n, 'original.jpg'));
+  return Object.entries(TAGS).map(([n, t]) => [n, t.filter((x) => want.has(x)).length + Math.random() * 0.9]).sort((a, b) => b[1] - a[1]).slice(0, REFS_N).map(([n]) => path.join(SITE, 'avatars', n, 'upscale.jpg'));
 }
 const gpuBusy = () => { try { return +execSync('nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits').toString().trim().split('\n')[0] > +(ENV.VICEMOJI_GPU_FREE_BELOW || 1500); } catch { return false; } };
 const run = (cmd, args, env) => new Promise((res) => { const p = spawn(cmd, args, { env: { ...ENV, ...env } }); let log = ''; p.stdout.on('data', (d) => (log += d)); p.stderr.on('data', (d) => (log += d)); p.on('error', (e) => res({ code: 1, log: String(e) })); p.on('close', (code) => res({ code, log })); });

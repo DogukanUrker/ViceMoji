@@ -30,14 +30,16 @@ avatars = sorted(json.load(open(os.path.join(SITE, 'data.json'), encoding='utf8'
 order = [a['id'] for a in avatars]
 W, H = 1200, 630
 og = Image.new('RGB', (W, H), (0, 0, 0)); dr = ImageDraw.Draw(og)
-D, STEP, RING = 206, 170, 7
+D, RING, MARGIN = 192, 7, 26
 half = (len(order) + 1) // 2
-for ids, cy in ((order[:half], 96), (order[half:], 270)):
-    x = (W - (D + (len(ids) - 1) * STEP)) // 2
-    for a in ids:
+for ids, cy in ((order[:half], 110), (order[half:], 284)):
+    # every circle fully inside the picture. drawn right to left, so the first one of a row lies on top
+    step = (W - 2 * MARGIN - D) / (len(ids) - 1)
+    for i in reversed(range(len(ids))):
+        x = round(MARGIN + i * step)
         dr.ellipse((x - RING, cy - D // 2 - RING, x + D + RING, cy + D // 2 + RING), fill=(0, 0, 0))
-        im = Image.open(os.path.join(SITE, 'avatars', a, 'circle.png')).convert('RGBA').resize((D, D), Image.LANCZOS)
-        og.paste(im, (x, cy - D // 2), im); x += STEP
+        im = Image.open(os.path.join(SITE, 'avatars', ids[i], 'circle.png')).convert('RGBA').resize((D, D), Image.LANCZOS)
+        og.paste(im, (x, cy - D // 2), im)
 f = font(176, 900); x = 52; base = 574
 for ch in 'vicemoji':
     dr.text((x, base), ch, font=f, fill=(255, 255, 255), anchor='ls'); x += f.getlength(ch) - 7
