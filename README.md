@@ -2,7 +2,7 @@
 
 the memoji-style contact avatars from GTA VI's in-game phone, in every format.
 
-**site:** https://vicemoji.vercel.app
+**site:** https://vicemoji.dogukanurker.com
 
 ![the avatars](site/og.png)
 
