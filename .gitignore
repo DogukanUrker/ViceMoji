@@ -1,0 +1,8 @@
+node_modules/
+generator/.env
+generator/out/
+generator/models
+generator/models/
+__pycache__/
+.DS_Store
+.vercel

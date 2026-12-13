@@ -1,0 +1,439 @@
+{
+ "avatars": [
+  {
+   "id": "jason",
+   "label": "Jason",
+   "texture": "contact_jason_b",
+   "note": "",
+   "bg": "#aebde1",
+   "source": "fan upscale posted on x by @SourceVI (1000 px)",
+   "size": [
+    1000,
+    1000
+   ],
+   "upscaled": false,
+   "files": {
+    "original": "original.jpg",
+    "square": "square.png",
+    "circle": "circle.png",
+    "cutout": "cutout.png",
+    "svg": "vector.svg",
+    "svg_cutout": "vector_cutout.svg",
+    "game_128": "game_128.png"
+   },
+   "svg_kb": 313,
+   "svg_cutout_kb": 317
+  },
+  {
+   "id": "lucia",
+   "label": "Lucia",
+   "texture": "contact_lucia_b",
+   "note": "",
+   "bg": "#fc9cbf",
+   "source": "fan upscale posted on x by @SourceVI (1000 px)",
+   "size": [
+    1000,
+    1000
+   ],
+   "upscaled": false,
+   "files": {
+    "original": "original.jpg",
+    "square": "square.png",
+    "circle": "circle.png",
+    "cutout": "cutout.png",
+    "svg": "vector.svg",
+    "svg_cutout": "vector_cutout.svg",
+    "game_128": "game_128.png"
+   },
+   "svg_kb": 518,
+   "svg_cutout_kb": 519
+  },
+  {
+   "id": "vicki",
+   "label": "Vicki",
+   "texture": "contact_vicki_b",
+   "note": "",
+   "bg": "#fd9cfc",
+   "source": "fan upscale posted on x by @SourceVI (1000 px)",
+   "size": [
+    1000,
+    1000
+   ],
+   "upscaled": false,
+   "files": {
+    "original": "original.jpg",
+    "square": "square.png",
+    "circle": "circle.png",
+    "cutout": "cutout.png",
+    "svg": "vector.svg",
+    "svg_cutout": "vector_cutout.svg",
+    "game_128": "game_128.png"
+   },
+   "svg_kb": 826,
+   "svg_cutout_kb": 828
+  },
+  {
+   "id": "brian",
+   "label": "Brian",
+   "texture": "contact_brian_b",
+   "note": "",
+   "bg": "#bde8f1",
+   "source": "fan upscale posted on x by @SourceVI (1000 px)",
+   "size": [
+    1000,
+    1000
+   ],
+   "upscaled": false,
+   "files": {
+    "original": "original.jpg",
+    "square": "square.png",
+    "circle": "circle.png",
+    "cutout": "cutout.png",
+    "svg": "vector.svg",
+    "svg_cutout": "vector_cutout.svg",
+    "game_128": "game_128.png"
+   },
+   "svg_kb": 801,
+   "svg_cutout_kb": 783
+  },
+  {
+   "id": "cal",
+   "label": "Cal",
+   "texture": null,
+   "note": "matched by look to the wiki portrait (yellow backwards cap, glasses, goatee)",
+   "bg": "#b399c3",
+   "source": "fan upscale posted on x by @SourceVI (1000 px)",
+   "size": [
+    1000,
+    1000
+   ],
+   "upscaled": false,
+   "files": {
+    "original": "original.jpg",
+    "square": "square.png",
+    "circle": "circle.png",
+    "cutout": "cutout.png",
+    "svg": "vector.svg",
+    "svg_cutout": "vector_cutout.svg"
+   },
+   "svg_kb": 358,
+   "svg_cutout_kb": 339
+  },
+  {
+   "id": "donnie",
+   "label": "Donnie",
+   "texture": null,
+   "note": "name from a player",
+   "bg": "#a584ec",
+   "source": "fan upscale posted on x by @SourceVI (1000 px)",
+   "size": [
+    1000,
+    1000
+   ],
+   "upscaled": false,
+   "files": {
+    "original": "original.jpg",
+    "square": "square.png",
+    "circle": "circle.png",
+    "cutout": "cutout.png",
+    "svg": "vector.svg",
+    "svg_cutout": "vector_cutout.svg"
+   },
+   "svg_kb": 386,
+   "svg_cutout_kb": 378
+  },
+  {
+   "id": "mia",
+   "label": "Mia (Lucia's mom)",
+   "texture": null,
+   "note": "name from a player. the wiki gives Lucia's mother as Mia Caminos",
+   "bg": "#b38ede",
+   "source": "fan upscale posted on x by @SourceVI (1000 px)",
+   "size": [
+    1000,
+    1000
+   ],
+   "upscaled": false,
+   "files": {
+    "original": "original.jpg",
+    "square": "square.png",
+    "circle": "circle.png",
+    "cutout": "cutout.png",
+    "svg": "vector.svg",
+    "svg_cutout": "vector_cutout.svg"
+   },
+   "svg_kb": 255,
+   "svg_cutout_kb": 256
+  },
+  {
+   "id": "andy",
+   "label": "Andy",
+   "texture": null,
+   "note": "name from a player (Lucia's friend)",
+   "bg": "#fdd16a",
+   "source": "fan upscale posted on x by @SourceVI (1000 px)",
+   "size": [
+    1000,
+    1000
+   ],
+   "upscaled": false,
+   "files": {
+    "original": "original.jpg",
+    "square": "square.png",
+    "circle": "circle.png",
+    "cutout": "cutout.png",
+    "svg": "vector.svg",
+    "svg_cutout": "vector_cutout.svg"
+   },
+   "svg_kb": 462,
+   "svg_cutout_kb": 457
+  },
+  {
+   "id": "unnamed",
+   "label": "unnamed (blond, aviators)",
+   "texture": null,
+   "note": "name not known yet. open an issue if you know it",
+   "bg": "#96d8e1",
+   "source": "fan upscale posted on x by @SourceVI (1000 px)",
+   "size": [
+    1000,
+    1000
+   ],
+   "upscaled": false,
+   "files": {
+    "original": "original.jpg",
+    "square": "square.png",
+    "circle": "circle.png",
+    "cutout": "cutout.png",
+    "svg": "vector.svg",
+    "svg_cutout": "vector_cutout.svg"
+   },
+   "svg_kb": 390,
+   "svg_cutout_kb": 377
+  },
+  {
+   "id": "baeluxe",
+   "label": "Bae-Luxe",
+   "texture": null,
+   "note": "matched by look to the wiki portrait (long braids)",
+   "bg": "#a6b4d6",
+   "source": "fan upscale posted on x by @SourceVI (1000 px)",
+   "size": [
+    1000,
+    1000
+   ],
+   "upscaled": false,
+   "files": {
+    "original": "original.jpg",
+    "square": "square.png",
+    "circle": "circle.png",
+    "cutout": "cutout.png",
+    "svg": "vector.svg",
+    "svg_cutout": "vector_cutout.svg"
+   },
+   "svg_kb": 524,
+   "svg_cutout_kb": 531
+  },
+  {
+   "id": "roxy",
+   "label": "Roxy",
+   "texture": null,
+   "note": "matched by look to the wiki portrait (big curls)",
+   "bg": "#f36da7",
+   "source": "fan upscale posted on x by @SourceVI (1000 px)",
+   "size": [
+    1000,
+    1000
+   ],
+   "upscaled": false,
+   "files": {
+    "original": "original.jpg",
+    "square": "square.png",
+    "circle": "circle.png",
+    "cutout": "cutout.png",
+    "svg": "vector.svg",
+    "svg_cutout": "vector_cutout.svg"
+   },
+   "svg_kb": 481,
+   "svg_cutout_kb": 472
+  },
+  {
+   "id": "kenton",
+   "label": "Kenton",
+   "texture": "contact_kenton_b",
+   "note": "",
+   "bg": "#d9ead5",
+   "source": "fan upscale posted on x by @SourceVI (1000 px)",
+   "size": [
+    1000,
+    1000
+   ],
+   "upscaled": false,
+   "files": {
+    "original": "original.jpg",
+    "square": "square.png",
+    "circle": "circle.png",
+    "cutout": "cutout.png",
+    "svg": "vector.svg",
+    "svg_cutout": "vector_cutout.svg",
+    "game_128": "game_128.png"
+   },
+   "svg_kb": 1010,
+   "svg_cutout_kb": 989
+  },
+  {
+   "id": "stefanie",
+   "label": "Stefanie",
+   "texture": "contact_stefanie_b",
+   "note": "",
+   "bg": "#8ef9bb",
+   "source": "fan upscale posted on x by @SourceVI (1000 px)",
+   "size": [
+    1000,
+    1000
+   ],
+   "upscaled": false,
+   "files": {
+    "original": "original.jpg",
+    "square": "square.png",
+    "circle": "circle.png",
+    "cutout": "cutout.png",
+    "svg": "vector.svg",
+    "svg_cutout": "vector_cutout.svg",
+    "game_128": "game_128.png"
+   },
+   "svg_kb": 1157,
+   "svg_cutout_kb": 1168
+  },
+  {
+   "id": "dwnply",
+   "label": "DWNPLY",
+   "texture": null,
+   "note": "matched by look to the wiki portrait (orange-tipped locs, shades)",
+   "bg": "#c3bce8",
+   "source": "game texture (128 px)",
+   "size": [
+    128,
+    128
+   ],
+   "upscaled": true,
+   "files": {
+    "original": "original.png",
+    "square": "square.png",
+    "circle": "circle.png",
+    "cutout": "cutout.png",
+    "svg": "vector.svg",
+    "svg_cutout": "vector_cutout.svg"
+   },
+   "svg_kb": 1017,
+   "svg_cutout_kb": 989
+  },
+  {
+   "id": "wyman",
+   "label": "Wyman",
+   "texture": null,
+   "note": "matched by look to the wiki portrait (visor)",
+   "bg": "#cccac4",
+   "source": "game texture (128 px)",
+   "size": [
+    128,
+    128
+   ],
+   "upscaled": true,
+   "files": {
+    "original": "original.png",
+    "square": "square.png",
+    "circle": "circle.png",
+    "cutout": "cutout.png",
+    "svg": "vector.svg",
+    "svg_cutout": "vector_cutout.svg"
+   },
+   "svg_kb": 654,
+   "svg_cutout_kb": 650
+  }
+ ],
+ "contacts": [
+  "contact_ahol",
+  "contact_alan",
+  "contact_ammunation",
+  "contact_andrea",
+  "contact_andres",
+  "contact_annabelle",
+  "contact_benicio",
+  "contact_billboard",
+  "contact_billy",
+  "contact_boobie",
+  "contact_brian",
+  "contact_brian_b",
+  "contact_carter",
+  "contact_cecilia",
+  "contact_cesar",
+  "contact_chester",
+  "contact_courtney",
+  "contact_danny",
+  "contact_default",
+  "contact_diego",
+  "contact_dook",
+  "contact_dunk",
+  "contact_emilio",
+  "contact_evelyn",
+  "contact_felipe",
+  "contact_francisco",
+  "contact_freddie",
+  "contact_giorgio",
+  "contact_gustavo",
+  "contact_halifax",
+  "contact_jalen",
+  "contact_jason",
+  "contact_jason_b",
+  "contact_joey",
+  "contact_judd",
+  "contact_karim",
+  "contact_kenton",
+  "contact_kenton_b",
+  "contact_kevin",
+  "contact_kirk",
+  "contact_kordell",
+  "contact_kyle",
+  "contact_levi",
+  "contact_linda",
+  "contact_lucia",
+  "contact_lucia_b",
+  "contact_mandy",
+  "contact_manuel",
+  "contact_marta",
+  "contact_mattia",
+  "contact_nicole",
+  "contact_payment_app",
+  "contact_petra",
+  "contact_racer",
+  "contact_racer_01",
+  "contact_racer_02",
+  "contact_racer_03",
+  "contact_racer_04",
+  "contact_racer_05",
+  "contact_racer_06",
+  "contact_raina",
+  "contact_randy",
+  "contact_raul",
+  "contact_ricky",
+  "contact_rusty_anchor",
+  "contact_scarlet",
+  "contact_selina",
+  "contact_shayna",
+  "contact_shirley",
+  "contact_sparky",
+  "contact_stefanie",
+  "contact_stefanie_b",
+  "contact_tyrone",
+  "contact_valentina",
+  "contact_vicki",
+  "contact_vicki_b",
+  "contact_vinny",
+  "contact_wade",
+  "contact_yago",
+  "contact_yasmani",
+  "contact_yvonne",
+  "contact_zach"
+ ]
+}

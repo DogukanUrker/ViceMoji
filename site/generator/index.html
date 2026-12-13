@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>vicemoji generator (in development)</title>
+<meta name="description" content="make your own contact avatar in the same style. runs on your own gpu, still in development.">
+<meta name="theme-color" content="#000000">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <section id="stage">
+    <header>
+      <a class="back" href="/">vicemoji <span>generator</span></a>
+      <div class="actions">
+        <button id="b-random" type="button">random</button>
+        <button id="b-save" type="button" disabled>save</button>
+        <button id="b-go" type="button" class="primary" disabled>generate</button>
+      </div>
+    </header>
+    <div id="disc-wrap"><div id="disc"><div id="empty">pick options below, then press generate</div><img id="result" alt="" hidden></div></div>
+    <div id="status">checking for the local generator...</div>
+    <div id="picks"></div>
+    <div id="recent"></div>
+    <div id="local" hidden>
+      <b>the generator only runs locally.</b> it needs a gpu and an image model, and this site has neither. it is still in development and the results are hit and miss.<br>
+      to try it: clone <a href="https://github.com/DogukanUrker/vicemoji">the repo</a>, set up <code>generator/.env</code>, run <code>node generator/server.mjs</code> and open this page from there. you can still pick options here to see how it works.
+    </div>
+  </section>
+  <section id="editor">
+    <nav id="tabs"></nav>
+    <div id="panel"></div>
+  </section>
+</div>
+<div id="toast"></div>
+<script type="module" src="generator.js"></script>
+</body>
+</html>

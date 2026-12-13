@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>vicemoji: the contact avatars from the phone, in every format</title>
+<meta name="description" content="the memoji-style contact avatars from GTA VI's in-game phone. square, circle, transparent cutout, any background colour and svg. free to download.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="vicemoji">
+<meta property="og:description" content="the memoji-style contact avatars from GTA VI's in-game phone, in every format: square, circle, cutout, any colour, svg.">
+<meta property="og:image" content="https://vicemoji.vercel.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://vicemoji.vercel.app/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://vicemoji.vercel.app/og.png">
+<style>
+:root { --bg: #000; --fg: #fff; --dim: #8b8b8b; --line: #262626; --tile: #141414; --acc: #f36da7; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+main { max-width: 1280px; margin: 0 auto; padding: 22px 16px 60px; }
+header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
+h1 { font-size: 26px; margin: 0; letter-spacing: -0.02em; display: flex; align-items: center; gap: 10px; }
+h1 img { width: 34px; height: 34px; border-radius: 9px; }
+header a.gh { color: #000; background: var(--fg); text-decoration: none; font-weight: 700; font-size: 14px; padding: 8px 14px; border-radius: 999px; white-space: nowrap; }
+h2 { font-size: 19px; margin: 46px 0 6px; }
+p.lead { color: var(--dim); margin: 0 0 18px; max-width: 780px; }
+p.lead code { color: #bbb; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+.card { background: var(--tile); border-radius: 18px; padding: 14px; }
+.stage { position: relative; aspect-ratio: 1; border-radius: 12px; overflow: hidden; cursor: zoom-in; background-image: conic-gradient(#1c1c1c 25%, #262626 0 50%, #1c1c1c 0 75%, #262626 0); background-size: 20px 20px; }
+.stage img, .stage .fill { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+.fill.round { border-radius: 50%; }
+.name { font-weight: 700; margin: 10px 0 0; }
+.meta { color: var(--dim); font-size: 12px; margin: 2px 0 8px; min-height: 32px; }
+.chips, .dl { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips { margin-bottom: 8px; }
+.chips button, .dl a, .dl button { font: inherit; font-size: 12.5px; font-weight: 600; color: #cfcfcf; background: #222; border: 0; border-radius: 999px; padding: 5px 10px; cursor: pointer; text-decoration: none; }
+.chips button.on { background: var(--fg); color: #000; }
+.dl a:hover, .dl button:hover { background: #333; }
+.custom { display: none; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+.custom.on { display: flex; }
+.custom i { width: 22px; height: 22px; border-radius: 50%; cursor: pointer; box-shadow: inset 0 0 0 1px rgba(255,255,255,.18); }
+.custom input[type=color] { width: 30px; height: 26px; padding: 0; border: 0; background: none; }
+.custom label { font-size: 12px; color: var(--dim); display: flex; align-items: center; gap: 4px; }
+.small { display: grid; grid-template-columns: repeat(auto-fill, minmax(192px, 1fr)); gap: 14px; }
+.small button { all: unset; cursor: zoom-in; color: var(--dim); font-size: 13px; text-align: center; }
+.small img { width: 100%; aspect-ratio: 1; display: block; margin-bottom: 5px; }
+#lb { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,.9); display: grid; place-items: center; z-index: 10; padding: 16px; }
+#lb[hidden] { display: none; }
+#lb .box { display: flex; flex-direction: column; align-items: center; gap: 12px; max-width: 100%; }
+#lb .pic { width: min(86vw, 72vh); aspect-ratio: 1; border-radius: 14px; overflow: hidden; position: relative; background-image: conic-gradient(#1c1c1c 25%, #262626 0 50%, #1c1c1c 0 75%, #262626 0); background-size: 24px 24px; }
+#lb .pic img, #lb .pic .fill { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+#lb .cap { font-weight: 700; }
+#lb .sub { color: var(--dim); font-size: 12.5px; margin-top: -8px; text-align: center; }
+#lb .row { display: flex; gap: 8px; }
+#lb .row a, #lb .row button { font: inherit; font-size: 14px; font-weight: 700; border: 0; border-radius: 999px; padding: 9px 18px; cursor: pointer; text-decoration: none; background: #222; color: #fff; }
+#lb .row a { background: var(--acc); color: #000; }
+footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--dim); font-size: 13px; line-height: 1.6; }
+footer a { color: #cfcfcf; }
+footer .try { color: var(--fg); font-weight: 700; }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1><img src="/favicon.png" alt="">vicemoji</h1>
+  <a class="gh" href="https://github.com/DogukanUrker/vicemoji">github</a>
+</header>
+<p class="lead" id="lead">the memoji-style contact avatars from the in-game phone.</p>
+<div class="grid" id="grid"></div>
+<h2>every contact picture in the game files</h2>
+<p class="lead">all 82 pictures named <code>contact_*</code> in the game's interface textures. they are 128 × 128 in the game, shown here at 2×. click one to open it bigger.</p>
+<div class="small" id="small"></div>
+<footer>
+  <a class="try" href="/generator/">try the generator</a>: make your own avatar in this style. it must run locally (it needs a gpu), it is still in development, and the results are not that good yet.<br>
+  the big versions are fan upscales posted by <a href="https://x.com/SourceVI/status/2131827980569583641">@SourceVI</a>. the 128 px game textures were extracted by <a href="https://six.mics.dev/phone-pictures">GTA VI Explorer</a>. cutouts, squares and svg tracings are made here.<br>
+  fan-made. not affiliated with or endorsed by Rockstar Games or Take-Two. all characters and images belong to their owners. code on <a href="https://github.com/DogukanUrker/vicemoji">github</a> (apache 2.0, code only).
+</footer>
+</main>
+<div id="lb" hidden><div class="box"><div class="pic"><div class="fill"></div><img alt=""></div><div class="cap"></div><div class="sub"></div><div class="row"><a id="lb-dl">download</a><button id="lb-x" type="button">close</button></div></div></div>
+<script>
+const BG = ['#b38ede', '#a584eb', '#b299c3', '#bdb2f1', '#fc9bfc', '#f36da7', '#fca1c2', '#fdd069', '#8af9b9', '#d9ebd4', '#94d7e0', '#bde8f1', '#a8b6d7', '#acbce0', '#bbb5ae', '#ffffff', '#000000'];
+const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+const load = (src) => new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = no; im.src = src; });
+const saveCanvas = (cv, name) => cv.toBlob((b) => { const x = document.createElement('a'); x.href = URL.createObjectURL(b); x.download = name; document.body.appendChild(x); x.click(); x.remove(); }, 'image/png');
+// draws a picture at any size, optionally on a colour and inside a circle, and saves it
+async function render(src, S, name, colour, round) {
+  const cv = document.createElement('canvas'); cv.width = cv.height = S; const g = cv.getContext('2d');
+  g.imageSmoothingQuality = 'high';
+  if (round) { g.beginPath(); g.arc(S / 2, S / 2, S / 2, 0, 7); g.clip(); }
+  if (colour) { g.fillStyle = colour; g.fillRect(0, 0, S, S); }
+  g.drawImage(await load(src), 0, 0, S, S);
+  saveCanvas(cv, name);
+}
+const lb = document.getElementById('lb');
+// opens a picture big. nothing downloads until the download button is pressed
+function openBig({ src, title, sub, file, fill, round }) {
+  lb.querySelector('img').src = src;
+  const f = lb.querySelector('.fill'); f.style.background = fill || 'none'; f.className = 'fill' + (round ? ' round' : '');
+  lb.querySelector('.cap').textContent = title; lb.querySelector('.sub').textContent = sub || '';
+  const a = document.getElementById('lb-dl'); a.hidden = !file; if (file) { a.href = src; a.download = file; }
+  lb.hidden = false;
+}
+document.getElementById('lb-x').onclick = () => (lb.hidden = true);
+lb.onclick = (e) => { if (e.target === lb) lb.hidden = true; };
+addEventListener('keydown', (e) => { if (e.key === 'Escape') lb.hidden = true; });
+
+fetch('data.json').then((r) => r.json()).then((D) => {
+  document.getElementById('lead').textContent = `the ${D.avatars.length} memoji-style contact avatars from the in-game phone. the game stores them at only 128 × 128, so the big versions are fan upscales, the best copies that exist in public. each one comes as: square, circle with transparent corners, head cut out, any background colour, svg and the original.`;
+  const grid = document.getElementById('grid');
+  for (const a of D.avatars) {
+    const p = `avatars/${a.id}/`, card = el('div', 'card');
+    const stage = el('div', 'stage'), fill = el('div', 'fill'), img = el('img'); img.alt = a.label; img.loading = 'lazy';
+    stage.append(fill, img); card.append(stage, el('div', 'name', a.label));
+    card.append(el('div', 'meta', [a.texture ? `game file: ${a.texture}` : '', a.upscaled ? 'big version: upscaled here from the 128 px texture' : a.source, a.note].filter(Boolean).join(' · ')));
+    const chips = el('div', 'chips'), custom = el('div', 'custom'), dl = el('div', 'dl');
+    let colour = a.bg, round = true, mode = 'square';
+    const link = (label, file) => { const x = el('a', '', label); x.href = p + file; x.download = `${a.id}-${file}`; return x; };
+    const sized = (kind) => [1024, 512, 256].map((s) => { const b = el('button', '', String(s)); b.type = 'button'; b.title = `${s} × ${s} png`; b.onclick = () => render(p + kind + '.png', s, `${a.id}-${kind}-${s}.png`); return b; });
+    const show = () => {
+      custom.classList.toggle('on', mode === 'custom'); fill.style.background = 'none'; fill.className = 'fill'; dl.innerHTML = '';
+      if (mode === 'original') { img.src = p + a.files.original; dl.append(link(`original ${a.size[0]} px`, a.files.original)); if (a.files.game_128) dl.append(link('game file 128 px', a.files.game_128)); }
+      if (mode === 'square' || mode === 'circle' || mode === 'cutout') { img.src = p + mode + '.png'; dl.append(...sized(mode)); }
+      if (mode === 'svg') { img.src = p + 'vector.svg'; dl.append(link(`svg with background (${a.svg_kb} kb)`, 'vector.svg'), link(`svg head only (${a.svg_cutout_kb} kb)`, 'vector_cutout.svg')); }
+      if (mode === 'custom') {
+        img.src = p + 'cutout.png'; fill.style.background = colour; if (round) fill.classList.add('round');
+        const b = el('button', '', 'download png'); b.type = 'button'; b.onclick = () => render(p + 'cutout.png', 1024, `${a.id}-${colour.slice(1)}-${round ? 'circle' : 'square'}.png`, colour, round); dl.append(b);
+      }
+      [...chips.children].forEach((c) => c.classList.toggle('on', c.dataset.m === mode));
+    };
+    for (const m of ['square', 'circle', 'cutout', 'custom', 'svg', 'original']) { const b = el('button', '', m === 'custom' ? 'custom bg' : m); b.type = 'button'; b.dataset.m = m; b.onclick = () => { mode = m; show(); }; chips.append(b); }
+    const pick = el('input'); pick.type = 'color'; pick.value = a.bg; pick.oninput = () => { colour = pick.value; show(); };
+    for (const c of [a.bg, ...BG]) { const s = el('i'); s.style.background = c; s.title = c; s.onclick = () => { colour = c; pick.value = c; show(); }; custom.append(s); }
+    const lab = el('label'), cb = el('input'); cb.type = 'checkbox'; cb.checked = true; cb.onchange = () => { round = cb.checked; show(); }; lab.append(cb, 'circle'); custom.append(pick, lab);
+    stage.onclick = () => openBig({ src: img.src, title: a.label, sub: mode === 'custom' ? 'custom background: use the download button on the card' : mode, file: mode === 'custom' ? '' : `${a.id}-${img.src.split('/').pop()}`, fill: mode === 'custom' ? colour : '', round: mode === 'custom' && round });
+    card.append(chips, custom, dl); grid.append(card); show();
+  }
+  const small = document.getElementById('small');
+  for (const n of D.contacts) {
+    const x = el('button'), src = `contacts/${n}.png`, i = el('img'); x.type = 'button'; i.src = src; i.loading = 'lazy'; i.alt = n;
+    x.append(i, n.replace('contact_', ''));
+    x.onclick = () => openBig({ src, title: n.replace('contact_', ''), sub: `${n} · 128 × 128, as stored in the game`, file: `${n}.png` });
+    small.append(x);
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "vicemoji",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "the memoji-style contact avatars from the in-game phone, in every format, plus an experimental local generator",
+  "license": "Apache-2.0",
+  "scripts": {
+    "start": "node generator/server.mjs"
+  }
+}

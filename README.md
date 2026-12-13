@@ -1,0 +1,70 @@
+# vicemoji
+
+the memoji-style contact avatars from GTA VI's in-game phone, in every format.
+
+**site:** https://vicemoji.vercel.app
+
+![the avatars](site/og.png)
+
+## what is on the site
+
+- **15 avatars**, each as a square, a circle with transparent corners, a cut-out head, on any background colour you pick, as svg, and as the original.
+- **every contact picture in the game files**: all 82 `contact_*` textures at their real size (128 × 128).
+- **a generator (experimental)**: make your own avatar in the same style. it needs a gpu, so it only runs locally. see below.
+
+the game stores these pictures at only 128 × 128. the big versions are fan upscales, the best copies that exist in public. names come from the game's file names where they are known, the rest are matched by look or by players. if a name is wrong, open an issue.
+
+## run it
+
+the site is plain html, no build step.
+
+```
+node generator/server.mjs      # http://localhost:1124
+```
+
+or open `site/` with any static file server. deploying to vercel works as is (`vercel.json` points at `site/`).
+
+## the generator
+
+still in development. results are hit and miss.
+
+how it works: your picks become a text prompt, two of the official avatars are passed along as style references, and an image model (FLUX.3 Image Klein through [stable-diffusion.cpp](https://github.com/leejet/stable-diffusion.cpp)) draws a new character. then the head is cut out and placed on a flat circle in the colour you picked, so the background can still be changed afterwards.
+
+on an rtx 3060 (12 gb) one avatar takes about two minutes.
+
+setup:
+
+1. get the model files: `flux3-image-klein-Q8_0.gguf` ([gguf](https://huggingface.co/DogukanUrker/FLUX.3-Image-Klein-GGUF)), `Qwen3VL-4B-Instruct-Q8_0.gguf` and the FLUX.2 `ae.safetensors`. mind the model's own licence.
+2. have `sd-cli` from stable-diffusion.cpp, as a binary or in a docker image.
+3. `pip install -r generator/requirements.txt` (the cutout step, cpu is fine).
+4. `cp generator/config.example.env generator/.env` and fill in the paths.
+5. `node generator/server.mjs`, then open `/generator/`.
+
+the public site has no gpu, so there the generator page only shows the options and this explanation.
+
+## rebuild the gallery pictures
+
+```
+pip install -r generator/requirements.txt vtracer opencv-python-headless
+python tools/build_gallery.py          # or: python tools/build_gallery.py andy cal
+```
+
+per avatar it cuts the head out, writes the square, circle and cutout pngs, and traces the two svg files.
+
+## layout
+
+```
+site/                 the website (what vercel serves)
+  index.html          the gallery
+  data.json           the list of avatars and contact pictures
+  avatars/ contacts/  the pictures
+  generator/          the generator page, its options and the prompt builder
+generator/            the local server: queue, image model call, cutout
+tools/                build_gallery.py
+```
+
+## licence and credits
+
+the code is Apache 2.0 (see `LICENSE`). that covers the code only.
+
+the pictures show characters and artwork from Grand Theft Auto VI and belong to Rockstar Games / Take-Two. this is a fan project, not affiliated with or endorsed by them. see `NOTICE` for where each picture comes from: the 1000 px versions are fan upscales by [@SourceVI](https://x.com/SourceVI/status/2131827980569583641), the 128 px game textures were extracted by [GTA VI Explorer](https://six.mics.dev/phone-pictures).
