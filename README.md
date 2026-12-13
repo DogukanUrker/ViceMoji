@@ -22,7 +22,11 @@ the site is plain html, no build step.
 node generator/server.mjs      # http://localhost:1124
 ```
 
-or open `site/` with any static file server. deploying to vercel works as is (`vercel.json` points at `site/`).
+or open `site/` with any static file server.
+
+## deploy
+
+it is a static site. on vercel: add new project, import this repo, keep every setting as it is (`vercel.json` already says no build and serves `site/`), deploy. any other static host works too: publish the `site/` folder.
 
 ## the generator
 
