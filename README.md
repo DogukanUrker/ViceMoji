@@ -8,7 +8,8 @@ the memoji-style contact avatars from GTA VI's in-game phone, in every format.
 
 ## what is on the site
 
-- **16 avatars**, each as a square, a circle with transparent corners, a cut-out head, on any background colour you pick, as svg, as the big upscale, and as the original 128 px game file where a copy exists.
+- **16 avatars**, each as a square, a circle with transparent corners, a cut-out head, on any background colour you pick, as svg, as the big upscale, and as the original 128 px game file where a copy exists. every avatar has its own link, and every format can be downloaded for all of them at once as a zip.
+- **a wallpaper maker** at `/wallpaper`: pick a few avatars, a layout and a size, and download a phone or desktop wallpaper in their colours.
 - **every contact picture in the game files**: all 82 `contact_*` textures at their real size (128 × 128).
 - **a generator (experimental)**: make your own avatar in the same style. it needs a gpu, so it only runs locally. see below.
 
@@ -54,6 +55,14 @@ python tools/build_gallery.py          # or: python tools/build_gallery.py andy 
 ```
 
 per avatar it cuts the head out, writes the square, circle and cutout pngs, and traces the two svg files.
+
+then the small pictures, the share images and the page per avatar (`/lucia`, `/jason`, ...):
+
+```
+python tools/build_pages.py /path/to/Inter-variable.ttf
+```
+
+run it again after every change to `site/index.html` or `site/data.json`: the avatar pages are copies of the landing page with their own title and share tags.
 
 ## layout
 

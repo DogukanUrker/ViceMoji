@@ -1,0 +1,81 @@
+#!/usr/bin/env python3
+"""builds what the per-avatar pages need, from site/data.json and site/index.html:
+
+  site/avatars/<id>/thumb.webp          small square for the grid
+  site/avatars/<id>/thumb_cutout.webp   small cut-out head for the grid
+  site/avatars/<id>/og.jpg              share image for /<id>
+  site/<id>.html                        the landing page with that avatar's title and share tags
+
+    python tools/build_pages.py /path/to/Inter-variable.ttf [ids...]
+
+run it again after every change to site/index.html or data.json.
+needs pillow and the Inter variable font (https://github.com/rsms/inter, OFL).
+"""
+import os, re, sys, json, html
+from PIL import Image, ImageDraw, ImageFont
+
+SITE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'site')
+URL = 'https://vicemoji.dogukanurker.com'
+FONT = sys.argv[1] if len(sys.argv) > 1 else os.environ.get('VICEMOJI_FONT', 'Inter.ttf')
+ONLY = set(sys.argv[2:])
+THUMB = 400
+
+def font(size, wght):
+    f = ImageFont.truetype(FONT, size); vals = []
+    for a in f.get_variation_axes():
+        n = a['name'] if isinstance(a['name'], str) else a['name'].decode()
+        vals.append(wght if 'eight' in n else a['maximum'] if 'ptical' in n else a['default'])
+    f.set_variation_by_axes(vals); return f
+
+def short(label):
+    return label.split(' (')[0]
+
+def thumbs(a, d):
+    Image.open(os.path.join(d, 'square.png')).convert('RGB').resize((THUMB, THUMB), Image.LANCZOS).save(os.path.join(d, 'thumb.webp'), quality=86, method=6)
+    Image.open(os.path.join(d, 'cutout.png')).convert('RGBA').resize((THUMB, THUMB), Image.LANCZOS).save(os.path.join(d, 'thumb_cutout.webp'), quality=86, method=6)
+
+def og(a, d):
+    # the avatar's own colour edge to edge, the head big on the right, the name big on the left. no boxes
+    W, H = 1200, 630
+    bg = tuple(int(a['bg'][i:i + 2], 16) for i in (1, 3, 5))
+    im = Image.new('RGB', (W, H), bg); dr = ImageDraw.Draw(im)
+    head = Image.open(os.path.join(d, 'cutout.png')).convert('RGBA')
+    box = head.getchannel('A').point(lambda v: 255 if v > 24 else 0).getbbox(); head = head.crop(box)
+    k = min(590 / head.height, 640 / head.width); head = head.resize((round(head.width * k), round(head.height * k)), Image.LANCZOS)
+    hx = W - 40 - head.width; im.paste(head, (hx, (H - head.height) // 2), head)
+    name = short(a['label']); room = hx - 64 - 24; size = 190
+    while size > 70 and font(size, 900).getlength(name) > room: size -= 4
+    dr.text((60, 360), name, font=font(size, 900), fill=(0, 0, 0), anchor='ls')
+    dr.text((64, 430), 'vicemoji', font=font(54, 800), fill=(0, 0, 0), anchor='ls')
+    dr.text((64, 566), 'square · circle · cutout · svg', font=font(30, 600), fill=(0, 0, 0), anchor='ls')
+    im.save(os.path.join(d, 'og.jpg'), quality=90, optimize=True, subsampling=0)
+
+def page(a, shell):
+    name = short(a['label']); t = html.escape(f'{name} · vicemoji', quote=True)
+    desc = html.escape(f"{a['label']}'s contact avatar from GTA VI's in-game phone. square, circle, transparent cutout, any background colour and svg. free to download.", quote=True)
+    alt = html.escape(f"{name}'s cartoon contact avatar next to the name", quote=True)
+    s = shell
+    def sub(pattern, value):
+        nonlocal s
+        s, n = re.subn(pattern, lambda m: m.group(1) + value + m.group(2), s, count=1)
+        assert n == 1, pattern
+    s, n = re.subn(r'<title>.*?</title>', lambda m: f'<title>{t}</title>', s, count=1); assert n == 1
+    sub(r'(<meta name="description" content=")[^"]*(")', desc)
+    sub(r'(<meta property="og:title" content=")[^"]*(")', t)
+    sub(r'(<meta property="og:description" content=")[^"]*(")', desc)
+    sub(r'(<meta property="og:image" content=")[^"]*(")', f"{URL}/avatars/{a['id']}/og.jpg")
+    sub(r'(<meta property="og:url" content=")[^"]*(")', f"{URL}/{a['id']}")
+    sub(r'(<link rel="canonical" href=")[^"]*(")', f"{URL}/{a['id']}")
+    sub(r'(<meta name="twitter:title" content=")[^"]*(")', t)
+    sub(r'(<meta name="twitter:description" content=")[^"]*(")', desc)
+    sub(r'(<meta name="twitter:image:alt" content=")[^"]*(")', alt)
+    sub(r'(<meta name="twitter:image" content=")[^"]*(")', f"{URL}/avatars/{a['id']}/og.jpg")
+    open(os.path.join(SITE, a['id'] + '.html'), 'w', encoding='utf8').write(s)
+
+data = json.load(open(os.path.join(SITE, 'data.json'), encoding='utf8'))
+shell = open(os.path.join(SITE, 'index.html'), encoding='utf8').read()
+for a in data['avatars']:
+    if ONLY and a['id'] not in ONLY: continue
+    d = os.path.join(SITE, 'avatars', a['id'])
+    thumbs(a, d); og(a, d); page(a, shell)
+    print(a['id'], 'ok')

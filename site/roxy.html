@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Roxy · vicemoji</title>
+<meta name="description" content="Roxy&#x27;s contact avatar from GTA VI&#x27;s in-game phone. square, circle, transparent cutout, any background colour and svg. free to download.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://vicemoji.dogukanurker.com/roxy">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Roxy · vicemoji">
+<meta property="og:description" content="Roxy&#x27;s contact avatar from GTA VI&#x27;s in-game phone. square, circle, transparent cutout, any background colour and svg. free to download.">
+<meta property="og:image" content="https://vicemoji.dogukanurker.com/avatars/roxy/og.jpg">
+<meta property="og:url" content="https://vicemoji.dogukanurker.com/roxy">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Roxy · vicemoji">
+<meta name="twitter:description" content="Roxy&#x27;s contact avatar from GTA VI&#x27;s in-game phone. square, circle, transparent cutout, any background colour and svg. free to download.">
+<meta name="twitter:image:alt" content="Roxy&#x27;s cartoon contact avatar next to the name">
+<meta name="twitter:image" content="https://vicemoji.dogukanurker.com/avatars/roxy/og.jpg">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<main>
+<header>
+  <h1><a href="/"><img src="/favicon.png" alt="">vicemoji</a></h1>
+  <nav><a class="wp" href="/wallpaper">wallpaper</a><a class="gh" href="https://github.com/DogukanUrker/ViceMoji">github</a></nav>
+</header>
+<p class="lead">the contact avatars from the in-game phone. tap one to get it in any format.</p>
+
+<div class="bar">
+  <div class="seg" id="g-mode" role="group" aria-label="shape of every avatar">
+    <button type="button" data-m="square">square</button>
+    <button type="button" data-m="circle">circle</button>
+    <button type="button" data-m="cutout">cutout</button>
+  </div>
+  <div class="all">
+    <button type="button" id="all-btn" aria-haspopup="true" aria-expanded="false">download all</button>
+    <div id="all-menu" hidden></div>
+  </div>
+</div>
+
+<div class="grid" id="grid" data-mode="square"></div>
+
+<h2>every contact picture in the game files</h2>
+<p class="lead">all 82 pictures named <code>contact_*</code> in the game's interface textures, at their real size of 128 × 128. tap one to open it.</p>
+<div class="small" id="small"></div>
+
+<footer>
+  <p><b>the formats.</b> square: the head on its own colour. circle: the same with transparent corners. cutout: only the head, no background. custom bg: the head on any colour. svg: a traced vector. upscale: the big source picture as it was posted. original: the real 128 × 128 game file, where a copy exists.</p>
+  <p><b>where they come from.</b> the game stores these pictures at only 128 × 128, so every big version is an upscale: fan upscales posted by <a href="https://x.com/SourceVI/status/2131827980569583641">@SourceVI</a>, except DWNPLY, Wyman and Lori, which are upscaled here. the game textures were extracted by <a href="https://six.mics.dev/phone-pictures">GTA VI Explorer</a>. cutouts, squares and svg tracings are made here.</p>
+  <p><b>names.</b> they come from the game's file names where they are known. the rest are matched by look or come from players. know a missing or wrong one? <a href="https://github.com/DogukanUrker/ViceMoji/issues">open an issue</a>.</p>
+  <p><a class="try" href="/wallpaper">make a wallpaper</a>: pick a few avatars and get a phone or desktop wallpaper in their colours.</p>
+  <p><a class="try" href="/generator/">try the generator</a>: make your own avatar in this style. it must run locally (it needs a gpu), it is still in development, and the results are not that good yet.</p>
+  <p>fan-made. not affiliated with or endorsed by Rockstar Games or Take-Two. all characters and images belong to their owners. code on <a href="https://github.com/DogukanUrker/ViceMoji">github</a> (apache 2.0, code only).</p>
+</footer>
+</main>
+
+<div id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="s-name">
+  <div class="panel">
+    <div class="picwrap"><div class="pic" id="s-pic"><div class="fill"></div><img alt=""></div></div>
+    <div class="side">
+      <div class="top">
+        <h2 id="s-name"></h2>
+        <span class="nav">
+          <button type="button" id="s-prev" aria-label="previous avatar">&#8249;</button>
+          <button type="button" id="s-next" aria-label="next avatar">&#8250;</button>
+          <button type="button" id="s-x" aria-label="close">&#10005;</button>
+        </span>
+      </div>
+      <div class="chips" id="s-views"></div>
+      <p class="hint" id="s-hint"></p>
+      <div class="custom" id="s-custom" hidden></div>
+      <div class="opt" id="s-opt"></div>
+      <div class="act">
+        <button type="button" class="main" id="s-dl">download png</button>
+        <button type="button" id="s-copy">copy image</button>
+        <button type="button" id="s-share">share</button>
+        <button type="button" id="s-link">copy link</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="lb" hidden><div class="box"><div class="pic"><img alt=""></div><div class="cap"></div><div class="sub"></div><div class="row"><a id="lb-dl">download png</a><button id="lb-x" type="button">close</button></div></div></div>
+<script src="/app.js"></script>
+</body>
+</html>
