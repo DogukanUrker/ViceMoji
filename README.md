@@ -10,7 +10,7 @@ the memoji-style contact avatars from GTA VI's in-game phone, in every format.
 
 - **16 avatars**, each as a square, a circle with transparent corners, a cut-out head, on any background colour you pick, as svg, as the big upscale, and as the original 128 px game file where a copy exists. every avatar has its own link, and every format can be downloaded for all of them at once as a zip.
 - **a wallpaper maker** at `/wallpaper`: pick a few avatars, a layout and a size, and download a phone or desktop wallpaper in their colours.
-- **every contact picture in the game files**: all 82 `contact_*` textures at their real size (128 × 128).
+- **every contact picture in the game files**: all 82 `contact_*` textures, upscaled to 1024 px by default, with the real 128 × 128 game file one tap away. the upscales are made here (`tools/build_contacts.py`): fine detail like faces and small text is partly the model's guess.
 - **a generator (experimental)**: make your own avatar in the same style. it needs a gpu, so it only runs locally. see below.
 
 the game stores these pictures at only 128 × 128 (`original.png`). every big version is an upscale (`upscale.jpg` from @SourceVI, `upscale.png` made here). names come from the game's file names where they are known, the rest are matched by look or by players. if a name is wrong, open an issue.

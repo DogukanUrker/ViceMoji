@@ -54,14 +54,7 @@ function zip(files) {
   return new Blob([...parts, ...central, e.buffer], { type: 'application/zip' });
 }
 
-// ---------- the small game pictures keep their simple viewer ----------
 const lb = $('lb');
-function openSmall(src, title, sub, file) {
-  lb.querySelector('img').src = src; lb.querySelector('.cap').textContent = title; lb.querySelector('.sub').textContent = sub;
-  const a = $('lb-dl'); a.href = src; a.download = file; lb.hidden = false;
-}
-$('lb-x').onclick = () => (lb.hidden = true);
-lb.onclick = (e) => { if (e.target === lb) lb.hidden = true; };
 
 fetch('/data.json').then((r) => r.json()).then((D) => {
   const A = D.avatars, TITLE = document.title;
@@ -208,11 +201,32 @@ fetch('/data.json').then((r) => r.json()).then((D) => {
   const route = () => { const id = location.pathname.replace(/^\/+|\/+$|\.html$/g, ''), i = A.findIndex((a) => a.id === id); if (i >= 0) open(i, false); else close(false); };
   addEventListener('popstate', route); route();
 
-  // ---------- every contact picture ----------
-  const small = $('small');
-  for (const n of D.contacts) {
-    const x = el('button'), src = `/contacts/${n}.png`, i = el('img'), name = n.replace('contact_', ''); x.type = 'button'; i.src = src; i.loading = 'lazy'; i.alt = name; i.width = i.height = 128;
-    x.append(i, name); x.onclick = () => openSmall(src, name, `${n} · 128 × 128, as stored in the game`, `${n}.png`);
-    small.append(x);
+  // ---------- every contact picture: upscaled by default, the 128 px game file on request ----------
+  const small = $('small'), cmode = $('c-mode'), lbMode = $('lb-mode'), lbImg = lb.querySelector('img'), lbDl = $('lb-dl');
+  const cSrc = (n, m, thumb) => (m === 'orig' ? `/contacts/${n}.png` : `/contacts/up/${thumb ? 'thumb/' : ''}${n}.webp`);
+  let C = store.get('vm-contacts') === 'orig' ? 'orig' : 'up', cur = null, L = C;
+  const cells = D.contacts.map((n) => {
+    const x = el('button'), i = el('img'), name = n.replace('contact_', ''); x.type = 'button'; i.loading = 'lazy'; i.decoding = 'async'; i.alt = name; i.width = i.height = 128;
+    x.append(i, name); x.onclick = () => { cur = n; L = C; showSmall(); lb.hidden = false; };
+    small.append(x); return [n, i];
+  });
+  function setContacts(m) {
+    C = m; store.set('vm-contacts', m);
+    for (const [n, i] of cells) { const src = cSrc(n, m, true); if (!i.src.endsWith(src)) i.src = src; }
+    [...cmode.children].forEach((b) => b.classList.toggle('on', b.dataset.m === m));
   }
+  function showSmall() {
+    lbImg.src = cSrc(cur, L); lbImg.classList.toggle('px', L === 'orig'); lbImg.alt = cur.replace('contact_', '');
+    lb.querySelector('.cap').textContent = cur.replace('contact_', '');
+    lb.querySelector('.sub').textContent = L === 'orig' ? `${cur} · 128 × 128 px, as stored in the game` : `${cur} · upscaled here to 1024 × 1024 px. fine detail is the model's guess`;
+    [...lbMode.children].forEach((b) => b.classList.toggle('on', b.dataset.m === L));
+  }
+  [...cmode.children].forEach((b) => (b.onclick = () => setContacts(b.dataset.m)));
+  [...lbMode.children].forEach((b) => (b.onclick = () => { L = b.dataset.m; showSmall(); }));
+  lbDl.onclick = async () => {
+    try { if (L === 'orig') save(await grab(cSrc(cur, 'orig')), `${cur}.png`); else save(await draw(cSrc(cur, 'up'), 1024), `${cur}-1024.png`); flash(lbDl, 'saved'); } catch { flash(lbDl, 'that did not work'); }
+  };
+  $('lb-x').onclick = () => (lb.hidden = true);
+  lb.onclick = (e) => { if (e.target === lb) lb.hidden = true; };
+  setContacts(C);
 });
