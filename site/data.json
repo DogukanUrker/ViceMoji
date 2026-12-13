@@ -350,6 +350,29 @@
    },
    "svg_kb": 654,
    "svg_cutout_kb": 650
+  },
+  {
+   "id": "lori",
+   "label": "Lori",
+   "texture": null,
+   "note": "128 px copy shared by a player in the comments",
+   "bg": "#c7d2c3",
+   "source": "game texture (128 px)",
+   "size": [
+    128,
+    128
+   ],
+   "upscaled": true,
+   "files": {
+    "original": "original.png",
+    "square": "square.png",
+    "circle": "circle.png",
+    "cutout": "cutout.png",
+    "svg": "vector.svg",
+    "svg_cutout": "vector_cutout.svg"
+   },
+   "svg_kb": 815,
+   "svg_cutout_kb": 814
   }
  ],
  "contacts": [

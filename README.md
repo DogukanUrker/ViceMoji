@@ -8,7 +8,7 @@ the memoji-style contact avatars from GTA VI's in-game phone, in every format.
 
 ## what is on the site
 
-- **15 avatars**, each as a square, a circle with transparent corners, a cut-out head, on any background colour you pick, as svg, and as the original.
+- **16 avatars**, each as a square, a circle with transparent corners, a cut-out head, on any background colour you pick, as svg, and as the original.
 - **every contact picture in the game files**: all 82 `contact_*` textures at their real size (128 × 128).
 - **a generator (experimental)**: make your own avatar in the same style. it needs a gpu, so it only runs locally. see below.
 

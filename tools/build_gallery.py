@@ -21,6 +21,8 @@ import vtracer
 
 # tinted lenses that hang over the background: a point inside that part of the lens (1024 px space)
 TINT = {'andy': [(770, 690)]}
+# upscales that came out with a pale rim around the head: pull the cut-out edge in by this many pixels
+SHRINK = {'lori': 4}
 sess = new_session('birefnet-general')
 
 def crop_circle(im):
@@ -41,7 +43,7 @@ def disc_mask(S):
     m = Image.new('L', (S * 2, S * 2), 0); ImageDraw.Draw(m).ellipse((0, 0, S * 2 - 1, S * 2 - 1), fill=255)
     return m.resize((S, S), Image.LANCZOS)
 
-def cutout(im, col, tint_seeds=()):
+def cutout(im, col, tint_seeds=(), shrink=0):
     """head on transparent. birefnet finds the head, then a colour key opens every place where the
     flat background still shows inside it (earring holes, clear lenses, gaps in the hair)."""
     rgb = np.asarray(im.convert('RGB')).copy()
@@ -73,6 +75,11 @@ def cutout(im, col, tint_seeds=()):
         a2 = 1 - k
         rgb[reg] = np.clip((c - k * b) / a2, 0, 255).astype(np.uint8)
         al[reg] = np.minimum(al[reg], a2[:, 0] * 255)
+    if shrink:
+        # drop loose specks, then pull the edge in and soften it again
+        lab, n = ndimage.label(al > 60)
+        if n > 1: al[lab != (np.argmax(ndimage.sum(np.ones_like(al), lab, np.arange(1, n + 1))) + 1)] = 0
+        al = ndimage.gaussian_filter(ndimage.grey_erosion(al, size=(2 * shrink + 1, 2 * shrink + 1)), 1.0)
     al = (al * np.asarray(disc_mask(im.width)).astype(np.float32) / 255).astype(np.uint8)
     return Image.fromarray(np.dstack([rgb, al]), 'RGBA')
 
@@ -98,7 +105,7 @@ def main():
         src = os.path.join(d, 'upscaled.png') if os.path.exists(os.path.join(d, 'upscaled.png')) else os.path.join(d, a['files']['original'])
         im = crop_circle(Image.open(src).convert('RGB')).resize((1024, 1024), Image.LANCZOS)
         col = bg_colour(im); a['bg'] = '#%02x%02x%02x' % col
-        cut = cutout(im, col, TINT.get(a['id'], ()))
+        cut = cutout(im, col, TINT.get(a['id'], ()), SHRINK.get(a['id'], 0))
         # every variant is the cut-out head on one flat colour: no vignette, no ring from the source
         flat = Image.new('RGB', (1024, 1024), col); flat.paste(cut.convert('RGB'), (0, 0), cut.split()[3])
         circ = flat.convert('RGBA'); circ.putalpha(disc_mask(1024))
