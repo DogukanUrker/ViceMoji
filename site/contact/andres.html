@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Andrés de León · vicemoji</title>
-<meta name="description" content="Andrés de León&#x27;s contact picture from GTA VI&#x27;s in-game phone, upscaled to 1024 px, with the original 128 px game file. free to download.">
+<meta name="description" content="Andrés de León&#x27;s contact picture from GTA VI&#x27;s in-game phone: square or round at 1024 px, and the original 128 px game file. free to download.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" href="/favicon.png">
@@ -15,12 +15,12 @@
 <link rel="canonical" href="https://vicemoji.dogukanurker.com/contact/andres">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Andrés de León · vicemoji">
-<meta property="og:description" content="Andrés de León&#x27;s contact picture from GTA VI&#x27;s in-game phone, upscaled to 1024 px, with the original 128 px game file. free to download.">
+<meta property="og:description" content="Andrés de León&#x27;s contact picture from GTA VI&#x27;s in-game phone: square or round at 1024 px, and the original 128 px game file. free to download.">
 <meta property="og:image" content="https://vicemoji.dogukanurker.com/contacts/up/og/contact_andres.jpg">
 <meta property="og:url" content="https://vicemoji.dogukanurker.com/contact/andres">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Andrés de León · vicemoji">
-<meta name="twitter:description" content="Andrés de León&#x27;s contact picture from GTA VI&#x27;s in-game phone, upscaled to 1024 px, with the original 128 px game file. free to download.">
+<meta name="twitter:description" content="Andrés de León&#x27;s contact picture from GTA VI&#x27;s in-game phone: square or round at 1024 px, and the original 128 px game file. free to download.">
 <meta name="twitter:image:alt" content="Andrés de León&#x27;s round contact picture next to the name">
 <meta name="twitter:image" content="https://vicemoji.dogukanurker.com/contacts/up/og/contact_andres.jpg">
 <link rel="stylesheet" href="/app.css">
@@ -50,8 +50,8 @@
 <div class="grid" id="grid" data-mode="square"></div>
 
 <h2 id="contacts">every contact picture in the game files</h2>
-<p class="lead">all 82 pictures named <code>contact_*</code> in the game's interface textures. the game stores them at only 128 × 128 px. the upscaled ones are made here at 1024 × 1024: fine detail like faces and small text is partly the model's guess. tap one to open it.</p>
-<div class="bar2"><div class="seg" id="c-mode" role="group" aria-label="size of the contact pictures"><button type="button" data-m="up">upscaled</button><button type="button" data-m="orig">original</button></div><input type="search" id="c-q" placeholder="search a name" aria-label="search a contact" autocomplete="off"><div class="all"><button type="button" id="call-btn" aria-haspopup="true" aria-expanded="false">download all</button><div id="call-menu" class="menu" hidden></div></div></div>
+<p class="lead">all 82 pictures named <code>contact_*</code> in the game's interface textures. tap one to get it.</p>
+<div class="bar2"><div class="seg" id="c-mode" role="group" aria-label="shape of the contact pictures"><button type="button" data-m="sq">square</button><button type="button" data-m="up">round</button><button type="button" data-m="orig">original</button></div><input type="search" id="c-q" placeholder="search a name" aria-label="search a contact" autocomplete="off"><div class="all"><button type="button" id="call-btn" aria-haspopup="true" aria-expanded="false">download all</button><div id="call-menu" class="menu" hidden></div></div></div>
 <p class="none" id="c-none" hidden>no contact with that name.</p>
 <div class="small" id="small"></div>
 
@@ -88,7 +88,29 @@
   </div>
 </div>
 
-<div id="lb" hidden><div class="box"><div class="pic"><img class="under" alt="" hidden><img class="top" alt=""><i class="bar" hidden></i></div><div class="cap"></div><div class="line"></div><div class="seg" id="lb-mode"><button type="button" data-m="up">upscaled</button><button type="button" data-m="orig">original</button><button type="button" data-m="cmp">compare</button></div><div class="seg" id="lb-size" hidden></div><div class="sub"></div><div class="row"><button id="lb-dl" class="main" type="button">download png</button><button id="lb-link" type="button">copy link</button><button id="lb-x" type="button">close</button></div><button type="button" class="pairbtn" id="lb-pair" hidden></button></div></div>
+<div id="lb" hidden>
+  <div class="panel">
+    <div class="picwrap"><div class="pic"><img class="under" alt="" hidden><img class="top" alt=""><i class="bar" hidden></i></div></div>
+    <div class="side">
+      <div class="top">
+        <h2 class="cap"></h2>
+        <span class="nav">
+          <button type="button" id="lb-prev" aria-label="previous contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button type="button" id="lb-next" aria-label="next contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+          <button type="button" id="lb-x" aria-label="close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        </span>
+      </div>
+      <div class="chips" id="lb-mode"><button type="button" data-m="sq">square</button><button type="button" data-m="up">round</button><button type="button" data-m="orig">original</button><button type="button" data-m="cmp">compare</button></div>
+      <p class="hint sub"></p>
+      <div class="opt" id="lb-opt"><div class="seg" id="lb-size"></div><span>px</span></div>
+      <div class="act one">
+        <button type="button" class="main" id="lb-dl">download png</button>
+        <button type="button" id="lb-link">copy link</button>
+      </div>
+      <button type="button" class="pairbtn" id="lb-pair" hidden></button>
+    </div>
+  </div>
+</div>
 <script src="/app.js"></script>
 </body>
 </html>

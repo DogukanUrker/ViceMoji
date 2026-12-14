@@ -84,7 +84,7 @@ def contact_og(n, name, out):
     while size > 60 and font(size, 900).getlength(name) > room: size -= 4
     dr.text((60, 350), name, font=font(size, 900), fill=(255, 255, 255), anchor='ls')
     dr.text((64, 420), 'vicemoji', font=font(54, 800), fill=(255, 255, 255), anchor='ls')
-    dr.text((64, 566), 'contact picture · upscaled · original', font=font(30, 600), fill=(150, 150, 150), anchor='ls')
+    dr.text((64, 566), 'contact picture · square · round · original', font=font(30, 600), fill=(150, 150, 150), anchor='ls')
     im.save(out, quality=88, optimize=True)
 
 def page(a, shell):
@@ -98,7 +98,7 @@ def contact_page(n, info, shell):
     os.makedirs(os.path.join(SITE, 'contact'), exist_ok=True); os.makedirs(os.path.join(SITE, 'contacts', 'up', 'og'), exist_ok=True)
     og_file = os.path.join(SITE, 'contacts', 'up', 'og', n + '.jpg')
     contact_og(n, name, og_file)
-    s = meta(shell, f'{name} · vicemoji', f"{name}'s contact picture from GTA VI's in-game phone, upscaled to 1024 px, with the original 128 px game file. free to download.",
+    s = meta(shell, f'{name} · vicemoji', f"{name}'s contact picture from GTA VI's in-game phone: square or round at 1024 px, and the original 128 px game file. free to download.",
              f"{name}'s round contact picture next to the name", f"{URL}/contacts/up/og/{n}.jpg", f"{URL}/contact/{key}")
     open(os.path.join(SITE, 'contact', key + '.html'), 'w', encoding='utf8').write(s)
 

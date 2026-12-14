@@ -97,21 +97,26 @@ p.lead code { color: #bbb; }
 }
 
 /* the small game pictures */
-.small { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 12px 10px; }
-@media (min-width: 760px) { .small { grid-template-columns: repeat(auto-fill, minmax(192px, 1fr)); gap: 14px; } }
-.small button { all: unset; cursor: zoom-in; color: var(--dim); font-size: 12px; text-align: center; overflow-wrap: anywhere; }
-.small img { width: 100%; height: auto; aspect-ratio: 1; display: block; margin-bottom: 4px; border-radius: 8px; }
-#lb { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, .9); display: grid; z-index: 20; padding: 16px; overflow-y: auto; }
-#lb .box { margin: auto; } /* stays in the middle, and can be scrolled when the screen is too low for it */
+/* the contacts: a second wall. square photo tiles edge to edge, the name on top */
+.small { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
+@media (min-width: 700px) { .small { grid-template-columns: repeat(6, 1fr); } }
+.ct { position: relative; display: block; aspect-ratio: 1; overflow: hidden; background: #000; color: #fff; text-decoration: none; cursor: pointer; }
+.ct[hidden] { display: none; }
+.ct img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: block; transition: transform .2s ease; }
+.ct:hover img { transform: scale(1.05); }
+.ct b { position: absolute; z-index: 1; left: 6%; right: 4%; top: 4.5%; font-weight: 800; letter-spacing: -0.04em; line-height: 1; font-size: clamp(12px, 4.2vw, 30px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-bottom: .14em; text-shadow: 0 1px 10px rgba(0, 0, 0, .75), 0 0 2px rgba(0, 0, 0, .5); }
+@media (min-width: 700px) { .ct b { font-size: clamp(14px, 2.1vw, 34px); } }
+.ct:focus-visible { outline: none; box-shadow: inset 0 0 0 4px #fff; }
+/* round and original: the round picture on a black tile */
+.small[data-mode="up"] .ct img, .small[data-mode="orig"] .ct img { top: 21%; left: 14%; width: 72%; height: 72%; border-radius: 50%; }
+.small[data-mode="orig"] .ct img { image-rendering: pixelated; }
+/* a contact opened: the same full screen view as an avatar, on black */
+#lb { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 20; background: #000; overflow-y: auto; -webkit-overflow-scrolling: touch; display: grid; }
 #lb[hidden] { display: none; }
-#lb .box { display: flex; flex-direction: column; align-items: center; gap: 12px; max-width: 100%; }
-#lb .pic { width: min(86vw, 62vh); max-width: none; border-radius: 14px; background: none; }
-/* like for the avatars: the small sizes are shown at their real size, in the middle */
+#lb .pic { background: none; border-radius: 0; }
+#lb .pic.round img.top, #lb .pic.round .under { border-radius: 50%; }
 #lb .pic img.top { top: 50%; left: 50%; width: min(100%, var(--px, 100%)); height: min(100%, var(--px, 100%)); transform: translate(-50%, -50%); }
-#lb .seg[hidden] { display: none; }
-#lb .pic img.px { image-rendering: pixelated; }
-#lb .pic .under { image-rendering: pixelated; }
-/* the pictures can never be picked up and dragged away by the browser: in compare, a drag has to move the line */
+#lb .pic img.px, #lb .pic .under { image-rendering: pixelated; }
 #lb .pic img { -webkit-user-drag: none; user-select: none; -webkit-user-select: none; }
 #lb .pic.cmp { cursor: ew-resize; touch-action: none; user-select: none; -webkit-user-select: none; }
 #lb .pic.cmp img { pointer-events: none; }
@@ -119,15 +124,10 @@ p.lead code { color: #bbb; }
 #lb .pic .bar { position: absolute; top: 0; bottom: 0; left: var(--x, 50%); width: 2px; margin-left: -1px; background: #fff; pointer-events: none; }
 #lb .pic .bar::after { content: ''; position: absolute; top: 50%; left: 50%; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; background: #fff; }
 #lb .pic .bar[hidden], #lb .pic .under[hidden] { display: none; }
-#lb .cap { font-weight: 700; }
-#lb .line { color: #cfcfcf; font-size: 13px; margin-top: -8px; text-align: center; max-width: 420px; }
-#lb .line:empty { display: none; }
-#lb .pairbtn { width: auto; margin-top: 0; }
-#lb .sub { color: var(--dim); font-size: 12.5px; margin-top: -8px; text-align: center; }
-#lb .row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
-#lb .row button { font: inherit; font-size: 14px; font-weight: 700; border: 0; border-radius: 999px; padding: 10px 18px; cursor: pointer; text-decoration: none; background: var(--chip); color: #fff; }
-#lb .row .main { background: var(--acc); color: #000; }
-#lb .seg button { font-size: 13px; padding: 6px 12px; }
+#lb .side h2 { color: #fff; }
+#lb .hint, #lb .opt { color: #9a9a9a; }
+#lb .opt[hidden] { display: none; }
+#lb .act button.main, #lb .act button.main:hover { background: var(--acc); color: #000; }
 .bar2 { margin: 0 0 16px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .bar2 .all { margin-left: auto; }
 #c-q { font: inherit; font-size: 14px; color: #fff; background: var(--chip); border: 0; border-radius: 999px; padding: 9px 14px; width: 190px; outline: none; -webkit-appearance: none; appearance: none; }
@@ -135,8 +135,7 @@ p.lead code { color: #bbb; }
 #c-q:focus { box-shadow: 0 0 0 2px #fff; }
 .none { color: var(--dim); margin: 0 0 16px; }
 .none[hidden] { display: none; }
-.small button[hidden] { display: none; }
-@media (max-width: 560px) { #c-q { order: 3; width: 100%; } }
+@media (max-width: 560px) { #c-q { order: -1; width: 100%; } }
 .bar2 .seg button { font-size: 13.5px; padding: 7px 13px; }
 
 /* the footer: the 16 colours as stripes, the name across them, the crew in front of their own colours.
@@ -212,3 +211,11 @@ body.wall #sheet.dark .act button.main, body.wall #sheet.dark .act button.main:h
 body.wall #sheet.dark .custom i.on { box-shadow: 0 0 0 2px #000, 0 0 0 4px #fff; }
 /* in the wall the footer runs edge to edge like the tiles */
 body.wall main > footer#foot { margin-left: 0; margin-right: 0; border-radius: 0; }
+/* the contact wall runs edge to edge like the avatars */
+body.wall main > #small { margin-left: 0; margin-right: 0; }
+/* its bar sticks like the first one and covers it. on phones the search row scrolls away, the buttons stay */
+body.wall main > .bar2 { position: sticky; top: 0; z-index: 6; margin: 0 0 6px; background: #000; padding: 10px max(16px, calc((100% - 1248px) / 2)); }
+@media (max-width: 560px) { body.wall main > .bar2 { top: -47px; } }
+@media (max-width: 380px) { .bar2 { gap: 8px; } .bar2 .seg button { font-size: 13px; padding: 7px 9px; } .bar2 .all > button { padding-left: 12px; padding-right: 12px; } }
+/* three logos sit on white: their names are black in the square wall */
+.small[data-mode="sq"] .ct.lt b { color: #000; text-shadow: none; }

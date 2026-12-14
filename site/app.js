@@ -141,7 +141,8 @@ fetch('/data.json').then((r) => r.json()).then((D) => {
     ['stickers', 'stickers', `${WEBP ? 'webp' : 'png'} · 512`, () => A.map((a) => [() => drawHead(a, 512, 16, WEBP ? 'image/webp' : 'image/png'), `${a.id}.${WEBP ? 'webp' : 'png'}`])],
   ];
   const CONTACT_PACKS = [
-    ['contacts-upscaled', 'upscaled', `webp · 1024 · ${nC}`, () => D.contacts.map((n) => [`/contacts/up/${n}.webp`, `${n}.webp`])],
+    ['contacts-square', 'square', `webp · 1024 · ${nC}`, () => D.contacts.map((n) => [`/contacts/sq/${n}.webp`, `${n}-square.webp`])],
+    ['contacts-upscaled', 'round', `webp · 1024 · ${nC}`, () => D.contacts.map((n) => [`/contacts/up/${n}.webp`, `${n}.webp`])],
     ['contacts-original', 'game files', `png · 128 · ${nC}`, () => D.contacts.map((n) => [`/contacts/${n}.png`, `${n}.png`])],
   ];
   const menus = [];
@@ -342,21 +343,23 @@ fetch('/data.json').then((r) => r.json()).then((D) => {
   sheet.onclick = (e) => { if (e.target === sheet && !WALL) close(); };
   swipe(pic, step);
 
-  // ---------- every contact picture: upscaled by default, the 128 px game file on request ----------
+  // ---------- every contact picture: a second wall of square tiles. square by default, round and the game file on request ----------
   const small = $('small'), cmode = $('c-mode'), lbMode = $('lb-mode'), lbPic = lb.querySelector('.pic'), lbImg = lb.querySelector('img.top'), lbUnder = lb.querySelector('img.under'), lbBar = lb.querySelector('.bar'), lbDl = $('lb-dl'), lbPair = $('lb-pair'), cq = $('c-q');
-  const cSrc = (n, m, thumb) => (m === 'orig' ? `/contacts/${n}.png` : `/contacts/up/${thumb ? 'thumb/' : ''}${n}.webp`);
-  let C = store.get('vm-contacts') === 'orig' ? 'orig' : 'up', cur = null, L = C;
-  // sizes of an upscaled contact picture. 2048 only where that file exists
-  const HD = new Set(D.contacts_hd || []), lbSize = $('lb-size'); let Z = 1024, zUrl = '', zTok = 0;
-  const upSrc = (n, z) => (z > 1024 && HD.has(n) ? `/contacts/up/2048/${n}.webp` : `/contacts/up/${n}.webp`);
-  const cells = D.contacts.map((n) => {
-    const x = el('button'), i = el('img'), name = cName(n); x.type = 'button'; i.loading = 'lazy'; i.decoding = 'async'; i.alt = name; i.width = i.height = 128;
+  // sq: made square here (the round middle is the game's picture, the corners are painted). up: the round picture, upscaled. orig: the game file
+  const cSrc = (n, m, thumb) => (m === 'orig' ? `/contacts/${n}.png` : m === 'sq' ? `/contacts/sq/${thumb ? 'thumb/' : ''}${n}.webp` : `/contacts/up/${thumb ? 'thumb/' : ''}${n}.webp`);
+  let C = ['sq', 'up', 'orig'].includes(store.get('vm-contacts')) ? store.get('vm-contacts') : 'sq', cur = null, L = C;
+  const lbSize = $('lb-size'); let Z = 1024, zUrl = '', zTok = 0;
+  // people first, then shops, logos and the empty picture
+  const thing = (n) => /^contact_(ahol|ammunation|billboard|default|payment_app|racer)/.test(n);
+  const order = [...D.contacts.filter((n) => !thing(n)), ...D.contacts.filter(thing)];
+  const cells = order.map((n) => {
+    const x = el('a', /^contact_(ahol|billboard|payment_app)$/.test(n) ? 'ct lt' : 'ct'), i = el('img'), name = cName(n).replace(/_/g, ' '); x.href = '/contact/' + cName(n); i.loading = 'lazy'; i.decoding = 'async'; i.alt = name; i.width = i.height = 480;
     if (INFO[n]) x.title = INFO[n].name;
-    x.append(i, name); x.onclick = () => openContact(n);
+    x.append(i, el('b', '', name)); x.onclick = (e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); openContact(n, true, i); };
     small.append(x); return [n, i, x];
   });
   function setContacts(m) {
-    C = m; store.set('vm-contacts', m);
+    C = m; store.set('vm-contacts', m); small.dataset.mode = m;
     for (const [n, i] of cells) { const src = cSrc(n, m, true); if (!i.src.endsWith(src)) i.src = src; }
     [...cmode.children].forEach((b) => b.classList.toggle('on', b.dataset.m === m));
   }
@@ -366,28 +369,39 @@ fetch('/data.json').then((r) => r.json()).then((D) => {
     for (const [name, , x] of cells) { const hit = !q || cName(name).includes(q) || (INFO[name] && INFO[name].name.toLowerCase().includes(q)); x.hidden = !hit; if (hit) n++; }
     $('c-none').hidden = n > 0;
   };
+  const SUB = { sq: 'made square here. the round middle is the game\'s picture, upscaled. the corners are painted by an image model.', up: 'the round picture, upscaled here. fine detail is the model\'s guess.', orig: 'the real game file, 128 × 128. this is all the game stores.', cmp: 'drag the line. left: the game file, right: the upscale.' };
   function showSmall() {
-    const info = INFO[cur];
-    const cmp = L === 'cmp';
-    const z = Z > 1024 && !HD.has(cur) ? 1024 : Z, tok = ++zTok;
+    const info = INFO[cur], cmp = L === 'cmp', sized = L === 'sq' || L === 'up', z = Z, tok = ++zTok;
     lbImg.classList.toggle('px', L === 'orig'); lbImg.alt = cName(cur);
-    lbPic.style.setProperty('--px', L === 'up' && z < 1024 ? z + 'px' : '100%');
-    if (L === 'up' && z < 1024) draw(cSrc(cur, 'up'), z).then((blob) => { if (tok !== zTok) return; if (zUrl) URL.revokeObjectURL(zUrl); zUrl = URL.createObjectURL(blob); lbImg.src = zUrl; }).catch(() => {});
-    else lbImg.src = L === 'orig' ? cSrc(cur, 'orig') : upSrc(cur, cmp ? 1024 : z);
-    lbSize.hidden = L !== 'up'; lbSize.innerHTML = '';
-    for (const v of [...(HD.has(cur) ? [2048] : []), 1024, 512, 256]) { const b = el('button', v === z ? 'on' : '', String(v)); b.type = 'button'; b.onclick = () => { Z = v; showSmall(); }; lbSize.append(b); }
+    lbPic.classList.toggle('round', L !== 'sq'); lbPic.style.setProperty('--px', sized && z < 1024 ? z + 'px' : '100%');
+    if (sized && z < 1024) draw(cSrc(cur, L), z).then((blob) => { if (tok !== zTok) return; if (zUrl) URL.revokeObjectURL(zUrl); zUrl = URL.createObjectURL(blob); lbImg.src = zUrl; }).catch(() => {});
+    else lbImg.src = cSrc(cur, cmp ? 'up' : L);
     lbPic.classList.toggle('cmp', cmp); lbUnder.hidden = lbBar.hidden = !cmp; if (cmp) lbUnder.src = cSrc(cur, 'orig');
-    lb.querySelector('.cap').textContent = info ? info.name : cName(cur);
-    lb.querySelector('.line').textContent = info ? info.line + '.' : '';
-    lb.querySelector('.sub').textContent = cmp ? `${cur} · drag the line. left: the game file, right: the upscale` : L === 'orig' ? `${cur} · 128 × 128 px, as stored in the game` : `${cur} · upscaled here, ${z} × ${z} px. fine detail is the model's guess`;
+    lb.querySelector('.cap').textContent = info ? info.name : cName(cur).replace(/_/g, ' ');
+    lb.querySelector('.sub').textContent = SUB[L];
     [...lbMode.children].forEach((b) => b.classList.toggle('on', b.dataset.m === L));
+    $('lb-opt').hidden = !sized; lbSize.innerHTML = '';
+    for (const v of [1024, 512, 256]) { const b = el('button', v === z ? 'on' : '', String(v)); b.type = 'button'; b.onclick = () => { Z = v; showSmall(); }; lbSize.append(b); }
     const ai = avatarOf(cur); lbPair.hidden = ai < 0;
     if (ai >= 0) { lbPair.innerHTML = ''; const t = el('img'); t.src = dir(A[ai]) + 'thumb.webp'; t.alt = ''; lbPair.append(t, `get ${short(A[ai])}'s avatar in every format`); lbPair.onclick = () => { closeContact(false); open(ai); }; }
   }
-  function openContact(n, push = true) {
-    const fresh = lb.hidden; cur = n; if (fresh) L = C; showSmall(); lb.hidden = false; document.body.classList.add('lock');
+  // the picture flies out of its tile to its place, like the avatars do
+  function flyContact(from) {
+    if (calm || !from || !lb.animate) return;
+    const a = from.getBoundingClientRect(), b = lbPic.getBoundingClientRect(); if (a.bottom < 0 || a.top > innerHeight || !b.width) return;
+    const g = el('img'); g.src = from.currentSrc || from.src; g.alt = '';
+    g.style.cssText = `position:fixed;left:0;top:0;width:${b.width}px;height:${b.width}px;z-index:26;pointer-events:none;transform-origin:0 0;will-change:transform;border-radius:${L === 'sq' ? '0' : '50%'}`;
+    document.body.append(g); lbPic.style.visibility = 'hidden';
+    lb.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: 'ease-out' });
+    g.animate([{ transform: `translate(${a.left}px, ${a.top}px) scale(${a.width / b.width})` }, { transform: `translate(${b.left}px, ${b.top}px) scale(1)` }], { duration: 400, easing: 'cubic-bezier(.22, .9, .24, 1)', fill: 'forwards' }).onfinish = () => {
+      lbPic.style.visibility = ''; g.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 140 }).onfinish = () => g.remove();
+    };
+  }
+  function openContact(n, push = true, from = null) {
+    const fresh = lb.hidden; cur = n; if (fresh) L = C; showSmall(); lb.hidden = false; document.body.classList.add('lock'); if (fresh) lb.scrollTop = 0;
     document.title = `${INFO[n] ? INFO[n].name : cName(n)} · vicemoji`;
     if (push) history[fresh ? 'pushState' : 'replaceState']({}, '', '/contact/' + cName(n));
+    if (fresh) flyContact(from);
   }
   function closeContact(push = true) {
     if (lb.hidden) return;
@@ -398,11 +412,15 @@ fetch('/data.json').then((r) => r.json()).then((D) => {
   [...cmode.children].forEach((b) => (b.onclick = () => setContacts(b.dataset.m)));
   [...lbMode.children].forEach((b) => (b.onclick = () => { L = b.dataset.m; showSmall(); }));
   lbDl.onclick = async () => {
-    try { const z = Z > 1024 && !HD.has(cur) ? 1024 : Z; if (L === 'orig') save(await grab(cSrc(cur, 'orig')), `${cur}.png`); else save(await draw(upSrc(cur, z), z), `${cur}-${z}.png`); flash(lbDl, 'saved'); } catch { flash(lbDl, 'that did not work'); }
+    try {
+      if (L === 'orig') save(await grab(cSrc(cur, 'orig')), `${cur}.png`);
+      else if (L === 'sq') save(await draw(cSrc(cur, 'sq'), Z), `${cur}-square-${Z}.png`);
+      else save(await draw(cSrc(cur, 'up'), Z), `${cur}-${Z}.png`);
+      flash(lbDl, 'saved');
+    } catch { flash(lbDl, 'that did not work'); }
   };
   $('lb-link').onclick = async () => { await copyText(location.origin + '/contact/' + cName(cur)); flash($('lb-link'), 'link copied'); };
-  $('lb-x').onclick = () => closeContact();
-  lb.onclick = (e) => { if (e.target === lb) closeContact(); };
+  $('lb-x').onclick = () => closeContact(); $('lb-prev').onclick = () => stepContact(-1); $('lb-next').onclick = () => stepContact(1);
   swipe(lbPic, (d) => { if (L !== 'cmp') stepContact(d); });
   // compare: the line follows the finger or the mouse
   const split = (e) => { if (L !== 'cmp') return; const r = lbPic.getBoundingClientRect(); lbPic.style.setProperty('--x', Math.max(0, Math.min(100, ((e.clientX - r.left) / r.width) * 100)) + '%'); };

@@ -10,7 +10,7 @@ the memoji-style contact avatars from GTA VI's in-game phone, in every format.
 
 - **16 avatars**, each as a square, a circle with transparent corners, a cut-out head, on any background colour you pick, as svg, as the big upscale, and as the original 128 px game file where a copy exists. every avatar has its own link, and every format can be downloaded for all of them at once as a zip.
 - **a wallpaper maker** at `/wallpaper`: pick a few avatars, a layout and a size, and download a phone or desktop wallpaper in their colours.
-- **every contact picture in the game files**: all 82 `contact_*` textures, upscaled to 1024 px by default, with the real 128 × 128 game file one tap away. the upscales are made here (`tools/build_contacts.py`): fine detail like faces and small text is partly the model's guess.
+- **every contact picture in the game files**: all 82 `contact_*` textures as a wall of square tiles, with the round picture and the real 128 × 128 game file one tap away. the upscales are made here (`tools/build_contacts.py`): fine detail like faces and small text is partly the model's guess. the game stores the pictures round, so in the square version the round middle is the game's picture and the four corners are painted by an image model (`tools/square_contacts.py`).
 - **a generator (experimental)**: make your own avatar in the same style. it needs a gpu, so it only runs locally. see below.
 
 the game stores these pictures at only 128 × 128 (`original.png`). every big version is an upscale (`upscale.jpg` from @SourceVI, `upscale.png` made here). names come from the game's file names where they are known, the rest are matched by look or by players. if a name is wrong, open an issue.
@@ -31,7 +31,8 @@ gives `avatars` (id, label, background colour, file names) and `contacts` (the 8
 | avatar, small | `/avatars/<id>/thumb.webp` (400 px), `thumb_cutout.webp` |
 | avatar, vector | `/avatars/<id>/vector.svg`, `vector_cutout.svg` |
 | avatar, game file | `/avatars/<id>/original.png` (128 px, only where `files.original` is set) |
-| contact, upscaled | `/contacts/up/<name>.webp` (1024 px), `/contacts/up/thumb/<name>.webp` (384 px) |
+| contact, square | `/contacts/sq/<name>.webp` (1024 px), `/contacts/sq/thumb/<name>.webp` (480 px) |
+| contact, round | `/contacts/up/<name>.webp` (1024 px), `/contacts/up/thumb/<name>.webp` (384 px) |
 | contact, game file | `/contacts/<name>.png` (128 px) |
 | a page per picture | `/<id>` and `/contact/<name without contact_>` |
 
