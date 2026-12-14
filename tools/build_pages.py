@@ -7,11 +7,13 @@
   site/avatars/<id>/og.jpg              share image for /<id>
   site/<id>.html                        the landing page with that avatar's title and share tags
   site/contact/<name>.html              the same for every contact picture, with site/contacts/up/og/<name>.jpg
+  site/wallpapers/<short name>.html     a copy of site/wallpapers/index.html for every phone wallpaper, with
+                                        site/wallpapers/img/og/<name>.jpg, and site/wallpapers/og.jpg for the page itself
   site/sitemap.xml, site/robots.txt     every page, for search engines
 
     python tools/build_pages.py /path/to/Inter-variable.ttf [ids...]
 
-run it again after every change to site/index.html or data.json.
+run it again after every change to site/index.html, site/wallpapers/index.html or data.json.
 needs pillow and the Inter variable font (https://github.com/rsms/inter, OFL).
 """
 import os, re, sys, json, html
@@ -102,27 +104,35 @@ def contact_page(n, info, shell):
              f"{name}'s round contact picture next to the name", f"{URL}/contacts/up/og/{n}.jpg", f"{URL}/contact/{key}")
     open(os.path.join(SITE, 'contact', key + '.html'), 'w', encoding='utf8').write(s)
 
-def _old_page(a, shell):
-    name = short(a['label']); t = html.escape(f'{name} · vicemoji', quote=True)
-    desc = html.escape(f"{a['label']}'s contact avatar from GTA VI's in-game phone. square, circle, transparent cutout, any background colour and svg. free to download.", quote=True)
-    alt = html.escape(f"{name}'s cartoon contact avatar next to the name", quote=True)
-    s = shell
-    def sub(pattern, value):
-        nonlocal s
-        s, n = re.subn(pattern, lambda m: m.group(1) + value + m.group(2), s, count=1)
-        assert n == 1, pattern
-    s, n = re.subn(r'<title>.*?</title>', lambda m: f'<title>{t}</title>', s, count=1); assert n == 1
-    sub(r'(<meta name="description" content=")[^"]*(")', desc)
-    sub(r'(<meta property="og:title" content=")[^"]*(")', t)
-    sub(r'(<meta property="og:description" content=")[^"]*(")', desc)
-    sub(r'(<meta property="og:image" content=")[^"]*(")', f"{URL}/avatars/{a['id']}/og.jpg")
-    sub(r'(<meta property="og:url" content=")[^"]*(")', f"{URL}/{a['id']}")
-    sub(r'(<link rel="canonical" href=")[^"]*(")', f"{URL}/{a['id']}")
-    sub(r'(<meta name="twitter:title" content=")[^"]*(")', t)
-    sub(r'(<meta name="twitter:description" content=")[^"]*(")', desc)
-    sub(r'(<meta name="twitter:image:alt" content=")[^"]*(")', alt)
-    sub(r'(<meta name="twitter:image" content=")[^"]*(")', f"{URL}/avatars/{a['id']}/og.jpg")
-    open(os.path.join(SITE, a['id'] + '.html'), 'w', encoding='utf8').write(s)
+def wall_key(n):
+    return re.sub(r'^([a-z]+)_\d+$', r'\1', n.replace('phone_home_background_', ''))
+
+def wall_page(n, shell):
+    # the wallpaper tall on the right, the way a phone shows it, the name big on black next to it
+    key = wall_key(n); name = f'wallpaper {key}' if key[0].isdigit() else f"{key}'s wallpaper"
+    d = os.path.join(SITE, 'wallpapers', 'img'); os.makedirs(os.path.join(d, 'og'), exist_ok=True)
+    W, H = 1200, 630
+    im = Image.new('RGB', (W, H), (0, 0, 0)); dr = ImageDraw.Draw(im)
+    ph = Image.open(os.path.join(d, n + '.png')).convert('RGB').resize((295, 590), Image.LANCZOS)
+    im.paste(ph, (W - 60 - 295, 20))
+    room = W - 60 - 295 - 64 - 40; size = 170
+    while size > 60 and font(size, 900).getlength(name) > room: size -= 4
+    dr.text((60, 350), name, font=font(size, 900), fill=(255, 255, 255), anchor='ls')
+    dr.text((64, 420), 'vicemoji', font=font(54, 800), fill=(255, 255, 255), anchor='ls')
+    dr.text((64, 566), 'phone wallpaper · from the game files', font=font(30, 600), fill=(150, 150, 150), anchor='ls')
+    im.save(os.path.join(d, 'og', n + '.jpg'), quality=88, optimize=True)
+    s = meta(shell, f'{name} · vicemoji', f"{name} from GTA VI's in-game phone, the game file as it is: 512 × 1024 png. free to download.",
+             f'{name} from the in-game phone next to its name', f'{URL}/wallpapers/img/og/{n}.jpg', f'{URL}/wallpapers/{key}')
+    open(os.path.join(SITE, 'wallpapers', key + '.html'), 'w', encoding='utf8').write(s)
+
+def walls_og(names):
+    # the share picture of the wallpapers page: eight wallpapers side by side (each exactly 150 x 300), the word under them
+    W, H = 1200, 630
+    im = Image.new('RGB', (W, H), (0, 0, 0)); dr = ImageDraw.Draw(im)
+    for i, n in enumerate(names[:8]):
+        im.paste(Image.open(os.path.join(SITE, 'wallpapers', 'img', n + '.png')).convert('RGB').resize((150, 300), Image.LANCZOS), (i * 150, 0))
+    f = font(196, 900); dr.text((W / 2, 300 + (H - 300) / 2 + 8), 'wallpapers', font=f, fill=(255, 255, 255), anchor='mm')
+    im.save(os.path.join(SITE, 'wallpapers', 'og.jpg'), quality=88, optimize=True)
 
 data = json.load(open(os.path.join(SITE, 'data.json'), encoding='utf8'))
 shell = open(os.path.join(SITE, 'index.html'), encoding='utf8').read()
@@ -135,13 +145,18 @@ for a in data['avatars']:
 if not ONLY:
     for n in data['contacts']: contact_page(n, (data.get('info') or {}).get(n), shell)
     print(len(data['contacts']), 'contact pages')
+    wshell = open(os.path.join(SITE, 'wallpapers', 'index.html'), encoding='utf8').read()
+    for n in data.get('wallpapers', []): wall_page(n, wshell)
+    # the share picture shows the colourful ones: 01 to 06 are one design in six colours, so it takes 05 to 12
+    numbered = [n for n in data.get('wallpapers', []) if re.search(r'background_\d', n)]
+    if numbered: walls_og(numbered[4:12])
+    print(len(data.get('wallpapers', [])), 'wallpaper pages')
 
 # sitemap and robots, so search engines find every avatar page
 if not ONLY:
     import datetime
     day = datetime.date.today().isoformat()
-    # /phone and /call exist but are not linked or listed yet
-    urls = [URL + '/'] + [f"{URL}/{a['id']}" for a in data['avatars']] + [URL + '/wallpaper', URL + '/about', URL + '/generator'] + [f"{URL}/contact/{n.replace('contact_', '')}" for n in data['contacts']]
+    urls = [URL + '/'] + [f"{URL}/{a['id']}" for a in data['avatars']] + [URL + '/wallpaper', URL + '/wallpapers', URL + '/phone', URL + '/call', URL + '/about', URL + '/generator'] + [f"{URL}/contact/{n.replace('contact_', '')}" for n in data['contacts']] + [f"{URL}/wallpapers/{wall_key(n)}" for n in data.get('wallpapers', [])]
     xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{u}</loc><lastmod>{day}</lastmod></url>\n' for u in urls) + '</urlset>\n'
     open(os.path.join(SITE, 'sitemap.xml'), 'w', encoding='utf8').write(xml)
     open(os.path.join(SITE, 'robots.txt'), 'w', encoding='utf8').write(f'User-agent: *\nAllow: /\n\nSitemap: {URL}/sitemap.xml\n')

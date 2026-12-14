@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <style>
 /* the look follows screenshots of the game's phone: light grey page, slightly lighter rows, green accent */
-:root { --page: #eeeeef; --row: #f9f9f9; --ink: #1c1c1e; --name: #3a3a3c; --dim: #6e6e73; --green: #2f9440; --blue: #4a9fd0; --body: #e9e7e4; --red: #ec363e; }
+:root { --page: #e7e7e9; --row: #fafafa; --focus: #6b6b6b; --ink: #1c1c1e; --name: #3a3a3c; --dim: #6e6e73; --green: #2f9440; --blue: #4a9fd0; --body: #e9e7e4; --red: #ec363e; }
 * { box-sizing: border-box; }
 html, body { height: 100%; }
 body { margin: 0; background: #000; color: #fff; font: 15px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; overflow: hidden; }
@@ -31,8 +31,11 @@ button { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent
 .about p { color: #8b8b8b; margin: 0 0 12px; }
 .about a.pill { display: inline-block; color: #000; background: #fff; text-decoration: none; font-weight: 700; font-size: 14px; padding: 8px 14px; border-radius: 999px; margin: 0 6px 6px 0; }
 .about a.pill.pink { background: #f36da7; }
-.hud { justify-self: start; align-self: end; color: #fff; font-weight: 800; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; line-height: 2; padding-bottom: 30px; }
-.hud i { font-style: normal; display: inline-grid; place-items: center; width: 22px; height: 22px; border: 2px solid #fff; border-radius: 50%; font-size: 11px; margin-left: 8px; letter-spacing: 0; }
+/* the key hints: the word, then its key in a ring. a long key name like esc gets a longer ring */
+.hud { justify-self: start; align-self: end; display: grid; justify-items: end; gap: 8px; color: #fff; font-weight: 800; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; line-height: 1; padding-bottom: 30px; }
+.hud span { display: flex; align-items: center; gap: 9px; }
+.hud i { font-style: normal; display: grid; place-items: center; box-sizing: border-box; min-width: 24px; height: 24px; padding: 0 6px; border: 2px solid #fff; border-radius: 99px; font-size: 10px; line-height: 1; letter-spacing: .04em; }
+.hud i.ret { padding: 0; font-size: 13px; }
 
 /* the phone body: tall, rounded, thick top and bottom bezel, a screen with square corners */
 .phone { --h: min(calc(100vh - 36px), 860px); height: var(--h); width: calc(var(--h) / 2); background: var(--body); border-radius: calc(var(--h) * 0.06); padding: calc(var(--h) * 0.07) calc(var(--h) * 0.015) calc(var(--h) * 0.09); position: relative; box-shadow: inset 0 0 0 2px #cfccc7; }
@@ -43,45 +46,49 @@ button { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent
 .view { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; flex-direction: column; }
 .view[hidden] { display: none; }
 .scroll { flex: 1; overflow-y: auto; padding: 4cqw 5.5cqw 8cqw; scrollbar-width: thin; scrollbar-color: #bdbdc2 transparent; }
-.head { position: relative; height: 13cqw; flex: none; display: grid; place-items: center; border-bottom: 1px solid #dcdce0; font-weight: 700; font-size: 4.6cqw; }
-.head button { position: absolute; left: 2cqw; top: 0; height: 100%; width: 11cqw; border: 0; background: none; cursor: pointer; color: var(--ink); display: grid; place-items: center; padding: 0; }
-.head button svg { width: 6cqw; height: 6cqw; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; display: block; }
-.chips { flex: none; display: flex; gap: 3cqw; overflow-x: auto; padding: 4cqw 5.5cqw 2cqw; scrollbar-width: none; }
+#home .scroll { padding-top: 11cqw; }
+/* sizes on these screens are measured from two gameplay captures, flattened to a straight-on view (research/phone-ref 01 and 03).
+   one unit is 1% of the screen width. colours are estimates: the captures are lit by the scene */
+.head { position: relative; height: 12.5cqw; flex: none; display: grid; place-items: center; border-bottom: 1px solid #d6d6da; font-weight: 700; font-size: 5.3cqw; }
+.head button { position: absolute; left: 1.5cqw; top: 0; height: 100%; width: 10cqw; border: 0; background: none; cursor: pointer; color: var(--ink); display: grid; place-items: center; padding: 0; }
+.head button svg { width: 7.6cqw; height: 7.6cqw; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; display: block; }
+.chips { flex: none; display: flex; gap: 2cqw; overflow-x: auto; padding: 5cqw 5cqw 2cqw; scrollbar-width: none; }
 .chips::-webkit-scrollbar { display: none; }
-.chips button { flex: none; width: 12.5cqw; height: 12.5cqw; border-radius: 50%; border: 0.5cqw solid var(--green); background: #fff; color: var(--green); font-weight: 800; font-size: 4.4cqw; cursor: pointer; padding: 0; }
-.chips button.on { background: var(--green); color: #fff; }
-.letter { color: var(--dim); font-size: 4.2cqw; margin: 6cqw 1cqw 4cqw; }
-.letter:first-child { margin-top: 1cqw; }
-.rowb { display: flex; align-items: center; gap: 4cqw; width: 100%; min-height: 19cqw; padding: 2.4cqw 3cqw; margin: 0 0 3cqw; border: 1px solid #e3e3e6; border-bottom-color: #d3d3d8; border-radius: 1.8cqw; background: var(--row); color: var(--name); font-size: 4.6cqw; text-align: left; cursor: pointer; outline: 0.6cqw solid transparent; outline-offset: 0.8cqw; }
+.chips button { flex: none; width: 13.5cqw; height: 13.5cqw; border-radius: 50%; border: 0.4cqw solid #838a82; background: none; color: #4d5a4d; font-weight: 700; font-size: 5.2cqw; cursor: pointer; padding: 0; }
+.chips button.on { background: var(--green); border-color: var(--green); color: #dcf3dc; }
+.letter { color: var(--name); font-weight: 700; font-size: 5.2cqw; margin: 8.8cqw 1cqw 9.3cqw; }
+.letter:first-child { margin-top: 2cqw; }
+.rowb { display: flex; align-items: center; gap: 3.7cqw; width: 100%; min-height: 18.5cqw; padding: 1.6cqw 2cqw; margin: 0 0 4.8cqw; border: 0.3cqw solid #d9d9dd; border-radius: 2cqw; background: var(--row); color: var(--name); font-size: 5.3cqw; font-weight: 600; text-align: left; cursor: pointer; outline: 0.7cqw solid transparent; outline-offset: 0.4cqw; }
 .rowb img { width: 14.5cqw; height: 14.5cqw; border-radius: 50%; flex: none; object-fit: cover; }
-.rowb:focus-visible, .rowb.on { outline-color: var(--green); }
-.rowb .ic { width: 12cqw; height: 12cqw; border-radius: 50%; flex: none; display: grid; place-items: center; background: #1f6b2e; }
+.rowb:focus-visible, .rowb.on { outline-color: var(--focus); }
+.rowb .ic { width: 14.5cqw; height: 14.5cqw; border-radius: 50%; flex: none; display: grid; place-items: center; background: #1f6b2e; }
 .rowb .ic svg { width: 62%; height: 62%; fill: #fff; }
-.label { display: flex; align-items: center; gap: 2cqw; color: var(--name); font-size: 4cqw; margin: 5cqw 1cqw 4cqw; }
-.label i { width: 4.4cqw; height: 4.4cqw; border-radius: 50%; background: conic-gradient(#e0518c, #f2b03b, #44b06a, #4a9fd0, #8c63d9, #e0518c); }
+.label { display: flex; align-items: center; gap: 2cqw; color: var(--name); font-weight: 600; font-size: 5.2cqw; margin: 8.8cqw 1cqw 9.8cqw; }
+.label i { width: 6.5cqw; height: 6.5cqw; border-radius: 50%; background: conic-gradient(#e0518c, #f2b03b, #44b06a, #4a9fd0, #8c63d9, #e0518c); }
 
 /* a contact is not a page in the game: a sheet slides up over the list */
-.sheet { position: absolute; left: 0; right: 0; bottom: 0; background: #fff; border-radius: 5cqw 5cqw 0 0; padding: 3cqw 5.5cqw 6cqw; box-shadow: 0 -2px 14px rgba(0, 0, 0, .12); transform: translateY(105%); transition: transform .22s ease; }
+.sheet { position: absolute; left: 0; right: 0; bottom: 0; background: #fff; border-radius: 4cqw 4cqw 0 0; padding: 3.4cqw 5cqw 6cqw; box-shadow: 0 -2px 14px rgba(0, 0, 0, .12); transform: translateY(105%); transition: transform .22s ease; }
 .sheet.open { transform: none; }
-.sheet::before { content: ''; display: block; width: 35%; height: 1cqw; border-radius: 99px; background: #c7c7cc; margin: 0 auto 4cqw; }
-.sheet .who { display: flex; align-items: center; gap: 3cqw; margin: 0 1cqw 4cqw; color: var(--ink); font-weight: 700; font-size: 4.6cqw; }
-.sheet .who small { display: block; color: var(--dim); font-weight: 400; font-size: 3.4cqw; line-height: 1.3; }
-.act { display: flex; align-items: center; gap: 3cqw; width: 100%; padding: 3cqw; margin: 0 0 2.4cqw; border: 1px solid #e3e3e6; border-radius: 1.8cqw; background: #f6f6f7; color: var(--name); font-size: 4.4cqw; text-align: left; cursor: pointer; text-decoration: none; outline: 0.6cqw solid transparent; outline-offset: 0.6cqw; }
-.act:focus-visible { outline-color: var(--green); }
-.act .dot { width: 8cqw; height: 8cqw; border-radius: 50%; flex: none; display: grid; place-items: center; }
+.sheet::before { content: ''; display: block; width: 34%; height: .8cqw; border-radius: 99px; background: #c7c7cc; margin: 0 auto 6cqw; }
+.act { display: flex; align-items: center; gap: 2cqw; width: 100%; min-height: 11cqw; padding: 0 3cqw; margin: 0 0 2.5cqw; border: 0.3cqw solid #e3e3e6; border-radius: 2cqw; background: #f9f9fa; color: var(--name); font-size: 5.3cqw; font-weight: 600; text-align: left; cursor: pointer; text-decoration: none; outline: 0.7cqw solid transparent; outline-offset: 0.3cqw; }
+.act:focus-visible { outline-color: var(--focus); }
+.act .dot { width: 6.5cqw; height: 6.5cqw; border-radius: 50%; flex: none; display: grid; place-items: center; }
 .act .dot svg { width: 58%; height: 58%; fill: #fff; }
-.act .go { margin-left: auto; width: 5cqw; height: 5cqw; stroke: var(--dim); fill: none; stroke-width: 2; }
-.shade { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, .08); }
+.act .go { margin-left: auto; width: 5.5cqw; height: 5.5cqw; stroke: #4a4a4c; fill: none; stroke-width: 2.2; }
+.shade { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, .15); }
 .shade[hidden] { display: none; }
 
-/* the call screen: soft blurred wallpaper, one round picture, the name, a timer, one red button */
-#call { background: #8fb1aa; color: #f2f4f4; align-items: center; overflow: hidden; }
-#call .wall { position: absolute; top: -20%; left: -20%; width: 140%; height: 140%; filter: blur(12cqw); background: radial-gradient(circle at 62% 8%, #88778f 0 22%, transparent 46%), radial-gradient(circle at 92% 55%, #b9bec6 0 20%, transparent 46%), radial-gradient(circle at 40% 96%, #98a19f 0 22%, transparent 50%), #7baba1; }
-#call img { position: absolute; top: 30%; left: 50%; width: 40cqw; height: 40cqw; margin: -20cqw 0 0 -20cqw; border-radius: 50%; object-fit: cover; }
-#call .nm { position: absolute; top: 45.5%; left: 0; right: 0; text-align: center; font-weight: 700; font-size: 8.4cqw; letter-spacing: -0.01em; padding: 0 6cqw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-#call .tm { position: absolute; top: 52%; left: 0; right: 0; text-align: center; font-size: 5cqw; font-variant-numeric: tabular-nums; }
-#call button { position: absolute; top: 76%; left: 50%; width: 21cqw; height: 21cqw; margin: -10.5cqw 0 0 -10.5cqw; border-radius: 50%; border: 0; background: var(--red); cursor: pointer; display: grid; place-items: center; }
-#call button svg { width: 52%; height: 52%; fill: #fff; transform: rotate(135deg); }
+/* the call screen. every size and place is measured from the official screenshot, flattened to a straight-on view
+   (research/phone-ref 04): picture 38% of the width at 30.2% of the height, name 7.1% with its capitals centred at 46.75%,
+   timer 5% centred at 51.55%, red button 19.5% at 76.9%. behind it the phone's wallpaper, stretched to the screen, blurred and
+   lightened like the game does it (made by tools/build_wallpapers.py) */
+#call { background: #8fa1a6 url(/wallpapers/img/call/phone_home_background_01.webp) center / 100% 100% no-repeat; color: #f2f4f4; align-items: center; overflow: hidden; }
+#call img { position: absolute; top: 30.2%; left: 50%; width: 38cqw; height: 38cqw; margin: -19cqw 0 0 -19cqw; border-radius: 50%; object-fit: cover; }
+#call .nm { position: absolute; top: 46.75%; left: 0; right: 0; transform: translateY(-50%); text-align: center; font-weight: 700; font-size: 7.1cqw; line-height: 1.3; letter-spacing: -0.01em; padding: 0 6cqw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#call .tm { position: absolute; top: 51.55%; left: 0; right: 0; transform: translateY(-50%); text-align: center; font-size: 5cqw; line-height: 1.3; font-variant-numeric: tabular-nums; }
+#call button { position: absolute; top: 76.9%; left: 50%; width: 19.5cqw; height: 19.5cqw; margin: -9.75cqw 0 0 -9.75cqw; padding: 0; border-radius: 50%; border: 0; background: radial-gradient(circle at 50% 62%, #ee5148, #e7393c 72%); cursor: pointer; }
+/* the handset is traced from the same screenshot, in a box that is the whole button */
+#call button svg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; fill: #fff; }
 
 @media (max-width: 900px) {
   body { overflow: auto; }
@@ -113,16 +120,24 @@ button { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent
         <div class="sheet" id="sheet" aria-hidden="true"></div>
       </div>
       <div class="view" id="call" hidden>
-        <div class="wall"></div>
         <img alt=""><div class="nm"></div><div class="tm">00:00</div>
-        <button type="button" id="end" aria-label="end the call"><svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></button>
+        <button type="button" id="end" aria-label="end the call"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M15.5 46C15.5 39.5 21.5 35.6 30 34.2C36 33 43 32.4 50 32.4C57 32.4 64 33 70 34.2C78.5 35.6 84.5 39.5 84.5 46L84.5 49.7Q84.5 51.2 83 51.2L68 51.2Q66.5 51.2 66.5 49.7L66.5 45.2Q66.5 42.2 63.5 42.2L36.5 42.2Q33.5 42.2 33.5 45.2L33.5 49.7Q33.5 51.2 32 51.2L17 51.2Q15.5 51.2 15.5 49.7ZM16.5 53.3L32.5 53.3Q33.5 53.3 33.5 54.3L33.5 56.8Q33.5 57.8 32.5 57.8L16.5 57.8Q15.5 57.8 15.5 56.8L15.5 54.3Q15.5 53.3 16.5 53.3ZM67.5 53.3L83.5 53.3Q84.5 53.3 84.5 54.3L84.5 56.8Q84.5 57.8 83.5 57.8L67.5 57.8Q66.5 57.8 66.5 56.8L66.5 54.3Q66.5 53.3 67.5 53.3Z"/></svg></button>
       </div>
     </div>
   </div>
-  <div class="hud">select<i>&#8629;</i><br>back<i>esc</i></div>
+  <div class="hud"><span>select<i class="ret">&#8629;</i></span><span>back<i>esc</i></span></div>
 </div>
 <script>
 const $ = (id) => document.getElementById(id);
+// moves a row or a letter into view inside the phone's own list. scrollIntoView would also scroll the whole page,
+// which on a small screen jumps the page down
+function bring(node, where, smooth) {
+  const box = node.closest('.scroll, .sheet'); if (!box || !box.classList.contains('scroll')) return;
+  const r = node.getBoundingClientRect(), b = box.getBoundingClientRect(); let top = box.scrollTop + r.top - b.top;
+  if (where === 'center') top -= (box.clientHeight - r.height) / 2;
+  else if (where === 'nearest') { if (r.top >= b.top + 6 && r.bottom <= b.bottom - 6) return; top = r.top < b.top + 6 ? top - 10 : top - box.clientHeight + r.height + 10; }
+  box.scrollTo({ top, behavior: smooth ? 'smooth' : 'auto' });
+}
 const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
 const PHONE = '<svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>';
 const PEOPLE = '<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.6"/><path d="M2 20c0-3.600 3.100-6 7-6s7 2.400 7 6z"/><circle cx="17" cy="9" r="2.800"/><path d="M15.5 14.2c3.5-.6 6.5 1.5 6.5 5.8h-4.3c0-2.3-.8-4.3-2.2-5.800z"/></svg>';
@@ -142,27 +157,27 @@ fetch('/data.json').then((r) => r.json()).then((D) => {
     const raw = n.replace('contact_', ''), i = info[n], a = D.avatars.find((x) => x.texture === n + '_b');
     // the game shows a short name. the file name is that name, except for brands the wiki spells with marks
     const name = i && i.name.toLowerCase().replace(/[^a-z0-9]/g, '') === raw.replace(/_/g, '') ? i.name : cap(raw);
-    people.push({ key: n, name, full: i ? i.name : '', line: i ? i.line : '', pic: a ? `/avatars/${a.id}/thumb.webp` : `/contacts/up/thumb/${n}.webp`, big: a ? `/avatars/${a.id}/circle.png` : `/contacts/up/${n}.webp`, page: a ? '/' + a.id : '/contact/' + raw });
+    people.push({ key: n, name, pic: a ? `/avatars/${a.id}/thumb.webp` : `/contacts/up/thumb/${n}.webp`, big: a ? `/avatars/${a.id}/circle.png` : `/contacts/up/${n}.webp`, page: a ? '/' + a.id : '/contact/' + raw });
   }
-  for (const a of D.avatars) if (!a.texture) { const i = info[a.id]; people.push({ key: a.id, name: a.label.split(' (')[0], full: i ? i.name : '', line: i ? i.line : '', pic: `/avatars/${a.id}/thumb.webp`, big: `/avatars/${a.id}/circle.png`, page: '/' + a.id }); }
+  for (const a of D.avatars) if (!a.texture) { const i = info[a.id]; people.push({ key: a.id, name: a.label.split(' (')[0], pic: `/avatars/${a.id}/thumb.webp`, big: `/avatars/${a.id}/circle.png`, page: '/' + a.id }); }
   people.sort((x, y) => x.name.localeCompare(y.name));
 
   const row = (p) => { const b = el('button', 'rowb'), im = el('img'); b.type = 'button'; im.src = p.pic; im.alt = ''; im.loading = 'lazy'; b.append(im, p.name); b.onclick = () => openSheet(p, b); return b; };
   // first screen: the all contacts button and a few suggested ones
   const home = $('home-list'), allBtn = el('button', 'rowb'), ic = el('span', 'ic'); allBtn.type = 'button'; ic.innerHTML = PEOPLE; allBtn.append(ic, 'All Contacts'); allBtn.onclick = () => { show('all'); list.querySelector('.rowb')?.focus({ preventScroll: true }); };
   const lab = el('div', 'label'); lab.append(el('i'), 'Suggested'); home.append(allBtn, lab);
-  for (const k of ['jason', 'contact_lucia', 'cal', 'contact_brian', 'contact_boobie']) { const p = people.find((x) => x.key === k || x.key === 'contact_' + k); if (p) { const b = el('button', 'rowb'), im = el('img'); b.type = 'button'; im.src = p.pic; im.alt = ''; b.append(im, p.name); b.onclick = () => { show('all'); const t = rows.find((r) => r[0] === p); t[1].scrollIntoView({ block: 'center' }); openSheet(p, t[1]); }; home.append(b); } }
+  for (const k of ['jason', 'contact_lucia', 'cal', 'contact_brian', 'contact_boobie']) { const p = people.find((x) => x.key === k || x.key === 'contact_' + k); if (p) { const b = el('button', 'rowb'), im = el('img'); b.type = 'button'; im.src = p.pic; im.alt = ''; b.append(im, p.name); b.onclick = () => { show('all'); const t = rows.find((r) => r[0] === p); bring(t[1], 'center'); openSheet(p, t[1]); }; home.append(b); } }
 
   // all contacts: letter chips, then the rows under their letters
   const list = $('list'), chips = $('chips'), marks = {};
   let last = '';
   for (const p of people) {
     const L = p.name[0].toUpperCase();
-    if (L !== last) { last = L; const h = el('div', 'letter', L); list.append(h); marks[L] = h; const c = el('button', '', L); c.type = 'button'; c.onclick = () => { h.scrollIntoView({ block: 'start', behavior: 'smooth' }); }; chips.append(c); }
+    if (L !== last) { last = L; const h = el('div', 'letter', L); list.append(h); marks[L] = h; const c = el('button', '', L); c.type = 'button'; c.onclick = () => bring(h, 'start', true); chips.append(c); }
     const b = row(p); list.append(b); rows.push([p, b]);
   }
   const letters = Object.keys(marks);
-  const mark = () => { const top = list.getBoundingClientRect().top + 30; let on = letters[0]; for (const L of letters) if (marks[L].getBoundingClientRect().top <= top) on = L; [...chips.children].forEach((c) => { const is = c.textContent === on; if (is && !c.classList.contains('on')) c.scrollIntoView({ inline: 'center', block: 'nearest' }); c.classList.toggle('on', is); }); };
+  const mark = () => { const top = list.getBoundingClientRect().top + 30; let on = letters[0]; for (const L of letters) if (marks[L].getBoundingClientRect().top <= top) on = L; [...chips.children].forEach((c) => { const is = c.textContent === on; if (is && !c.classList.contains('on')) chips.scrollTo({ left: chips.scrollLeft + c.getBoundingClientRect().left - chips.getBoundingClientRect().left - (chips.clientWidth - c.offsetWidth) / 2, behavior: 'smooth' }); c.classList.toggle('on', is); }); };
   list.addEventListener('scroll', mark, { passive: true }); mark();
 
   // the sheet for one contact
@@ -170,11 +185,10 @@ fetch('/data.json').then((r) => r.json()).then((D) => {
   function openSheet(p, b) {
     cur = p; rows.forEach((r) => r[1].classList.toggle('on', r[1] === b));
     sheet.innerHTML = '';
-    const who = el('div', 'who'), t = el('div'); t.append(p.full || p.name); if (p.line) t.append(el('small', '', p.line + '.')); who.append(t);
     const call = el('button', 'act'); call.type = 'button'; call.innerHTML = `<span class="dot" style="background:var(--green)">${PHONE}</span>Call${GO}`; call.onclick = () => startCall(p);
     const get = el('a', 'act'); get.href = p.page; get.innerHTML = `<span class="dot" style="background:#f36da7">${DOWN}</span>Get the picture${GO}`;
     const mk = el('a', 'act'); mk.href = '/call?p=' + encodeURIComponent(p.key.replace('contact_', '')) + '&n=' + encodeURIComponent(p.name); mk.innerHTML = `<span class="dot" style="background:var(--blue)">${PEOPLE}</span>Make a call screen${GO}`;
-    sheet.append(who, call, get, mk); sheet.classList.add('open'); sheet.setAttribute('aria-hidden', 'false'); shade.hidden = false; call.focus({ preventScroll: true });
+    sheet.append(call, get, mk); sheet.classList.add('open'); sheet.setAttribute('aria-hidden', 'false'); shade.hidden = false; call.focus({ preventScroll: true });
   }
   function closeSheet() { if (!sheet.classList.contains('open')) return false; sheet.classList.remove('open'); sheet.setAttribute('aria-hidden', 'true'); shade.hidden = true; const b = rows.find((r) => r[0] === cur); rows.forEach((r) => r[1].classList.remove('on')); b && b[1].focus({ preventScroll: true }); return true; }
   shade.onclick = closeSheet;
@@ -194,11 +208,11 @@ fetch('/data.json').then((r) => r.json()).then((D) => {
     if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
     const box = !views.home.hidden ? home : sheet.classList.contains('open') ? sheet : !views.all.hidden ? list : null; if (!box) return;
     const items = [...box.querySelectorAll('button, a')], i = items.indexOf(document.activeElement), n = items[Math.max(0, Math.min(items.length - 1, i + (e.key === 'ArrowDown' ? 1 : -1)))];
-    if (n) { e.preventDefault(); n.focus(); n.scrollIntoView({ block: 'nearest' }); }
+    if (n) { e.preventDefault(); n.focus({ preventScroll: true }); bring(n, 'nearest'); }
   });
   allBtn.focus({ preventScroll: true });
   // a link can open one contact: /phone#kenton
-  const want = decodeURIComponent(location.hash.slice(1)).toLowerCase(); if (want) { const t = rows.find((r) => r[0].name.toLowerCase() === want || r[0].key.replace('contact_', '') === want); if (t) { show('all'); t[1].scrollIntoView({ block: 'center' }); openSheet(t[0], t[1]); } }
+  const want = decodeURIComponent(location.hash.slice(1)).toLowerCase(); if (want) { const t = rows.find((r) => r[0].name.toLowerCase() === want || r[0].key.replace('contact_', '') === want); if (t) { show('all'); bring(t[1], 'center'); openSheet(t[0], t[1]); } }
 });
 </script>
 <!-- visit counts (vercel web analytics, no cookies). only loads on the deployed https site -->

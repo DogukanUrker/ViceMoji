@@ -1,11 +1,13 @@
-:root { --bg: #000; --fg: #fff; --dim: #8b8b8b; --line: #262626; --tile: #141414; --chip: #1f1f1f; --acc: #f36da7; --check: conic-gradient(#1a1a1a 25%, #242424 0 50%, #1a1a1a 0 75%, #242424 0); }
+/* --gut: the side margin of the text and the bars. the two walls and the footer run edge to edge */
+:root { --bg: #000; --fg: #fff; --dim: #8b8b8b; --line: #262626; --chip: #1f1f1f; --acc: #f36da7; --gut: max(16px, calc((100% - 1248px) / 2)); }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
 body.lock { overflow: hidden; }
 button { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent; }
-main { max-width: 1280px; margin: 0 auto; padding: 22px 16px 60px; }
-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
+/* main carries its own black, so the page colour behind it can follow an opened avatar (the phone's status bar takes that colour) */
+main { padding-top: 22px; background: #000; min-height: 100vh; }
+header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 var(--gut) 6px; }
 h1 { font-size: 26px; margin: 0; letter-spacing: -0.02em; }
 h1 a { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; }
 h1 img { width: 34px; height: 34px; border-radius: 9px; }
@@ -13,12 +15,12 @@ header nav { display: flex; gap: 8px; }
 header nav a { text-decoration: none; font-weight: 700; font-size: 14px; padding: 8px 14px; border-radius: 999px; white-space: nowrap; }
 header a.gh { color: #000; background: var(--fg); }
 header a.wp { color: #000; background: var(--acc); }
-h2 { font-size: 19px; margin: 52px 0 6px; }
-p.lead { color: var(--dim); margin: 0 0 14px; max-width: 780px; }
+h2 { font-size: 19px; margin: 52px var(--gut) 6px; scroll-margin-top: 70px; }
+p.lead { color: var(--dim); margin: 0 var(--gut) 14px; max-width: 780px; }
 p.lead code { color: #bbb; }
 
-/* one set of controls for every avatar */
-.bar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0; margin-bottom: 6px; background: var(--bg); }
+/* one set of controls for every avatar. the bar sticks on scroll, so its black reaches both edges of the screen */
+.bar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px var(--gut); margin-bottom: 6px; background: var(--bg); }
 .seg { display: inline-flex; background: var(--chip); border-radius: 999px; padding: 3px; }
 .seg button { border: 0; background: none; color: #cfcfcf; font-weight: 700; font-size: 14px; padding: 7px 14px; border-radius: 999px; cursor: pointer; }
 .seg button.on { background: var(--fg); color: #000; }
@@ -33,33 +35,43 @@ p.lead code { color: #bbb; }
 .all .menu hr { border: 0; border-top: 1px solid var(--line); margin: 5px 4px; }
 .all .menu small { color: var(--dim); font-size: 12px; padding: 4px 10px 2px; }
 
-/* the faces */
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 18px 14px; }
-@media (min-width: 900px) { .grid { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 22px 16px; } }
-.tile { color: inherit; text-decoration: none; display: block; cursor: pointer; }
-.tile .ph { display: block; aspect-ratio: 1; border-radius: 22px; overflow: hidden; transition: border-radius .28s ease, transform .15s ease; background: var(--tile); }
-.tile .ph img { width: 100%; height: 100%; display: block; }
-.tile:hover .ph { transform: scale(1.025); }
-.tile:focus-visible { outline: none; }
-.tile:focus-visible .ph { box-shadow: 0 0 0 3px var(--fg); }
-.tile .nm { display: block; text-align: center; font-weight: 700; margin-top: 8px; }
-.grid[data-mode="circle"] .ph { border-radius: 50%; }
-.grid[data-mode="cutout"] .ph { background-image: var(--check); background-size: 20px 20px; }
+/* the avatars: a wall of tiles in each avatar's own colour (--c), edge to edge. the name on top, the head at the bottom with a
+   small gap under it: the game cuts every picture round, and long hair that touches the tile's edge shows that cut */
+.grid { --cols: 2; display: grid; grid-template-columns: repeat(var(--cols), 1fr); gap: 0; }
+@media (min-width: 700px) { .grid { --cols: 4; } }
+.tile { position: relative; display: block; aspect-ratio: 1; overflow: hidden; background: var(--c); color: inherit; text-decoration: none; cursor: pointer; scroll-margin-top: 70px; transition: background-color .25s ease; }
+.tile .ph { display: block; position: absolute; top: 17%; left: 9%; right: 9%; bottom: 1%; transform-origin: 50% 100%; transition: transform .15s ease; }
+.tile .ph img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; transition: border-radius .25s ease; }
+/* on hover the head grows and comes in front of the name, so tall hair and hats cover the letters a little */
+.tile:hover .ph { transform: scale(1.08); z-index: 2; }
+.tile:focus-visible { outline: none; box-shadow: inset 0 0 0 4px #000; }
+.tile .nm { display: block; position: absolute; z-index: 1; top: 4.5%; left: 6%; right: 6%; color: #000; font-weight: 800; letter-spacing: -0.045em; line-height: .95; text-transform: lowercase; font-size: clamp(20px, calc(100vw / var(--cols) * 0.15), 62px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-bottom: .12em; }
+/* circle and cutout: black tiles, white names */
+.grid[data-mode="circle"] .tile, .grid[data-mode="cutout"] .tile { background: #000; }
+.grid[data-mode="circle"] .nm, .grid[data-mode="cutout"] .nm { color: #fff; }
+.grid[data-mode="circle"] .ph { top: 20%; bottom: 5%; }
+.grid[data-mode="circle"] .ph img { object-position: 50% 50%; border-radius: 50%; aspect-ratio: 1; width: auto; max-width: 100%; margin: 0 auto; }
+/* the links to the other pages are tiles of the same wall: a name of two words on two lines, the picture lower */
+.more { margin-top: 52px; }
+.more .tile .nm { white-space: normal; }
+.more .tile .ph { top: 34%; left: 6%; right: 6%; }
 
-/* one avatar, big, with every format */
-#sheet { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 20; background: rgba(0, 0, 0, .86); overflow-y: auto; -webkit-overflow-scrolling: touch; display: grid; place-items: center; padding: 20px; }
+/* one avatar opened: it fills the screen. the whole screen takes the colour of the format (--c): the avatar's colour for
+   square, black behind a circle or a cut-out head, the picked colour for custom. no fade on the colour: it has to switch
+   in the same instant as the picture and the phone's bars */
+#sheet { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 20; background: var(--c, #0e0e0e); overflow-y: auto; -webkit-overflow-scrolling: touch; display: grid; place-items: stretch; }
 #sheet[hidden] { display: none; }
-.panel { width: min(100%, 980px); background: #0e0e0e; border: 1px solid var(--line); border-radius: 26px; padding: 20px; display: grid; grid-template-columns: minmax(0, 1fr) 350px; gap: 24px; align-items: start; }
+.panel { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(330px, .85fr); gap: 44px; align-items: center; width: 100%; max-width: 1280px; min-height: 100%; margin: 0 auto; padding: 28px 24px; }
 .picwrap { display: grid; place-items: center; }
-.pic { position: relative; width: 100%; max-width: min(100%, 76vh); aspect-ratio: 1; border-radius: 18px; overflow: hidden; background-image: var(--check); background-size: 24px 24px; }
+.pic { position: relative; width: 100%; max-width: min(100%, 86vh); aspect-ratio: 1; overflow: hidden; }
 /* the picture sits in the middle. for the small sizes it is shown at its real size (--px), never bigger than the box */
 .pic .clip { position: absolute; top: 50%; left: 50%; width: min(100%, var(--px, 100%)); height: min(100%, var(--px, 100%)); transform: translate(-50%, -50%); overflow: hidden; transition: width .2s ease, height .2s ease; }
 .pic .clip.round { border-radius: 50%; }
 .pic img, .pic .fill { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
 .pic img { transform-origin: 0 0; touch-action: pan-y; }
 .pic img.px { image-rendering: pixelated; }
-.side .top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 14px; }
-.side h2 { margin: 0; font-size: 26px; letter-spacing: -0.02em; }
+.side .top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 18px; }
+.side h2 { margin: 0; font-size: clamp(44px, 6.2vw, 100px); line-height: .92; letter-spacing: -0.045em; text-transform: lowercase; color: #000; overflow-wrap: anywhere; }
 .nav { display: flex; gap: 6px; }
 .nav button { width: 38px; height: 38px; border-radius: 50%; border: 0; background: var(--chip); cursor: pointer; display: grid; place-items: center; padding: 0; flex: none; }
 .nav button svg { width: 18px; height: 18px; display: block; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
@@ -67,41 +79,43 @@ p.lead code { color: #bbb; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .chips button { border: 0; background: var(--chip); color: #cfcfcf; font-weight: 600; font-size: 13.5px; padding: 7px 12px; border-radius: 999px; cursor: pointer; }
 .chips button.on { background: var(--fg); color: #000; }
-.hint { color: var(--dim); font-size: 13px; margin: 10px 0 14px; min-height: 36px; }
+.hint { color: rgba(0, 0, 0, .74); font-size: 13px; margin: 10px 0 14px; min-height: 36px; }
 .custom { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-bottom: 14px; }
 .custom[hidden] { display: none; }
 .custom i { width: 24px; height: 24px; border-radius: 50%; cursor: pointer; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .2); }
-.custom i.on { box-shadow: 0 0 0 2px #000, 0 0 0 4px #fff; }
+.custom i.on { box-shadow: 0 0 0 2px var(--c), 0 0 0 4px #000; }
 .custom input[type=color] { width: 32px; height: 28px; padding: 0; border: 0; background: none; }
-.custom label { font-size: 13px; color: #cfcfcf; display: flex; align-items: center; gap: 5px; }
+.custom label { font-size: 13px; color: rgba(0, 0, 0, .74); display: flex; align-items: center; gap: 5px; }
 .pairbtn { display: flex; align-items: center; gap: 10px; width: 100%; margin-top: 12px; border: 0; background: none; color: #cfcfcf; font-size: 13.5px; font-weight: 600; cursor: pointer; padding: 6px 0; text-align: left; }
 .pairbtn[hidden] { display: none; }
 .pairbtn img { width: 40px; height: 40px; border-radius: 50%; flex: none; }
 .pairbtn:hover { color: #fff; }
-.opt { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; min-height: 36px; color: var(--dim); font-size: 13px; }
+.opt { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; min-height: 36px; color: rgba(0, 0, 0, .74); font-size: 13px; }
 .opt .seg button { font-size: 13px; padding: 6px 12px; }
 .act { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
 .act button { border: 0; background: var(--chip); font-weight: 700; font-size: 14px; padding: 11px 8px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
 .act button:hover { background: #2c2c2c; }
-.act button.main { grid-column: 1 / -1; background: var(--acc); color: #000; font-size: 16px; padding: 14px; }
-.act button.main:hover { background: #ff86b8; }
+.act button.main { grid-column: 1 / -1; font-size: 16px; padding: 14px; }
+.act button.main, .act button.main:hover { background: #000; color: #fff; }
 .act button[hidden] { display: none; }
 .act.two { grid-template-columns: 1fr 1fr; }
 .act.one { grid-template-columns: 1fr; }
 @media (max-width: 760px) {
-  #sheet { padding: 0; place-items: stretch; background: #0e0e0e; }
-  .panel { grid-template-columns: 1fr; gap: 14px; border: 0; border-radius: 0; padding: 14px 16px calc(20px + env(safe-area-inset-bottom)); align-content: start; min-height: 100%; }
-  .pic { max-width: min(100%, 46vh); }
-  .side h2 { font-size: 22px; }
+  .panel { grid-template-columns: 1fr; gap: 12px; padding: 12px 16px calc(20px + env(safe-area-inset-bottom)); align-items: start; align-content: start; }
+  .pic { max-width: min(100%, 44vh); }
+  .side h2 { font-size: clamp(40px, 13vw, 64px); }
   .hint { min-height: 0; margin: 8px 0 12px; }
 }
+/* on a dark page the text and the buttons go back to light on dark */
+#sheet.dark .side h2 { color: #fff; }
+#sheet.dark .hint, #sheet.dark .opt, #sheet.dark .custom label { color: #9a9a9a; }
+#sheet.dark .act button.main, #sheet.dark .act button.main:hover { background: var(--acc); color: #000; }
+#sheet.dark .custom i.on { box-shadow: 0 0 0 2px #000, 0 0 0 4px #fff; }
 
-/* the small game pictures */
 /* the contacts: a second wall. square photo tiles edge to edge, the name on top */
 .small { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
 @media (min-width: 700px) { .small { grid-template-columns: repeat(6, 1fr); } }
 .ct { position: relative; display: block; aspect-ratio: 1; overflow: hidden; background: #000; color: #fff; text-decoration: none; cursor: pointer; }
-.ct[hidden] { display: none; }
 .ct img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: block; transition: transform .2s ease; }
 .ct:hover img { transform: scale(1.05); }
 .ct b { position: absolute; z-index: 1; left: 6%; right: 4%; top: 4.5%; font-weight: 800; letter-spacing: -0.04em; line-height: 1; font-size: clamp(12px, 4.2vw, 30px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-bottom: .14em; text-shadow: 0 1px 10px rgba(0, 0, 0, .75), 0 0 2px rgba(0, 0, 0, .5); }
@@ -113,7 +127,6 @@ p.lead code { color: #bbb; }
 /* a contact opened: the same full screen view as an avatar, on black */
 #lb { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 20; background: #000; overflow-y: auto; -webkit-overflow-scrolling: touch; display: grid; }
 #lb[hidden] { display: none; }
-#lb .pic { background: none; border-radius: 0; }
 #lb .pic.round img.top, #lb .pic.round .under { border-radius: 50%; }
 #lb .pic img.top { top: 50%; left: 50%; width: min(100%, var(--px, 100%)); height: min(100%, var(--px, 100%)); transform: translate(-50%, -50%); }
 #lb .pic img.px, #lb .pic .under { image-rendering: pixelated; }
@@ -121,26 +134,24 @@ p.lead code { color: #bbb; }
 #lb .pic.cmp { cursor: ew-resize; touch-action: none; user-select: none; -webkit-user-select: none; }
 #lb .pic.cmp img { pointer-events: none; }
 #lb .pic.cmp .top { clip-path: inset(0 0 0 var(--x, 50%)); }
-#lb .pic .bar { position: absolute; top: 0; bottom: 0; left: var(--x, 50%); width: 2px; margin-left: -1px; background: #fff; pointer-events: none; }
-#lb .pic .bar::after { content: ''; position: absolute; top: 50%; left: 50%; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; background: #fff; }
-#lb .pic .bar[hidden], #lb .pic .under[hidden] { display: none; }
+#lb .pic .cut { position: absolute; top: 0; bottom: 0; left: var(--x, 50%); width: 2px; margin-left: -1px; background: #fff; pointer-events: none; }
+#lb .pic .cut::after { content: ''; position: absolute; top: 50%; left: 50%; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; background: #fff; }
+#lb .pic .cut[hidden], #lb .pic .under[hidden] { display: none; }
 #lb .side h2 { color: #fff; }
 #lb .hint, #lb .opt { color: #9a9a9a; }
 #lb .opt[hidden] { display: none; }
 #lb .act button.main, #lb .act button.main:hover { background: var(--acc); color: #000; }
-.bar2 { margin: 0 0 16px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+/* its bar sticks over its own wall, like the first one */
+.bar2 { position: sticky; top: 0; z-index: 6; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0 0 6px; padding: 10px var(--gut); background: #000; }
 .bar2 .all { margin-left: auto; }
-#c-q { font: inherit; font-size: 14px; color: #fff; background: var(--chip); border: 0; border-radius: 999px; padding: 9px 14px; width: 190px; outline: none; -webkit-appearance: none; appearance: none; }
-#c-q::placeholder { color: var(--dim); }
-#c-q:focus { box-shadow: 0 0 0 2px #fff; }
-.none { color: var(--dim); margin: 0 0 16px; }
-.none[hidden] { display: none; }
-@media (max-width: 560px) { #c-q { order: -1; width: 100%; } }
 .bar2 .seg button { font-size: 13.5px; padding: 7px 13px; }
+@media (max-width: 380px) { .bar2 { gap: 8px; } .bar2 .seg button { font-size: 13px; padding: 7px 9px; } .bar2 .all > button { padding-left: 12px; padding-right: 12px; } }
+/* three logos sit on white: their names are black in the square wall */
+.small[data-mode="sq"] .ct.lt b { color: #000; text-shadow: none; }
 
 /* the footer: the 16 colours as stripes, the name across them, the crew in front of their own colours.
    the long text lives on /about */
-footer { margin-top: 64px; background: #000; color: #fff; border-radius: 26px; overflow: hidden; font-size: 13px; line-height: 1.6; text-align: center; }
+footer { margin-top: 0; background: #000; color: #fff; overflow: hidden; font-size: 13px; line-height: 1.6; text-align: center; }
 .fhero { position: relative; display: grid; }
 .fbig { grid-area: 1 / 1; align-self: start; z-index: 2; color: #000; font-weight: 900; letter-spacing: -0.045em; line-height: .88; font-size: clamp(54px, 17vw, 240px); margin: clamp(14px, 2.4vw, 34px) 0 0; }
 .bars { grid-area: 1 / 1; display: flex; height: clamp(230px, 37vw, 480px); }
@@ -167,55 +178,3 @@ footer { margin-top: 64px; background: #000; color: #fff; border-radius: 26px; o
   .bar > .seg button { font-size: 13px; padding: 7px 8px; }
   .all > button { font-size: 13px; padding: 9px 10px; }
 }
-
-/* ---------- the wall (body.wall): tiles of colour edge to edge, and an opened avatar on its own colour ---------- */
-/* main carries its own black, so the page colour behind it can follow an opened avatar (the phone's status bar takes that colour) */
-body.wall main { max-width: none; padding-left: 0; padding-right: 0; padding-bottom: 0; background: #000; min-height: 100vh; }
-body.wall main > :not(.grid) { margin-left: max(16px, calc((100% - 1248px) / 2)); margin-right: max(16px, calc((100% - 1248px) / 2)); }
-body.wall .grid { --cols: 2; grid-template-columns: repeat(var(--cols), 1fr); gap: 0; }
-@media (min-width: 700px) { body.wall .grid { --cols: 4; } }
-/* the bar sticks on scroll: its black has to reach both edges of the screen */
-body.wall main > .bar { margin-left: 0; margin-right: 0; padding-left: max(16px, calc((100% - 1248px) / 2)); padding-right: max(16px, calc((100% - 1248px) / 2)); }
-body.wall .tile { scroll-margin-top: 70px; position: relative; aspect-ratio: 1; background: var(--c); overflow: hidden; transition: background-color .25s ease; }
-body.wall .tile .ph { position: absolute; top: 17%; left: 9%; right: 9%; bottom: 0; aspect-ratio: auto; border-radius: 0; background: none; overflow: visible; transform-origin: 50% 100%; }
-body.wall .tile .ph img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; transition: border-radius .25s ease; }
-/* on hover the head grows and comes in front of the name, so tall hair and hats cover the letters a little */
-body.wall .tile:hover .ph { transform: scale(1.08); z-index: 2; }
-body.wall .tile:focus-visible .ph { box-shadow: none; }
-body.wall .tile:focus-visible { box-shadow: inset 0 0 0 4px #000; }
-body.wall .tile .nm { position: absolute; z-index: 1; top: 4.5%; left: 6%; right: 6%; margin: 0; text-align: left; color: #000; font-weight: 800; letter-spacing: -0.045em; line-height: .95; text-transform: lowercase; font-size: clamp(20px, calc(100vw / var(--cols) * 0.15), 62px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-bottom: .12em; }
-body.wall .grid[data-mode="circle"] .tile, body.wall .grid[data-mode="cutout"] .tile { background: #000; }
-body.wall .grid[data-mode="circle"] .nm, body.wall .grid[data-mode="cutout"] .nm { color: #fff; }
-body.wall .grid[data-mode="circle"] .ph { border-radius: 0; top: 20%; bottom: 5%; }
-body.wall .grid[data-mode="circle"] .ph img { object-position: 50% 50%; border-radius: 50%; aspect-ratio: 1; width: auto; max-width: 100%; margin: 0 auto; }
-body.wall .grid[data-mode="cutout"] .ph { background: none; }
-/* no fade on the colour: it has to switch in the same instant as the picture and the phone's bars */
-body.wall #sheet { background: var(--c, #0e0e0e); padding: 0; place-items: stretch; }
-body.wall .panel { width: 100%; max-width: 1280px; margin: 0 auto; min-height: 100%; background: none; border: 0; border-radius: 0; padding: 28px 24px; gap: 44px; align-items: center; grid-template-columns: minmax(0, 1.15fr) minmax(330px, .85fr); }
-body.wall .pic { background-image: none; border-radius: 0; max-width: min(100%, 86vh); }
-body.wall .side .top { align-items: flex-start; margin-bottom: 18px; }
-body.wall .side h2 { font-size: clamp(44px, 6.2vw, 100px); line-height: .92; letter-spacing: -0.045em; text-transform: lowercase; color: #000; overflow-wrap: anywhere; }
-body.wall .hint, body.wall .opt, body.wall .custom label { color: rgba(0, 0, 0, .74); }
-body.wall .act button.main, body.wall .act button.main:hover { background: #000; color: #fff; }
-body.wall .custom i.on { box-shadow: 0 0 0 2px var(--c), 0 0 0 4px #000; }
-@media (max-width: 760px) {
-  body.wall .panel { grid-template-columns: 1fr; gap: 12px; padding: 12px 16px calc(20px + env(safe-area-inset-bottom)); align-items: start; align-content: start; }
-  body.wall .pic { max-width: min(100%, 44vh); }
-  body.wall .side h2 { font-size: clamp(40px, 13vw, 64px); }
-}
-/* the whole screen takes the colour of the format: the avatar's colour for square, black behind a circle or a cut-out head,
-   the picked colour for custom. on a dark page the text and buttons go back to light on dark */
-body.wall #sheet.dark .side h2 { color: #fff; }
-body.wall #sheet.dark .hint, body.wall #sheet.dark .opt, body.wall #sheet.dark .custom label { color: #9a9a9a; }
-body.wall #sheet.dark .act button.main, body.wall #sheet.dark .act button.main:hover { background: var(--acc); color: #000; }
-body.wall #sheet.dark .custom i.on { box-shadow: 0 0 0 2px #000, 0 0 0 4px #fff; }
-/* in the wall the footer runs edge to edge like the tiles */
-body.wall main > footer#foot { margin-left: 0; margin-right: 0; border-radius: 0; }
-/* the contact wall runs edge to edge like the avatars */
-body.wall main > #small { margin-left: 0; margin-right: 0; }
-/* its bar sticks like the first one and covers it. on phones the search row scrolls away, the buttons stay */
-body.wall main > .bar2 { position: sticky; top: 0; z-index: 6; margin: 0 0 6px; background: #000; padding: 10px max(16px, calc((100% - 1248px) / 2)); }
-@media (max-width: 560px) { body.wall main > .bar2 { top: -47px; } }
-@media (max-width: 380px) { .bar2 { gap: 8px; } .bar2 .seg button { font-size: 13px; padding: 7px 9px; } .bar2 .all > button { padding-left: 12px; padding-right: 12px; } }
-/* three logos sit on white: their names are black in the square wall */
-.small[data-mode="sq"] .ct.lt b { color: #000; text-shadow: none; }

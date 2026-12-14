@@ -43,6 +43,12 @@ input[type=text]:focus { box-shadow: 0 0 0 2px #fff; }
 .picks button { border: 0; padding: 0; background: none; cursor: pointer; border-radius: 50%; aspect-ratio: 1; }
 .picks img { width: 100%; height: 100%; display: block; border-radius: 50%; opacity: .5; }
 .picks button.on img { opacity: 1; box-shadow: 0 0 0 2px #000, 0 0 0 4px #fff; }
+/* the row of wallpapers scrolls sideways inside its column, it must not widen the page */
+.work > * { min-width: 0; }
+.wpicks { display: flex; gap: 7px; overflow-x: auto; padding: 5px; margin: -5px; scrollbar-width: thin; scrollbar-color: #333 transparent; }
+.wpicks button { flex: none; width: 44px; height: 88px; border: 0; padding: 0; background: none; cursor: pointer; border-radius: 9px; }
+.wpicks img { width: 100%; height: 100%; display: block; border-radius: 9px; object-fit: cover; opacity: .55; }
+.wpicks button.on img { opacity: 1; box-shadow: 0 0 0 2px #000, 0 0 0 4px #fff; }
 .own { display: flex; align-items: center; gap: 10px; margin-top: 12px; color: #cfcfcf; font-size: 13.5px; }
 .own label { background: var(--chip); font-weight: 700; padding: 9px 14px; border-radius: 999px; cursor: pointer; white-space: nowrap; color: #fff; }
 .own input { display: none; }
@@ -73,6 +79,8 @@ footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line);
     <h3><span>contact photos</span><span><button type="button" id="c-toggle">show all 82</button></span></h3>
     <div class="picks" id="cpicks" hidden></div>
     <div class="own"><label>your own picture<input type="file" id="file" accept="image/*"></label><span>it stays on your device.</span></div>
+    <h3><span>wallpaper</span></h3>
+    <div class="wpicks" id="wpicks"></div>
     <div class="row"><label><input type="checkbox" id="body" checked> with the phone around it</label></div>
     <div class="act">
       <button type="button" class="main" id="dl">download png</button>
@@ -86,30 +94,35 @@ footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line);
 const $ = (id) => document.getElementById(id);
 const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
 const FONT = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
-const HANDSET = new Path2D('M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z');
+// the hang-up handset, traced from the official screenshot. drawn in a 100 x 100 box that is the red button
+const HANDSET = new Path2D('M15.5 46C15.5 39.5 21.5 35.6 30 34.2C36 33 43 32.4 50 32.4C57 32.4 64 33 70 34.2C78.5 35.6 84.5 39.5 84.5 46L84.5 49.7Q84.5 51.2 83 51.2L68 51.2Q66.5 51.2 66.5 49.7L66.5 45.2Q66.5 42.2 63.5 42.2L36.5 42.2Q33.5 42.2 33.5 45.2L33.5 49.7Q33.5 51.2 32 51.2L17 51.2Q15.5 51.2 15.5 49.7ZM16.5 53.3L32.5 53.3Q33.5 53.3 33.5 54.3L33.5 56.8Q33.5 57.8 32.5 57.8L16.5 57.8Q15.5 57.8 15.5 56.8L15.5 54.3Q15.5 53.3 16.5 53.3ZM67.5 53.3L83.5 53.3Q84.5 53.3 84.5 54.3L84.5 56.8Q84.5 57.8 83.5 57.8L67.5 57.8Q66.5 57.8 66.5 56.8L66.5 54.3Q66.5 53.3 67.5 53.3Z');
 const cv = $('cv'), g = cv.getContext('2d');
-const S = { src: '/avatars/lucia/circle.png', img: null, own: false, body: true, touched: false };
+const S = { src: '/avatars/lucia/circle.png', key: 'lucia', name0: 'Lucia', img: null, bg: null, wall: 'phone_home_background_01', own: false, body: true, touched: false };
 const load = (src) => new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = no; im.src = src; });
 
-function blob(x, y, r, colour) { const q = g.createRadialGradient(x, y, 0, x, y, r); q.addColorStop(0, colour); q.addColorStop(0.35, colour); q.addColorStop(1, colour + '00'); g.fillStyle = q; g.fillRect(x - r, y - r, 2 * r, 2 * r); }
-// the call screen, measured from an official screenshot: soft wallpaper, picture at 30%, name, timer, red button at 76%
+// the call screen. every size and place is measured from the official screenshot, flattened to a straight-on view
+// (research/phone-ref 04): picture 38% of the width at 30.2% of the height, name 7.1% with its capitals centred at 46.75%,
+// timer 5% centred at 51.55%, red button 19.5% at 76.9%. behind it the phone's wallpaper, stretched to the screen, blurred and
+// lightened like the game does it (the files in /wallpapers/img/call, made by tools/build_wallpapers.py)
 function screen(x, y, w, h) {
   g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip();
-  g.fillStyle = '#7baba1'; g.fillRect(x, y, w, h);
-  blob(x + w * 0.62, y + h * 0.04, w * 0.85, '#88778f'); blob(x + w * 1.0, y + h * 0.56, w * 0.75, '#b9bec6'); blob(x + w * 0.4, y + h * 1.02, w * 0.85, '#98a19f');
-  const d = w * 0.4, cx = x + w / 2, cy = y + h * 0.3;
+  g.fillStyle = '#8fa1a6'; g.fillRect(x, y, w, h); if (S.bg) { g.imageSmoothingQuality = 'high'; g.drawImage(S.bg, x, y, w, h); }
+  const d = w * 0.38, cx = x + w / 2, cy = y + h * 0.302;
   if (S.img) {
     g.save(); g.beginPath(); g.arc(cx, cy, d / 2, 0, 7); g.clip();
     const im = S.img, k = Math.max(d / im.width, d / im.height); g.imageSmoothingQuality = 'high';
     g.drawImage(im, cx - (im.width * k) / 2, cy - (im.height * k) / 2, im.width * k, im.height * k); g.restore();
   }
-  g.fillStyle = '#f2f4f4'; g.textAlign = 'center'; g.textBaseline = 'middle';
-  let px = w * 0.084; const name = $('name').value.trim() || 'Unknown';
+  g.fillStyle = '#f2f4f4'; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+  // text is placed by the middle of its capital letters, like it was measured
+  const cap = () => g.measureText('H').actualBoundingBoxAscent / 2;
+  let px = w * 0.071; const name = $('name').value.trim() || 'Unknown';
   g.font = `700 ${px}px ${FONT}`; while (g.measureText(name).width > w * 0.86 && px > w * 0.04) { px -= 2; g.font = `700 ${px}px ${FONT}`; }
-  g.fillText(name, cx, y + h * 0.475);
-  g.font = `400 ${w * 0.05}px ${FONT}`; g.fillText($('time').value.trim(), cx, y + h * 0.53);
-  const r = w * 0.105, by = y + h * 0.76; g.fillStyle = '#ec363e'; g.beginPath(); g.arc(cx, by, r, 0, 7); g.fill();
-  g.translate(cx, by); g.rotate((135 * Math.PI) / 180); const k = (r * 1.04) / 12; g.scale(k, k); g.translate(-12, -12); g.fillStyle = '#fff'; g.fill(HANDSET);
+  g.fillText(name, cx, y + h * 0.4675 + cap());
+  g.font = `400 ${w * 0.05}px ${FONT}`; g.fillText($('time').value.trim(), cx, y + h * 0.5155 + cap());
+  const r = w * 0.0975, by = y + h * 0.769, q = g.createRadialGradient(cx, by + r * 0.24, 0, cx, by + r * 0.24, r * 1.1); q.addColorStop(0, '#ee5148'); q.addColorStop(0.72, '#e7393c'); q.addColorStop(1, '#e7393c');
+  g.fillStyle = q; g.beginPath(); g.arc(cx, by, r, 0, 7); g.fill();
+  g.translate(cx - r, by - r); g.scale(r / 50, r / 50); g.fillStyle = '#fff'; g.fill(HANDSET);
   g.restore();
 }
 function draw() {
@@ -124,13 +137,27 @@ function draw() {
     screen(H * 0.015, H * 0.07, W - H * 0.03, H - H * 0.16);
   } else { cv.width = 1080; cv.height = 1980; screen(0, 0, 1080, 1980); }
 }
-async function pick(src, name) {
-  S.src = src; S.own = false; S.img = await load(src); if (name && !S.touched) $('name').value = name;
+// the wallpaper behind the call. the game's own names, the short name is the number or the person it belongs to
+const wKey = (n) => n.replace('phone_home_background_', '').replace(/^([a-z]+)_\d+$/, '$1'), wSoft = (n) => `/wallpapers/img/call/${n}.webp`;
+async function setWall(n) {
+  S.wall = n; for (const b of document.querySelectorAll('.wpicks button')) b.classList.toggle('on', b.dataset.w === n);
+  try { const im = await load(wSoft(n)); if (S.wall === n) { S.bg = im; draw(); } } catch {}
+}
+async function pick(src, name, key) {
+  S.src = src; S.key = key; S.name0 = name; S.own = false; S.img = await load(src); if (name && !S.touched) $('name').value = name;
   for (const b of document.querySelectorAll('.picks button')) b.classList.toggle('on', b.dataset.src === src); draw();
 }
-$('name').oninput = () => { S.touched = true; draw(); }; $('time').oninput = draw;
-$('body').onchange = (e) => { S.body = e.target.checked; draw(); };
-$('file').onchange = async (e) => { const f = e.target.files[0]; if (!f) return; const u = URL.createObjectURL(f); try { S.img = await load(u); S.own = true; for (const b of document.querySelectorAll('.picks button')) b.classList.remove('on'); draw(); } catch {} };
+// the link follows what is on screen, so it can be copied at any moment: /call?p=kenton&n=Kent&t=12:34&w=07&b=0
+// p: the picture, an avatar's id or a contact photo's file name (not for an own picture, that never leaves the device). n: the name, when it is not the picture's own name.
+// t: the timer. w: the wallpaper, when it is not the first one. b=0: without the phone around it
+function sync() {
+  const q = new URLSearchParams(), n = $('name').value.trim(), t = $('time').value.trim();
+  if (!S.own && S.key) q.set('p', S.key); if (n && (S.own || n !== S.name0)) q.set('n', n); if (t !== '01:02') q.set('t', t); if (wKey(S.wall) !== '01') q.set('w', wKey(S.wall)); if (!S.body) q.set('b', '0');
+  try { const s = q.toString(); history.replaceState(null, '', location.pathname + (s ? '?' + s : '')); } catch {}
+}
+$('name').oninput = () => { S.touched = true; draw(); sync(); }; $('time').oninput = () => { draw(); sync(); };
+$('body').onchange = (e) => { S.body = e.target.checked; draw(); sync(); };
+$('file').onchange = async (e) => { const f = e.target.files[0]; if (!f) return; const u = URL.createObjectURL(f); try { S.img = await load(u); S.own = true; for (const b of document.querySelectorAll('.picks button')) b.classList.remove('on'); draw(); sync(); } catch {} };
 $('c-toggle').onclick = () => { const box = $('cpicks'); box.hidden = !box.hidden; $('c-toggle').textContent = box.hidden ? 'show all 82' : 'hide'; };
 const blob2 = () => new Promise((ok) => cv.toBlob(ok, 'image/png'));
 const fileName = () => `vicemoji-call-${($('name').value.trim() || 'unknown').toLowerCase().replace(/[^a-z0-9]+/g, '-')}.png`;
@@ -141,13 +168,19 @@ $('share').onclick = async () => { try { const b = await blob2(); await navigato
 
 fetch('/data.json').then((r) => r.json()).then((D) => {
   const info = D.info || {}, cap = (s) => s.replace(/_b$/, '').replace(/_/g, ' ').replace(/\b[a-z]/g, (c) => c.toUpperCase());
-  const add = (box, src, thumb, name) => { const b = el('button'), im = el('img'); b.type = 'button'; b.dataset.src = src; b.title = name; im.src = thumb; im.alt = name; im.loading = 'lazy'; b.append(im); b.onclick = () => pick(src, name); box.append(b); };
-  for (const a of D.avatars) add($('picks'), `/avatars/${a.id}/circle.png`, `/avatars/${a.id}/thumb.webp`, a.label.split(' (')[0]);
-  for (const n of D.contacts) add($('cpicks'), `/contacts/up/${n}.webp`, `/contacts/up/thumb/${n}.webp`, cap(n.replace('contact_', '')));
-  // a link can set it up: /call?p=kenton&n=Kenton
-  const q = new URLSearchParams(location.search), p = q.get('p'), a = D.avatars.find((x) => x.id === p), c = D.contacts.includes('contact_' + p);
+  const add = (box, src, thumb, name, key) => { const b = el('button'), im = el('img'); b.type = 'button'; b.dataset.src = src; b.title = name; im.src = thumb; im.alt = name; im.loading = 'lazy'; b.append(im); b.onclick = () => pick(src, name, key).then(sync); box.append(b); };
+  for (const a of D.avatars) add($('picks'), `/avatars/${a.id}/circle.png`, `/avatars/${a.id}/thumb.webp`, a.label.split(' (')[0], a.id);
+  for (const n of D.contacts) add($('cpicks'), `/contacts/up/${n}.webp`, `/contacts/up/thumb/${n}.webp`, cap(n.replace('contact_', '')), n);
+  // the wallpapers: the numbered ones first, then the two that belong to a person
+  const walls = [...(D.wallpapers || [])].sort((a, b) => /^\d/.test(wKey(b)) - /^\d/.test(wKey(a)));
+  for (const n of walls) { const b = el('button'), im = el('img'); b.type = 'button'; b.dataset.w = n; b.title = 'wallpaper ' + wKey(n); im.src = wSoft(n); im.alt = b.title; im.loading = 'lazy'; b.append(im); b.onclick = () => setWall(n).then(sync); $('wpicks').append(b); }
+  // a link sets it up again
+  const q = new URLSearchParams(location.search), p = q.get('p'), a = D.avatars.find((x) => x.id === p), full = D.contacts.includes(p) ? p : 'contact_' + p, c = D.contacts.includes(full);
   if (q.get('n')) { $('name').value = q.get('n').slice(0, 22); S.touched = true; }
-  if (a) pick(`/avatars/${a.id}/circle.png`, a.label.split(' (')[0]); else if (c) { $('cpicks').hidden = false; pick(`/contacts/up/contact_${p}.webp`, cap(p)); } else pick(S.src, 'Lucia');
+  if (q.get('t')) $('time').value = q.get('t').slice(0, 8);
+  if (q.get('b') === '0') { S.body = false; $('body').checked = false; }
+  setWall(walls.find((n) => wKey(n) === q.get('w')) || S.wall);
+  if (a) pick(`/avatars/${a.id}/circle.png`, a.label.split(' (')[0], a.id); else if (c) { $('cpicks').hidden = false; $('c-toggle').textContent = 'hide'; pick(`/contacts/up/${full}.webp`, cap(full.replace('contact_', '')), full); } else pick(S.src, 'Lucia', 'lucia');
 });
 </script>
 <!-- visit counts (vercel web analytics, no cookies). only loads on the deployed https site -->

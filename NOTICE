@@ -15,6 +15,10 @@ Picture sources:
   https://x.com/SourceVI/status/2131827980569583641
 - original.png and site/contacts (128 px game textures): extracted from the game files by
   GTA VI Explorer, https://six.mics.dev/phone-pictures
+- site/wallpapers/img (the phone's wallpapers, 512 x 1024 game textures phone_home_background_*):
+  same source, unchanged
+  (site/wallpapers/img/call: the same, blurred and lightened for the call screen with
+  tools/build_wallpapers.py)
 - cutouts, flat squares, circles and svg tracings: made with tools/build_gallery.py
 
 If you own any of this material and want it removed, open an issue.

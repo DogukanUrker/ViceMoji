@@ -27,7 +27,7 @@
 <!-- visit counts (vercel web analytics, no cookies). only loads on the deployed https site -->
 <script>if (location.protocol === 'https:') { window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); }; var s = document.createElement('script'); s.defer = true; s.src = '/_vercel/insights/script.js'; document.head.appendChild(s); }</script>
 </head>
-<body class="wall">
+<body>
 <main>
 <header>
   <h1><a href="/"><img src="/favicon.png" alt="">vicemoji</a></h1>
@@ -35,6 +35,8 @@
 </header>
 <p class="lead">the contact avatars from the in-game phone. tap one to get it in any format.</p>
 
+<!-- each wall sits in a box with its bar, so the bar only sticks while its own wall is on screen -->
+<div class="sec">
 <div class="bar">
   <div class="seg" id="g-mode" role="group" aria-label="shape of every avatar">
     <button type="button" data-m="square">square</button>
@@ -48,16 +50,25 @@
 </div>
 
 <div class="grid" id="grid" data-mode="square"></div>
+</div>
 
 <h2 id="contacts">every contact picture in the game files</h2>
 <p class="lead">all 82 pictures named <code>contact_*</code> in the game's interface textures. tap one to get it.</p>
-<div class="bar2"><div class="seg" id="c-mode" role="group" aria-label="shape of the contact pictures"><button type="button" data-m="sq">square</button><button type="button" data-m="up">round</button><button type="button" data-m="orig">original</button></div><input type="search" id="c-q" placeholder="search a name" aria-label="search a contact" autocomplete="off"><div class="all"><button type="button" id="call-btn" aria-haspopup="true" aria-expanded="false">download all</button><div id="call-menu" class="menu" hidden></div></div></div>
-<p class="none" id="c-none" hidden>no contact with that name.</p>
+<div class="sec">
+<div class="bar2"><div class="seg" id="c-mode" role="group" aria-label="shape of the contact pictures"><button type="button" data-m="sq">square</button><button type="button" data-m="up">round</button><button type="button" data-m="orig">original</button></div><div class="all"><button type="button" id="call-btn" aria-haspopup="true" aria-expanded="false">download all</button><div id="call-menu" class="menu" hidden></div></div></div>
 <div class="small" id="small"></div>
+</div>
+
+<div class="grid more" id="more">
+  <a class="tile" href="/wallpapers" style="--c:#fdd069"><span class="ph"><img src="/more/wallpapers.webp" alt="" loading="lazy" width="1200" height="900"></span><span class="nm">phone wallpapers</span></a>
+  <a class="tile" href="/phone" style="--c:#8af9b9"><span class="ph"><img src="/more/phone.webp" alt="" loading="lazy" width="900" height="900"></span><span class="nm">the phone</span></a>
+  <a class="tile" href="/call" style="--c:#f36da7"><span class="ph"><img src="/more/call.webp" alt="" loading="lazy" width="900" height="900"></span><span class="nm">call screen maker</span></a>
+  <a class="tile" href="/wallpaper" style="--c:#bdb2f1"><span class="ph"><img src="/more/maker.webp" alt="" loading="lazy" width="900" height="900"></span><span class="nm">wallpaper maker</span></a>
+</div>
 
 <footer id="foot">
   <div class="fhero" id="fhero"></div>
-  <div class="fbar"><a href="/about">about</a><a href="/wallpaper">wallpaper maker</a><a href="https://github.com/DogukanUrker/ViceMoji">github</a></div>
+  <div class="fbar"><a href="/about">about</a><a href="https://github.com/DogukanUrker/ViceMoji">github</a></div>
   <p class="fline">fan-made. not affiliated with Rockstar Games.</p>
 </footer>
 </main>
@@ -90,7 +101,7 @@
 
 <div id="lb" hidden>
   <div class="panel">
-    <div class="picwrap"><div class="pic"><img class="under" alt="" hidden><img class="top" alt=""><i class="bar" hidden></i></div></div>
+    <div class="picwrap"><div class="pic"><img class="under" alt="" hidden><img class="top" alt=""><i class="cut" hidden></i></div></div>
     <div class="side">
       <div class="top">
         <h2 class="cap"></h2>

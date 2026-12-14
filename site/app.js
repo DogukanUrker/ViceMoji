@@ -1,4 +1,4 @@
-// vicemoji gallery: a grid of faces, one sheet with every format, one set of controls for all.
+// vicemoji: a wall of avatars and a wall of contact pictures. one opened picture fills the screen, with every format.
 const BG = ['#b38ede', '#a584eb', '#b299c3', '#bdb2f1', '#fc9bfc', '#f36da7', '#fca1c2', '#fdd069', '#8af9b9', '#d9ebd4', '#94d7e0', '#bde8f1', '#a8b6d7', '#acbce0', '#bbb5ae', '#ffffff', '#000000'];
 const VIEWS = {
   square: ['square', 'the head on its own colour, full square.'],
@@ -55,8 +55,6 @@ function zip(files) {
 }
 
 const lb = $('lb');
-// the look: the avatars as tiles of colour edge to edge, and an opened avatar fills the screen on its colour
-const WALL = true;
 // the colour of the phone's status bar. browsers read it from different places: the theme-color tag, or the page's own
 // background colour (newer ios safari). all of them are set, and '' gives the page back its black
 const themeMeta = document.querySelector('meta[name="theme-color"]');
@@ -88,7 +86,7 @@ fetch('/data.json').then((r) => r.json()).then((D) => {
   });
   function setMode(m) {
     G = m; store.set('vm-mode', m); grid.dataset.mode = m;
-    tiles.forEach((im, i) => { const src = dir(A[i]) + (WALL ? (m === 'circle' ? 'thumb.webp' : 'thumb_wall.webp') : m === 'cutout' ? 'thumb_cutout.webp' : 'thumb.webp'); if (!im.src.endsWith(src)) im.src = src; });
+    tiles.forEach((im, i) => { const src = dir(A[i]) + (m === 'circle' ? 'thumb.webp' : 'thumb_wall.webp'); if (!im.src.endsWith(src)) im.src = src; });
     [...gmode.children].forEach((b) => b.classList.toggle('on', b.dataset.m === m));
   }
   [...gmode.children].forEach((b) => (b.onclick = () => setMode(b.dataset.m)));
@@ -188,7 +186,6 @@ fetch('/data.json').then((r) => r.json()).then((D) => {
   // ---------- the sheet: one avatar, every format ----------
   const sheet = $('sheet'), pic = $('s-pic'), clip = pic.querySelector('.clip'), img = pic.querySelector('img'), fill = pic.querySelector('.fill');
   const views = $('s-views'), hint = $('s-hint'), custom = $('s-custom'), opt = $('s-opt'), act = sheet.querySelector('.act');
-  const panel = sheet.querySelector('.panel');
   const bDl = $('s-dl'), bCopy = $('s-copy'), bShare = $('s-share'), bLink = $('s-link');
   const S = { i: -1, view: 'square', size: 2048, colour: '#ffffff', round: true, head: false };
   const canCopy = !!(navigator.clipboard && window.ClipboardItem);
@@ -230,8 +227,8 @@ fetch('/data.json').then((r) => r.json()).then((D) => {
     hint.textContent = S.view === 'upscale' ? (a.upscale_by === 'here' ? 'the big source picture, upscaled here from the game file. every other format is built from it.' : 'the big source picture, a fan upscale by @SourceVI. every other format is built from it.') : VIEWS[S.view][1];
     // the picture: the small one at once, the full one when it has arrived
     fill.style.background = c.fill || 'none'; clip.className = 'clip' + (c.round ? ' round' : '');
-    // in the wall the whole screen takes the colour of the format: black behind a circle or a cut-out head, the picked colour for custom
-    if (WALL) { const page = S.view === 'circle' || S.view === 'cutout' || (S.view === 'custom' && S.round) || (S.view === 'svg' && S.head) ? '#000000' : S.view === 'custom' ? S.colour : a.bg; sheet.style.setProperty('--c', page); sheet.classList.toggle('dark', dark(page)); tint(page); }
+    // the whole screen takes the colour of the format: black behind a circle or a cut-out head, the picked colour for custom
+    const page = S.view === 'circle' || S.view === 'cutout' || (S.view === 'custom' && S.round) || (S.view === 'svg' && S.head) ? '#000000' : S.view === 'custom' ? S.colour : a.bg; sheet.style.setProperty('--c', page); sheet.classList.toggle('dark', dark(page)); tint(page);
     img.classList.toggle('px', !!c.px); img.alt = `${a.label}, ${VIEWS[S.view][0]}`;
     img.style.borderRadius = c.roundThumb ? '50%' : '0';
     // below 1024 px the preview is the very picture you would download, at its real size on screen
@@ -278,7 +275,7 @@ fetch('/data.json').then((r) => r.json()).then((D) => {
   };
   bLink.onclick = async () => { await copyText(location.origin + '/' + A[S.i].id); flash(bLink, 'link copied'); };
 
-  // in the wall an avatar flies out of its tile and back into it: a sheet of colour grows from the tile to the whole
+  // an avatar flies out of its tile and back into it: a sheet of colour grows from the tile to the whole
   // screen while the head itself travels to its place. only moves and scales are animated, which phones draw smoothly
   const DUR = 420, EASE = 'cubic-bezier(.22, .9, .24, 1)', side = sheet.querySelector('.side');
   const tileRect = (i) => { const t = grid.children[i]; if (!t) return null; const r = t.getBoundingClientRect(); return r.bottom < 0 || r.top > innerHeight ? null : r; };
@@ -308,7 +305,7 @@ fetch('/data.json').then((r) => r.json()).then((D) => {
     show(fresh); sheet.hidden = false; document.body.classList.add('lock'); document.title = `${short(a)} · vicemoji`;
     if (push) history[fresh ? 'pushState' : 'replaceState']({ id: a.id }, '', '/' + a.id);
     if (fresh) sheet.scrollTop = 0;
-    const r = WALL && fresh && grow && !calm && sheet.animate ? tileRect(i) : null;
+    const r = fresh && grow && !calm && sheet.animate ? tileRect(i) : null;
     if (!r) return;
     // the sheet is laid out but not shown yet, so the place the head has to reach can be measured
     sheet.style.visibility = 'hidden';
@@ -324,10 +321,10 @@ fetch('/data.json').then((r) => r.json()).then((D) => {
   }
   function close(push = true) {
     if (sheet.hidden) return;
-    const i = S.i, a = A[i], fly = WALL && !calm && sheet.animate && sheet.style.visibility !== 'hidden';
+    const i = S.i, a = A[i], fly = !calm && sheet.animate && sheet.style.visibility !== 'hidden';
     const f = picBox(), page = sheet.style.getPropertyValue('--c') || a.bg;
     sheet.hidden = true; sheet.style.visibility = ''; if (lb.hidden) document.body.classList.remove('lock');
-    document.title = TITLE; token++; if (WALL) tint('');
+    document.title = TITLE; token++; tint('');
     if (push) history.pushState({}, '', '/');
     if (!fly) return;
     // the tile may have scrolled away while stepping through avatars: bring it back first
@@ -340,11 +337,10 @@ fetch('/data.json').then((r) => r.json()).then((D) => {
   }
   const step = (d) => open((S.i + d + A.length) % A.length);
   $('s-prev').onclick = () => step(-1); $('s-next').onclick = () => step(1); $('s-x').onclick = () => close();
-  sheet.onclick = (e) => { if (e.target === sheet && !WALL) close(); };
   swipe(pic, step);
 
   // ---------- every contact picture: a second wall of square tiles. square by default, round and the game file on request ----------
-  const small = $('small'), cmode = $('c-mode'), lbMode = $('lb-mode'), lbPic = lb.querySelector('.pic'), lbImg = lb.querySelector('img.top'), lbUnder = lb.querySelector('img.under'), lbBar = lb.querySelector('.bar'), lbDl = $('lb-dl'), lbPair = $('lb-pair'), cq = $('c-q');
+  const small = $('small'), cmode = $('c-mode'), lbMode = $('lb-mode'), lbPic = lb.querySelector('.pic'), lbImg = lb.querySelector('img.top'), lbUnder = lb.querySelector('img.under'), lbBar = lb.querySelector('.cut'), lbDl = $('lb-dl'), lbPair = $('lb-pair');
   // sq: made square here (the round middle is the game's picture, the corners are painted). up: the round picture, upscaled. orig: the game file
   const cSrc = (n, m, thumb) => (m === 'orig' ? `/contacts/${n}.png` : m === 'sq' ? `/contacts/sq/${thumb ? 'thumb/' : ''}${n}.webp` : `/contacts/up/${thumb ? 'thumb/' : ''}${n}.webp`);
   let C = ['sq', 'up', 'orig'].includes(store.get('vm-contacts')) ? store.get('vm-contacts') : 'sq', cur = null, L = C;
@@ -356,19 +352,13 @@ fetch('/data.json').then((r) => r.json()).then((D) => {
     const x = el('a', /^contact_(ahol|billboard|payment_app)$/.test(n) ? 'ct lt' : 'ct'), i = el('img'), name = cName(n).replace(/_/g, ' '); x.href = '/contact/' + cName(n); i.loading = 'lazy'; i.decoding = 'async'; i.alt = name; i.width = i.height = 480;
     if (INFO[n]) x.title = INFO[n].name;
     x.append(i, el('b', '', name)); x.onclick = (e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); openContact(n, true, i); };
-    small.append(x); return [n, i, x];
+    small.append(x); return [n, i];
   });
   function setContacts(m) {
     C = m; store.set('vm-contacts', m); small.dataset.mode = m;
     for (const [n, i] of cells) { const src = cSrc(n, m, true); if (!i.src.endsWith(src)) i.src = src; }
     [...cmode.children].forEach((b) => b.classList.toggle('on', b.dataset.m === m));
   }
-  // search by file name or, where it is known, by the character's name
-  cq.oninput = () => {
-    const q = cq.value.trim().toLowerCase(); let n = 0;
-    for (const [name, , x] of cells) { const hit = !q || cName(name).includes(q) || (INFO[name] && INFO[name].name.toLowerCase().includes(q)); x.hidden = !hit; if (hit) n++; }
-    $('c-none').hidden = n > 0;
-  };
   const SUB = { sq: 'made square here. the round middle is the game\'s picture, upscaled. the corners are painted by an image model.', up: 'the round picture, upscaled here. fine detail is the model\'s guess.', orig: 'the real game file, 128 × 128. this is all the game stores.', cmp: 'drag the line. left: the game file, right: the upscale.' };
   function showSmall() {
     const info = INFO[cur], cmp = L === 'cmp', sized = L === 'sq' || L === 'up', z = Z, tok = ++zTok;
@@ -385,30 +375,30 @@ fetch('/data.json').then((r) => r.json()).then((D) => {
     const ai = avatarOf(cur); lbPair.hidden = ai < 0;
     if (ai >= 0) { lbPair.innerHTML = ''; const t = el('img'); t.src = dir(A[ai]) + 'thumb.webp'; t.alt = ''; lbPair.append(t, `get ${short(A[ai])}'s avatar in every format`); lbPair.onclick = () => { closeContact(false); open(ai); }; }
   }
-  // the picture flies out of its tile to its place, like the avatars do
-  function flyContact(from) {
-    if (calm || !from || !lb.animate) return;
-    const a = from.getBoundingClientRect(), b = lbPic.getBoundingClientRect(); if (a.bottom < 0 || a.top > innerHeight || !b.width) return;
+  // the picture flies out of its tile (from) to its place (pic) in the view that opens, like the avatars do
+  function fly(from, pic, view, round) {
+    if (calm || !from || !view.animate) return;
+    const a = from.getBoundingClientRect(), b = pic.getBoundingClientRect(); if (a.bottom < 0 || a.top > innerHeight || !b.width) return;
     const g = el('img'); g.src = from.currentSrc || from.src; g.alt = '';
-    g.style.cssText = `position:fixed;left:0;top:0;width:${b.width}px;height:${b.width}px;z-index:26;pointer-events:none;transform-origin:0 0;will-change:transform;border-radius:${L === 'sq' ? '0' : '50%'}`;
-    document.body.append(g); lbPic.style.visibility = 'hidden';
-    lb.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: 'ease-out' });
+    g.style.cssText = `position:fixed;left:0;top:0;width:${b.width}px;height:${b.height}px;object-fit:cover;z-index:26;pointer-events:none;transform-origin:0 0;will-change:transform;border-radius:${round ? '50%' : '0'}`;
+    document.body.append(g); pic.style.visibility = 'hidden';
+    view.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: 'ease-out' });
     g.animate([{ transform: `translate(${a.left}px, ${a.top}px) scale(${a.width / b.width})` }, { transform: `translate(${b.left}px, ${b.top}px) scale(1)` }], { duration: 400, easing: 'cubic-bezier(.22, .9, .24, 1)', fill: 'forwards' }).onfinish = () => {
-      lbPic.style.visibility = ''; g.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 140 }).onfinish = () => g.remove();
+      pic.style.visibility = ''; g.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 140 }).onfinish = () => g.remove();
     };
   }
   function openContact(n, push = true, from = null) {
     const fresh = lb.hidden; cur = n; if (fresh) L = C; showSmall(); lb.hidden = false; document.body.classList.add('lock'); if (fresh) lb.scrollTop = 0;
     document.title = `${INFO[n] ? INFO[n].name : cName(n)} · vicemoji`;
     if (push) history[fresh ? 'pushState' : 'replaceState']({}, '', '/contact/' + cName(n));
-    if (fresh) flyContact(from);
+    if (fresh) fly(from, lbPic, lb, L !== 'sq');
   }
   function closeContact(push = true) {
     if (lb.hidden) return;
     lb.hidden = true; if (sheet.hidden) document.body.classList.remove('lock'); document.title = TITLE;
     if (push) history.pushState({}, '', '/');
   }
-  const stepContact = (d) => { const vis = cells.filter((c) => !c[2].hidden).map((c) => c[0]); if (!vis.length) return; const i = vis.indexOf(cur); openContact(vis[(i + d + vis.length) % vis.length]); };
+  const stepContact = (d) => openContact(order[(order.indexOf(cur) + d + order.length) % order.length]);
   [...cmode.children].forEach((b) => (b.onclick = () => setContacts(b.dataset.m)));
   [...lbMode.children].forEach((b) => (b.onclick = () => { L = b.dataset.m; showSmall(); }));
   lbDl.onclick = async () => {
