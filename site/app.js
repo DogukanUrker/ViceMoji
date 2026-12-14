@@ -60,12 +60,14 @@ const WALL = true;
 // the colour of the phone's status bar. browsers read it from different places: the theme-color tag, or the page's own
 // background colour (newer ios safari). all of them are set, and '' gives the page back its black
 const themeMeta = document.querySelector('meta[name="theme-color"]');
-let strip = null;
+let strips = [];
 const tint = (c) => {
   if (themeMeta) themeMeta.setAttribute('content', c || '#000000'); document.documentElement.style.backgroundColor = c; document.body.style.backgroundColor = c;
-  // safari also looks at fixed elements along the top edge, and only when one appears. so a thin strip in the page colour is put in fresh each time
-  if (strip) strip.remove(); strip = null;
-  if (c) { strip = document.createElement('div'); strip.style.cssText = `position:fixed;top:0;left:0;right:0;height:8px;background:${c};pointer-events:none`; document.getElementById('sheet').append(strip); }
+  // safari colours its bars from fixed elements along the top and the bottom edge, and only looks when one appears.
+  // so a thin strip in the page colour is put in fresh at both edges each time: the top for the status bar,
+  // the bottom for the bar with the address and the back and forward buttons
+  for (const s of strips) s.remove(); strips = [];
+  if (c) for (const edge of ['top', 'bottom']) { const s = document.createElement('div'); s.style.cssText = `position:fixed;${edge}:0;left:0;right:0;height:8px;background:${c};pointer-events:none`; document.getElementById('sheet').append(s); strips.push(s); }
 };
 const dark = (c) => { const n = parseInt(c.slice(1), 16); return (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255 < 0.45; };
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -204,8 +206,20 @@ fetch('/data.json').then((r) => r.json()).then((D) => {
     return { src: p + a.files.original, px: true, kind: 'png', name: `${a.id}-original.png`, file: () => grab(p + a.files.original), info: '128 × 128 png' };
   }
   let token = 0, liveUrl = '', shown = '';
-  function show() {
-    const a = A[S.i], c = current(), mine = ++token;
+  // pictures that are loaded and decoded. such a picture appears in the same frame it is asked for
+  const got = new Set();
+  const ready = (src) => (got.has(src) ? null : load(src).then((im) => (im.decode ? im.decode().catch(() => {}) : 0)).then(() => { got.add(src); }, () => {}));
+  // the name, the page colour, the phone's bars and the picture all switch together. so the first picture of the new view
+  // is fetched before anything changes (normally it is there already, the neighbours are fetched ahead).
+  // now = true paints at once, for a fresh open, where the flying head covers the wait
+  function show(now) {
+    const a = A[S.i], c = current(), mine = ++token, sizes = c.kind === 'png' && !c.px, real = sizes && S.size < 1024;
+    const first = real ? c.thumb || c.src : c.thumb && !img.src.endsWith(c.src) ? c.thumb : c.src, wait = now ? null : ready(first);
+    if (!wait) return paint(a, c, mine);
+    let done = false; const go = () => { if (!done && mine === token) { done = true; paint(a, c, mine); } };
+    wait.then(go); setTimeout(go, 450); // never hangs on a slow picture
+  }
+  function paint(a, c, mine) {
     $('s-name').textContent = a.label;
     [...views.children].forEach((b) => { b.hidden = b.dataset.v === 'original' && !a.files.original; b.classList.toggle('on', b.dataset.v === S.view); });
     hint.textContent = S.view === 'upscale' ? (a.upscale_by === 'here' ? 'the big source picture, upscaled here from the game file. every other format is built from it.' : 'the big source picture, a fan upscale by @SourceVI. every other format is built from it.') : VIEWS[S.view][1];
@@ -232,6 +246,10 @@ fetch('/data.json').then((r) => r.json()).then((D) => {
     else if (S.view === 'svg') opt.append(seg([[false, 'with background'], [true, 'head only']], S.head, (v) => (S.head = v)), el('span', '', c.info));
     else opt.append(el('span', '', c.info));
     bDl.textContent = bDl.dataset.label = `download ${c.kind}`;
+    // fetch ahead what a tap on next, back or another format would need first
+    const small = S.view === 'cutout' || S.view === 'custom' ? 'thumb_cutout.webp' : 'thumb.webp';
+    for (const d of [1, -1]) ready(dir(A[(S.i + d + A.length) % A.length]) + small);
+    ready(dir(a) + 'thumb.webp'); ready(dir(a) + 'thumb_cutout.webp');
   }
   for (const v of Object.keys(VIEWS)) { const b = el('button', '', VIEWS[v][0]); b.type = 'button'; b.dataset.v = v; b.onclick = () => { S.view = v; show(); }; views.append(b); }
   // custom background controls
@@ -282,7 +300,7 @@ fetch('/data.json').then((r) => r.json()).then((D) => {
     if (fresh) S.view = G;
     if (S.view === 'original' && !a.files.original) S.view = 'square';
     if (S.size > 1024 && !a.files.hd) S.size = 1024;
-    show(); sheet.hidden = false; document.body.classList.add('lock'); document.title = `${short(a)} · vicemoji`;
+    show(fresh); sheet.hidden = false; document.body.classList.add('lock'); document.title = `${short(a)} · vicemoji`;
     if (push) history[fresh ? 'pushState' : 'replaceState']({ id: a.id }, '', '/' + a.id);
     if (fresh) sheet.scrollTop = 0;
     const r = WALL && fresh && grow && !calm && sheet.animate ? tileRect(i) : null;

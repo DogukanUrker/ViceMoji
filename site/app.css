@@ -190,7 +190,8 @@ body.wall .grid[data-mode="circle"] .nm, body.wall .grid[data-mode="cutout"] .nm
 body.wall .grid[data-mode="circle"] .ph { border-radius: 0; top: 20%; bottom: 5%; }
 body.wall .grid[data-mode="circle"] .ph img { object-position: 50% 50%; border-radius: 50%; aspect-ratio: 1; width: auto; max-width: 100%; margin: 0 auto; }
 body.wall .grid[data-mode="cutout"] .ph { background: none; }
-body.wall #sheet { background: var(--c, #0e0e0e); padding: 0; place-items: stretch; transition: background-color .22s ease; }
+/* no fade on the colour: it has to switch in the same instant as the picture and the phone's bars */
+body.wall #sheet { background: var(--c, #0e0e0e); padding: 0; place-items: stretch; }
 body.wall .panel { width: 100%; max-width: 1280px; margin: 0 auto; min-height: 100%; background: none; border: 0; border-radius: 0; padding: 28px 24px; gap: 44px; align-items: center; grid-template-columns: minmax(0, 1.15fr) minmax(330px, .85fr); }
 body.wall .pic { background-image: none; border-radius: 0; max-width: min(100%, 86vh); }
 body.wall .side .top { align-items: flex-start; margin-bottom: 18px; }
