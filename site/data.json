@@ -43,6 +43,47 @@
    "upscale_by": "fan"
   },
   {
+   "id": "donnie",
+   "label": "Donnie",
+   "texture": null,
+   "note": "name from a player",
+   "bg": "#a584ec",
+   "files": {
+    "square": "square.png",
+    "circle": "circle.png",
+    "cutout": "cutout.png",
+    "svg": "vector.svg",
+    "svg_cutout": "vector_cutout.svg",
+    "upscale": "upscale.jpg",
+    "hd": "hd.webp"
+   },
+   "svg_kb": 386,
+   "svg_cutout_kb": 378,
+   "upscale_px": 1000,
+   "upscale_by": "fan"
+  },
+  {
+   "id": "kenton",
+   "label": "Kenton",
+   "texture": "contact_kenton_b",
+   "note": "",
+   "bg": "#d9ead5",
+   "files": {
+    "original": "original.png",
+    "square": "square.png",
+    "circle": "circle.png",
+    "cutout": "cutout.png",
+    "svg": "vector.svg",
+    "svg_cutout": "vector_cutout.svg",
+    "upscale": "upscale.jpg",
+    "hd": "hd.webp"
+   },
+   "svg_kb": 1010,
+   "svg_cutout_kb": 989,
+   "upscale_px": 1000,
+   "upscale_by": "fan"
+  },
+  {
    "id": "vicki",
    "label": "Vicki",
    "texture": "contact_vicki_b",
@@ -85,6 +126,26 @@
    "upscale_by": "fan"
   },
   {
+   "id": "roxy",
+   "label": "Roxy",
+   "texture": null,
+   "note": "matched by look to the wiki portrait (big curls)",
+   "bg": "#f36da7",
+   "files": {
+    "square": "square.png",
+    "circle": "circle.png",
+    "cutout": "cutout.png",
+    "svg": "vector.svg",
+    "svg_cutout": "vector_cutout.svg",
+    "upscale": "upscale.jpg",
+    "hd": "hd.webp"
+   },
+   "svg_kb": 481,
+   "svg_cutout_kb": 472,
+   "upscale_px": 1000,
+   "upscale_by": "fan"
+  },
+  {
    "id": "cal",
    "label": "Cal",
    "texture": null,
@@ -101,66 +162,6 @@
    },
    "svg_kb": 358,
    "svg_cutout_kb": 339,
-   "upscale_px": 1000,
-   "upscale_by": "fan"
-  },
-  {
-   "id": "donnie",
-   "label": "Donnie",
-   "texture": null,
-   "note": "name from a player",
-   "bg": "#a584ec",
-   "files": {
-    "square": "square.png",
-    "circle": "circle.png",
-    "cutout": "cutout.png",
-    "svg": "vector.svg",
-    "svg_cutout": "vector_cutout.svg",
-    "upscale": "upscale.jpg",
-    "hd": "hd.webp"
-   },
-   "svg_kb": 386,
-   "svg_cutout_kb": 378,
-   "upscale_px": 1000,
-   "upscale_by": "fan"
-  },
-  {
-   "id": "mia",
-   "label": "Mia",
-   "texture": null,
-   "note": "name from a player. the wiki gives Lucia's mother as Mia Caminos",
-   "bg": "#b38ede",
-   "files": {
-    "square": "square.png",
-    "circle": "circle.png",
-    "cutout": "cutout.png",
-    "svg": "vector.svg",
-    "svg_cutout": "vector_cutout.svg",
-    "upscale": "upscale.jpg",
-    "hd": "hd.webp"
-   },
-   "svg_kb": 255,
-   "svg_cutout_kb": 256,
-   "upscale_px": 1000,
-   "upscale_by": "fan"
-  },
-  {
-   "id": "andy",
-   "label": "Andy",
-   "texture": null,
-   "note": "name from a player (Lucia's friend)",
-   "bg": "#fdd16a",
-   "files": {
-    "square": "square.png",
-    "circle": "circle.png",
-    "cutout": "cutout.png",
-    "svg": "vector.svg",
-    "svg_cutout": "vector_cutout.svg",
-    "upscale": "upscale.jpg",
-    "hd": "hd.webp"
-   },
-   "svg_kb": 462,
-   "svg_cutout_kb": 457,
    "upscale_px": 1000,
    "upscale_by": "fan"
   },
@@ -185,11 +186,11 @@
    "upscale_by": "fan"
   },
   {
-   "id": "baeluxe",
-   "label": "Bae-Luxe",
+   "id": "andy",
+   "label": "Andy",
    "texture": null,
-   "note": "matched by look to the wiki portrait (long braids)",
-   "bg": "#a6b4d6",
+   "note": "name from a player (Lucia's friend)",
+   "bg": "#fdd16a",
    "files": {
     "square": "square.png",
     "circle": "circle.png",
@@ -199,17 +200,17 @@
     "upscale": "upscale.jpg",
     "hd": "hd.webp"
    },
-   "svg_kb": 524,
-   "svg_cutout_kb": 531,
+   "svg_kb": 462,
+   "svg_cutout_kb": 457,
    "upscale_px": 1000,
    "upscale_by": "fan"
   },
   {
-   "id": "roxy",
-   "label": "Roxy",
+   "id": "mia",
+   "label": "Mia",
    "texture": null,
-   "note": "matched by look to the wiki portrait (big curls)",
-   "bg": "#f36da7",
+   "note": "name from a player. the wiki gives Lucia's mother as Mia Caminos",
+   "bg": "#b38ede",
    "files": {
     "square": "square.png",
     "circle": "circle.png",
@@ -219,17 +220,17 @@
     "upscale": "upscale.jpg",
     "hd": "hd.webp"
    },
-   "svg_kb": 481,
-   "svg_cutout_kb": 472,
+   "svg_kb": 255,
+   "svg_cutout_kb": 256,
    "upscale_px": 1000,
    "upscale_by": "fan"
   },
   {
-   "id": "kenton",
-   "label": "Kenton",
-   "texture": "contact_kenton_b",
-   "note": "",
-   "bg": "#d9ead5",
+   "id": "wyman",
+   "label": "Wyman",
+   "texture": null,
+   "note": "matched by look to the wiki portrait (visor)",
+   "bg": "#cccac4",
    "files": {
     "original": "original.png",
     "square": "square.png",
@@ -237,13 +238,13 @@
     "cutout": "cutout.png",
     "svg": "vector.svg",
     "svg_cutout": "vector_cutout.svg",
-    "upscale": "upscale.jpg",
+    "upscale": "upscale.png",
     "hd": "hd.webp"
    },
-   "svg_kb": 1010,
-   "svg_cutout_kb": 989,
-   "upscale_px": 1000,
-   "upscale_by": "fan"
+   "svg_kb": 654,
+   "svg_cutout_kb": 650,
+   "upscale_px": 1024,
+   "upscale_by": "here"
   },
   {
    "id": "stefanie",
@@ -288,27 +289,6 @@
    "upscale_by": "here"
   },
   {
-   "id": "wyman",
-   "label": "Wyman",
-   "texture": null,
-   "note": "matched by look to the wiki portrait (visor)",
-   "bg": "#cccac4",
-   "files": {
-    "original": "original.png",
-    "square": "square.png",
-    "circle": "circle.png",
-    "cutout": "cutout.png",
-    "svg": "vector.svg",
-    "svg_cutout": "vector_cutout.svg",
-    "upscale": "upscale.png",
-    "hd": "hd.webp"
-   },
-   "svg_kb": 654,
-   "svg_cutout_kb": 650,
-   "upscale_px": 1024,
-   "upscale_by": "here"
-  },
-  {
    "id": "lori",
    "label": "Lori",
    "texture": null,
@@ -328,6 +308,26 @@
    "svg_cutout_kb": 814,
    "upscale_px": 1024,
    "upscale_by": "here"
+  },
+  {
+   "id": "baeluxe",
+   "label": "Bae-Luxe",
+   "texture": null,
+   "note": "matched by look to the wiki portrait (long braids)",
+   "bg": "#a6b4d6",
+   "files": {
+    "square": "square.png",
+    "circle": "circle.png",
+    "cutout": "cutout.png",
+    "svg": "vector.svg",
+    "svg_cutout": "vector_cutout.svg",
+    "upscale": "upscale.jpg",
+    "hd": "hd.webp"
+   },
+   "svg_kb": 524,
+   "svg_cutout_kb": 531,
+   "upscale_px": 1000,
+   "upscale_by": "fan"
   }
  ],
  "contacts": [
