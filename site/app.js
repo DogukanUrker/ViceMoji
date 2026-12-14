@@ -198,9 +198,13 @@ fetch('/data.json').then((r) => r.json()).then((D) => {
   // what the picture is right now: the preview, the file to save, and its name
   function current() {
     const a = A[S.i], p = dir(a), v = S.view, sized = (kind) => (S.size === 1024 ? grab(p + kind + '.png') : S.size > 1024 ? compose(a, S.size, kind === 'cutout' ? null : a.bg, kind === 'circle') : draw(p + kind + '.png', S.size));
-    if (v === 'square' || v === 'circle') return { src: p + v + '.png', thumb: p + 'thumb.webp', roundThumb: v === 'circle', kind: 'png', name: `${a.id}-${v}-${S.size}.png`, file: () => sized(v), info: `${S.size} × ${S.size} png` };
-    if (v === 'cutout') return { src: p + 'cutout.png', thumb: p + 'thumb_cutout.webp', kind: 'png', name: `${a.id}-cutout-${S.size}.png`, file: () => sized(v), info: `${S.size} × ${S.size} png` };
-    if (v === 'custom') return { src: p + 'cutout.png', thumb: p + 'thumb_cutout.webp', fill: S.colour, round: S.round, kind: 'png', name: `${a.id}-${S.colour.slice(1)}-${S.round ? 'circle' : 'square'}-${S.size}.png`, file: () => compose(a, S.size, S.colour, S.round), info: `${S.size} × ${S.size} png` };
+    // square: on screen it is the cut-out head on the page, which already has the avatar's colour. it looks exactly like the
+    // square file, but there is only one colour on screen, so nothing can lag behind when you step to the next avatar.
+    // the head is the same picture the wall tile shows, so it is there at once. the download is still the real square file
+    if (v === 'square') return { src: p + 'cutout.png', thumb: p + 'thumb_wall.webp', kind: 'png', name: `${a.id}-square-${S.size}.png`, file: () => sized(v), info: `${S.size} × ${S.size} png` };
+    if (v === 'circle') return { src: p + 'circle.png', thumb: p + 'thumb.webp', roundThumb: true, kind: 'png', name: `${a.id}-circle-${S.size}.png`, file: () => sized(v), info: `${S.size} × ${S.size} png` };
+    if (v === 'cutout') return { src: p + 'cutout.png', thumb: p + 'thumb_wall.webp', kind: 'png', name: `${a.id}-cutout-${S.size}.png`, file: () => sized(v), info: `${S.size} × ${S.size} png` };
+    if (v === 'custom') return { src: p + 'cutout.png', thumb: p + 'thumb_wall.webp', fill: S.colour, round: S.round, kind: 'png', name: `${a.id}-${S.colour.slice(1)}-${S.round ? 'circle' : 'square'}-${S.size}.png`, file: () => compose(a, S.size, S.colour, S.round), info: `${S.size} × ${S.size} png` };
     if (v === 'svg') { const f = S.head ? 'vector_cutout.svg' : 'vector.svg'; return { src: p + f, kind: 'svg', name: `${a.id}${S.head ? '-head' : ''}.svg`, file: () => grab(p + f), png: () => draw(p + f, 1024), info: `${S.head ? a.svg_cutout_kb : a.svg_kb} kb` }; }
     if (v === 'upscale') { const f = a.files.upscale, ext = f.split('.').pop(); return { src: p + f, kind: ext, name: `${a.id}-upscale.${ext}`, file: () => grab(p + f), png: () => draw(p + f, a.upscale_px), info: `${a.upscale_px} × ${a.upscale_px} ${ext}` }; }
     return { src: p + a.files.original, px: true, kind: 'png', name: `${a.id}-original.png`, file: () => grab(p + a.files.original), info: '128 × 128 png' };
@@ -247,9 +251,9 @@ fetch('/data.json').then((r) => r.json()).then((D) => {
     else opt.append(el('span', '', c.info));
     bDl.textContent = bDl.dataset.label = `download ${c.kind}`;
     // fetch ahead what a tap on next, back or another format would need first
-    const small = S.view === 'cutout' || S.view === 'custom' ? 'thumb_cutout.webp' : 'thumb.webp';
+    const small = S.view === 'circle' ? 'thumb.webp' : 'thumb_wall.webp';
     for (const d of [1, -1]) ready(dir(A[(S.i + d + A.length) % A.length]) + small);
-    ready(dir(a) + 'thumb.webp'); ready(dir(a) + 'thumb_cutout.webp');
+    ready(dir(a) + 'thumb.webp'); ready(dir(a) + 'thumb_wall.webp');
   }
   for (const v of Object.keys(VIEWS)) { const b = el('button', '', VIEWS[v][0]); b.type = 'button'; b.dataset.v = v; b.onclick = () => { S.view = v; show(); }; views.append(b); }
   // custom background controls
