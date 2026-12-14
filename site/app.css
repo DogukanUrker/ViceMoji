@@ -177,7 +177,8 @@ body.wall main > .bar { margin-left: 0; margin-right: 0; padding-left: max(16px,
 body.wall .tile { scroll-margin-top: 70px; position: relative; aspect-ratio: 1; background: var(--c); overflow: hidden; transition: background-color .25s ease; }
 body.wall .tile .ph { position: absolute; top: 17%; left: 9%; right: 9%; bottom: 0; aspect-ratio: auto; border-radius: 0; background: none; overflow: visible; transform-origin: 50% 100%; }
 body.wall .tile .ph img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; transition: border-radius .25s ease; }
-body.wall .tile:hover .ph { transform: scale(1.05); }
+/* on hover the head grows and comes in front of the name, so tall hair and hats cover the letters a little */
+body.wall .tile:hover .ph { transform: scale(1.08); z-index: 2; }
 body.wall .tile:focus-visible .ph { box-shadow: none; }
 body.wall .tile:focus-visible { box-shadow: inset 0 0 0 4px #000; }
 body.wall .tile .nm { position: absolute; z-index: 1; top: 4.5%; left: 6%; right: 6%; margin: 0; text-align: left; color: #000; font-weight: 800; letter-spacing: -0.045em; line-height: .95; text-transform: lowercase; font-size: clamp(20px, calc(100vw / var(--cols) * 0.15), 62px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-bottom: .12em; }
