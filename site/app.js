@@ -78,36 +78,47 @@ fetch('/data.json').then((r) => r.json()).then((D) => {
   [...gmode.children].forEach((b) => (b.onclick = () => setMode(b.dataset.m)));
   setMode(G);
 
-  // download all: one zip per format
-  const allBtn = $('all-btn'), menu = $('all-menu'), nOrig = A.filter((a) => a.files.original).length;
-  const PACKS = [
-    ['square', 'square', 'png · 1024', (a) => ['square.png', `${a.id}-square.png`]],
-    ['circle', 'circle', 'png · 1024', (a) => ['circle.png', `${a.id}-circle.png`]],
-    ['cutout', 'cutout', 'png · 1024', (a) => ['cutout.png', `${a.id}-cutout.png`]],
-    ['svg', 'svg', 'vector', (a) => ['vector.svg', `${a.id}.svg`]],
-    ['svg-head', 'svg, head only', 'vector', (a) => ['vector_cutout.svg', `${a.id}-head.svg`]],
-    ['upscale', 'upscale', 'as posted', (a) => [a.files.upscale, `${a.id}-upscale.${a.files.upscale.split('.').pop()}`]],
-    ['original', 'game files', `128 px · ${nOrig} of ${A.length}`, (a) => (a.files.original ? [a.files.original, `${a.id}-original.png`] : null)],
+  // download all: one zip per format, for the avatars and for the contact pictures
+  const nOrig = A.filter((a) => a.files.original).length, nC = D.contacts.length;
+  const per = (pick) => () => A.map((a) => [a, pick(a)]).filter((x) => x[1]).map(([a, [file, name]]) => [dir(a) + file, name]);
+  const AVATAR_PACKS = [
+    ['square', 'square', 'png · 1024', per((a) => ['square.png', `${a.id}-square.png`])],
+    ['circle', 'circle', 'png · 1024', per((a) => ['circle.png', `${a.id}-circle.png`])],
+    ['cutout', 'cutout', 'png · 1024', per((a) => ['cutout.png', `${a.id}-cutout.png`])],
+    ['svg', 'svg', 'vector', per((a) => ['vector.svg', `${a.id}.svg`])],
+    ['svg-head', 'svg, head only', 'vector', per((a) => ['vector_cutout.svg', `${a.id}-head.svg`])],
+    ['upscale', 'upscale', 'as posted', per((a) => [a.files.upscale, `${a.id}-upscale.${a.files.upscale.split('.').pop()}`])],
+    ['original', 'game files', `128 px · ${nOrig} of ${A.length}`, per((a) => (a.files.original ? [a.files.original, `${a.id}-original.png`] : null))],
   ];
-  const closeMenu = () => { menu.hidden = true; allBtn.setAttribute('aria-expanded', 'false'); };
-  for (const [key, label, info, pick] of PACKS) {
-    const b = el('button'); b.type = 'button'; b.append(label, el('span', '', info));
-    b.onclick = async () => {
-      closeMenu(); allBtn.disabled = true;
-      try {
-        const list = A.map((a) => [a, pick(a)]).filter((x) => x[1]), files = [];
-        for (const [a, [file, name]] of list) {
-          allBtn.textContent = `packing ${files.length + 1} / ${list.length}`;
-          files.push({ name, data: new Uint8Array(await (await grab(dir(a) + file)).arrayBuffer()) });
-        }
-        save(zip(files), `vicemoji-${key}.zip`); allBtn.textContent = 'saved';
-      } catch { allBtn.textContent = 'that did not work, try again'; }
-      setTimeout(() => { allBtn.textContent = 'download all'; allBtn.disabled = false; }, 1600);
-    };
-    menu.append(b);
+  const CONTACT_PACKS = [
+    ['contacts-upscaled', 'upscaled', `webp · 1024 · ${nC}`, () => D.contacts.map((n) => [`/contacts/up/${n}.webp`, `${n}.webp`])],
+    ['contacts-original', 'game files', `png · 128 · ${nC}`, () => D.contacts.map((n) => [`/contacts/${n}.png`, `${n}.png`])],
+  ];
+  const menus = [];
+  // groups: [[title or null, packs], ...]
+  function zipMenu(btn, menu, groups) {
+    const close = () => { menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); }; menus.push([menu, close]);
+    groups.forEach(([title, packs], g) => {
+      if (g) menu.append(el('hr')); if (title) menu.append(el('small', '', title));
+      for (const [key, label, info, list] of packs) {
+        const b = el('button'); b.type = 'button'; b.append(label, el('span', '', info));
+        b.onclick = async () => {
+          close(); btn.disabled = true;
+          try {
+            const items = list(), files = [];
+            for (const [url, name] of items) { btn.textContent = `packing ${files.length + 1} / ${items.length}`; files.push({ name, data: new Uint8Array(await (await grab(url)).arrayBuffer()) }); }
+            save(zip(files), `vicemoji-${key}.zip`); btn.textContent = 'saved';
+          } catch { btn.textContent = 'that did not work, try again'; }
+          setTimeout(() => { btn.textContent = 'download all'; btn.disabled = false; }, 1600);
+        };
+        menu.append(b);
+      }
+    });
+    btn.onclick = (e) => { e.stopPropagation(); const open = menu.hidden; for (const [, c] of menus) c(); if (open) { menu.hidden = false; btn.setAttribute('aria-expanded', 'true'); } };
   }
-  allBtn.onclick = (e) => { e.stopPropagation(); menu.hidden = !menu.hidden; allBtn.setAttribute('aria-expanded', String(!menu.hidden)); };
-  addEventListener('click', (e) => { if (!menu.hidden && !menu.contains(e.target)) closeMenu(); });
+  zipMenu($('all-btn'), $('all-menu'), [['the 16 avatars'.replace('16', A.length), AVATAR_PACKS], [`the ${nC} contact pictures`, CONTACT_PACKS]]);
+  zipMenu($('call-btn'), $('call-menu'), [[null, CONTACT_PACKS]]);
+  addEventListener('click', (e) => { for (const [m, c] of menus) if (!m.hidden && !m.contains(e.target)) c(); });
 
   // ---------- the sheet: one avatar, every format ----------
   const sheet = $('sheet'), pic = $('s-pic'), img = pic.querySelector('img'), fill = pic.querySelector('.fill');
