@@ -272,7 +272,7 @@
    "label": "DWNPLY",
    "texture": null,
    "note": "matched by look to the wiki portrait (orange-tipped locs, shades)",
-   "bg": "#c3bce8",
+   "bg": "#bfb5f2",
    "files": {
     "original": "original.png",
     "square": "square.png",
@@ -283,8 +283,8 @@
     "upscale": "upscale.png",
     "hd": "hd.webp"
    },
-   "svg_kb": 1017,
-   "svg_cutout_kb": 989,
+   "svg_kb": 490,
+   "svg_cutout_kb": 485,
    "upscale_px": 1024,
    "upscale_by": "here"
   },
@@ -293,7 +293,7 @@
    "label": "Lori",
    "texture": null,
    "note": "128 px copy shared by a player in the comments",
-   "bg": "#c7d2c3",
+   "bg": "#c3cdbf",
    "files": {
     "original": "original.png",
     "square": "square.png",
@@ -304,8 +304,8 @@
     "upscale": "upscale.png",
     "hd": "hd.webp"
    },
-   "svg_kb": 815,
-   "svg_cutout_kb": 814,
+   "svg_kb": 399,
+   "svg_cutout_kb": 389,
    "upscale_px": 1024,
    "upscale_by": "here"
   },

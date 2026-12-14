@@ -22,7 +22,7 @@ import vtracer
 # tinted lenses that hang over the background: a point inside that part of the lens (1024 px space)
 TINT = {'andy': [(770, 690)]}
 # upscales that came out with a pale rim around the head: pull the cut-out edge in by this many pixels
-SHRINK = {'lori': 4}
+SHRINK = {}
 sess = new_session('birefnet-general')
 
 def crop_circle(im):
