@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>call screen maker · vicemoji</title>
+<meta name="description" content="put any name and picture on the call screen of GTA VI's in-game phone and download it.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="canonical" href="https://vicemoji.dogukanurker.com/call">
+<meta property="og:type" content="website">
+<meta property="og:title" content="call screen maker · vicemoji">
+<meta property="og:description" content="put any name and picture on the call screen of GTA VI's in-game phone and download it.">
+<meta property="og:image" content="https://vicemoji.dogukanurker.com/og.png?v=2">
+<meta property="og:url" content="https://vicemoji.dogukanurker.com/call">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root { --bg: #000; --fg: #fff; --dim: #8b8b8b; --line: #262626; --chip: #1f1f1f; --acc: #f36da7; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+button, input { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent; }
+main { max-width: 1080px; margin: 0 auto; padding: 22px 16px 60px; }
+header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
+h1 { font-size: 26px; margin: 0; letter-spacing: -0.02em; }
+h1 a { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; }
+h1 img { width: 34px; height: 34px; border-radius: 9px; }
+h1 span { color: var(--dim); font-weight: 600; }
+header a.back { color: #000; background: var(--fg); text-decoration: none; font-weight: 700; font-size: 14px; padding: 8px 14px; border-radius: 999px; white-space: nowrap; }
+p.lead { color: var(--dim); margin: 0 0 18px; }
+.work { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 28px; align-items: start; }
+.stage { position: sticky; top: 16px; display: grid; place-items: center; }
+.stage canvas { display: block; max-width: 100%; max-height: 84vh; width: auto; height: auto; }
+h3 { font-size: 13px; color: var(--dim); font-weight: 600; margin: 20px 0 8px; display: flex; justify-content: space-between; align-items: baseline; }
+h3:first-child { margin-top: 0; }
+h3 button { border: 0; background: none; color: #cfcfcf; font-size: 13px; font-weight: 600; cursor: pointer; padding: 0 0 0 12px; }
+input[type=text] { width: 100%; background: var(--chip); border: 0; border-radius: 14px; padding: 12px 14px; font-size: 16px; outline: none; }
+input[type=text]:focus { box-shadow: 0 0 0 2px #fff; }
+.two { display: grid; grid-template-columns: 1fr 110px; gap: 8px; }
+.picks { display: grid; grid-template-columns: repeat(8, 1fr); gap: 7px; }
+.picks[hidden] { display: none; }
+#cpicks { max-height: 230px; overflow-y: auto; padding: 5px; margin: -5px; }
+.picks button { border: 0; padding: 0; background: none; cursor: pointer; border-radius: 50%; aspect-ratio: 1; }
+.picks img { width: 100%; height: 100%; display: block; border-radius: 50%; opacity: .5; }
+.picks button.on img { opacity: 1; box-shadow: 0 0 0 2px #000, 0 0 0 4px #fff; }
+.own { display: flex; align-items: center; gap: 10px; margin-top: 12px; color: #cfcfcf; font-size: 13.5px; }
+.own label { background: var(--chip); font-weight: 700; padding: 9px 14px; border-radius: 999px; cursor: pointer; white-space: nowrap; color: #fff; }
+.own input { display: none; }
+.row { display: flex; align-items: center; gap: 8px; color: #cfcfcf; font-size: 13.5px; margin-top: 14px; }
+.row label { display: flex; align-items: center; gap: 7px; cursor: pointer; }
+.act { display: grid; gap: 8px; margin-top: 22px; }
+.act button { border: 0; background: var(--chip); font-weight: 700; font-size: 14px; padding: 12px; border-radius: 999px; cursor: pointer; }
+.act button.main { background: var(--acc); color: #000; font-size: 16px; padding: 14px; }
+.act button[hidden] { display: none; }
+footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--dim); font-size: 13px; }
+@media (max-width: 860px) { .work { grid-template-columns: 1fr; gap: 18px; } .stage { position: static; } .stage canvas { max-height: 58vh; } }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1><a href="/"><img src="/favicon.png" alt="">vicemoji <span>call</span></a></h1>
+  <a class="back" href="/phone">the phone</a>
+</header>
+<p class="lead">the call screen from the in-game phone, with any name and picture. make yourself a contact.</p>
+<div class="work">
+  <div class="stage"><canvas id="cv" width="1200" height="2400"></canvas></div>
+  <div class="side">
+    <h3>name and timer</h3>
+    <div class="two"><input type="text" id="name" maxlength="22" value="Lucia" aria-label="name"><input type="text" id="time" maxlength="8" value="01:02" aria-label="timer"></div>
+    <h3><span>picture</span></h3>
+    <div class="picks" id="picks"></div>
+    <h3><span>contact photos</span><span><button type="button" id="c-toggle">show all 82</button></span></h3>
+    <div class="picks" id="cpicks" hidden></div>
+    <div class="own"><label>your own picture<input type="file" id="file" accept="image/*"></label><span>it stays on your device.</span></div>
+    <div class="row"><label><input type="checkbox" id="body" checked> with the phone around it</label></div>
+    <div class="act">
+      <button type="button" class="main" id="dl">download png</button>
+      <button type="button" id="share" hidden>share or save to photos</button>
+    </div>
+  </div>
+</div>
+<footer>fan-made, rebuilt from screenshots. not affiliated with or endorsed by Rockstar Games or Take-Two. all characters and images belong to their owners.</footer>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+const FONT = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+const HANDSET = new Path2D('M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z');
+const cv = $('cv'), g = cv.getContext('2d');
+const S = { src: '/avatars/lucia/circle.png', img: null, own: false, body: true, touched: false };
+const load = (src) => new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = no; im.src = src; });
+
+function blob(x, y, r, colour) { const q = g.createRadialGradient(x, y, 0, x, y, r); q.addColorStop(0, colour); q.addColorStop(0.35, colour); q.addColorStop(1, colour + '00'); g.fillStyle = q; g.fillRect(x - r, y - r, 2 * r, 2 * r); }
+// the call screen, measured from an official screenshot: soft wallpaper, picture at 30%, name, timer, red button at 76%
+function screen(x, y, w, h) {
+  g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip();
+  g.fillStyle = '#7baba1'; g.fillRect(x, y, w, h);
+  blob(x + w * 0.62, y + h * 0.04, w * 0.85, '#88778f'); blob(x + w * 1.0, y + h * 0.56, w * 0.75, '#b9bec6'); blob(x + w * 0.4, y + h * 1.02, w * 0.85, '#98a19f');
+  const d = w * 0.4, cx = x + w / 2, cy = y + h * 0.3;
+  if (S.img) {
+    g.save(); g.beginPath(); g.arc(cx, cy, d / 2, 0, 7); g.clip();
+    const im = S.img, k = Math.max(d / im.width, d / im.height); g.imageSmoothingQuality = 'high';
+    g.drawImage(im, cx - (im.width * k) / 2, cy - (im.height * k) / 2, im.width * k, im.height * k); g.restore();
+  }
+  g.fillStyle = '#f2f4f4'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  let px = w * 0.084; const name = $('name').value.trim() || 'Unknown';
+  g.font = `700 ${px}px ${FONT}`; while (g.measureText(name).width > w * 0.86 && px > w * 0.04) { px -= 2; g.font = `700 ${px}px ${FONT}`; }
+  g.fillText(name, cx, y + h * 0.475);
+  g.font = `400 ${w * 0.05}px ${FONT}`; g.fillText($('time').value.trim(), cx, y + h * 0.53);
+  const r = w * 0.105, by = y + h * 0.76; g.fillStyle = '#ec363e'; g.beginPath(); g.arc(cx, by, r, 0, 7); g.fill();
+  g.translate(cx, by); g.rotate((135 * Math.PI) / 180); const k = (r * 1.04) / 12; g.scale(k, k); g.translate(-12, -12); g.fillStyle = '#fff'; g.fill(HANDSET);
+  g.restore();
+}
+function draw() {
+  if (S.body) {
+    // the white phone: tall rounded body, thick top and bottom bezel
+    const W = 1200, H = 2400; cv.width = W; cv.height = H; g.clearRect(0, 0, W, H);
+    const r = H * 0.06; g.fillStyle = '#e9e7e4'; g.beginPath(); g.roundRect(0, 0, W, H, r); g.fill();
+    g.strokeStyle = '#cfccc7'; g.lineWidth = 5; g.beginPath(); g.roundRect(2.5, 2.5, W - 5, H - 5, r - 2); g.stroke();
+    g.fillStyle = '#111'; g.beginPath(); g.roundRect(W * 0.42, H * 0.03, W * 0.16, H * 0.011, 99); g.fill();
+    g.beginPath(); g.arc(W * 0.625, H * 0.0355, H * 0.007, 0, 7); g.fill();
+    g.beginPath(); g.roundRect(W * 0.455, H - H * 0.049, W * 0.09, H * 0.011, 99); g.fill();
+    screen(H * 0.015, H * 0.07, W - H * 0.03, H - H * 0.16);
+  } else { cv.width = 1080; cv.height = 1980; screen(0, 0, 1080, 1980); }
+}
+async function pick(src, name) {
+  S.src = src; S.own = false; S.img = await load(src); if (name && !S.touched) $('name').value = name;
+  for (const b of document.querySelectorAll('.picks button')) b.classList.toggle('on', b.dataset.src === src); draw();
+}
+$('name').oninput = () => { S.touched = true; draw(); }; $('time').oninput = draw;
+$('body').onchange = (e) => { S.body = e.target.checked; draw(); };
+$('file').onchange = async (e) => { const f = e.target.files[0]; if (!f) return; const u = URL.createObjectURL(f); try { S.img = await load(u); S.own = true; for (const b of document.querySelectorAll('.picks button')) b.classList.remove('on'); draw(); } catch {} };
+$('c-toggle').onclick = () => { const box = $('cpicks'); box.hidden = !box.hidden; $('c-toggle').textContent = box.hidden ? 'show all 82' : 'hide'; };
+const blob2 = () => new Promise((ok) => cv.toBlob(ok, 'image/png'));
+const fileName = () => `vicemoji-call-${($('name').value.trim() || 'unknown').toLowerCase().replace(/[^a-z0-9]+/g, '-')}.png`;
+$('dl').onclick = async () => { const b = await blob2(), u = URL.createObjectURL(b), x = el('a'); x.href = u; x.download = fileName(); document.body.append(x); x.click(); x.remove(); setTimeout(() => URL.revokeObjectURL(u), 8000); };
+const canShare = (() => { try { return !!navigator.canShare && navigator.canShare({ files: [new File([new Blob(['x'], { type: 'image/png' })], 'a.png', { type: 'image/png' })] }); } catch { return false; } })();
+$('share').hidden = !canShare;
+$('share').onclick = async () => { try { const b = await blob2(); await navigator.share({ files: [new File([b], fileName(), { type: 'image/png' })] }); } catch {} };
+
+fetch('/data.json').then((r) => r.json()).then((D) => {
+  const info = D.info || {}, cap = (s) => s.replace(/_b$/, '').replace(/_/g, ' ').replace(/\b[a-z]/g, (c) => c.toUpperCase());
+  const add = (box, src, thumb, name) => { const b = el('button'), im = el('img'); b.type = 'button'; b.dataset.src = src; b.title = name; im.src = thumb; im.alt = name; im.loading = 'lazy'; b.append(im); b.onclick = () => pick(src, name); box.append(b); };
+  for (const a of D.avatars) add($('picks'), `/avatars/${a.id}/circle.png`, `/avatars/${a.id}/thumb.webp`, a.label.split(' (')[0]);
+  for (const n of D.contacts) add($('cpicks'), `/contacts/up/${n}.webp`, `/contacts/up/thumb/${n}.webp`, cap(n.replace('contact_', '')));
+  // a link can set it up: /call?p=kenton&n=Kenton
+  const q = new URLSearchParams(location.search), p = q.get('p'), a = D.avatars.find((x) => x.id === p), c = D.contacts.includes('contact_' + p);
+  if (q.get('n')) { $('name').value = q.get('n').slice(0, 22); S.touched = true; }
+  if (a) pick(`/avatars/${a.id}/circle.png`, a.label.split(' (')[0]); else if (c) { $('cpicks').hidden = false; pick(`/contacts/up/contact_${p}.webp`, cap(p)); } else pick(S.src, 'Lucia');
+});
+</script>
+<!-- visit counts (vercel web analytics, no cookies). only loads on the deployed https site -->
+<script>if (location.protocol === 'https:') { window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); }; var s = document.createElement('script'); s.defer = true; s.src = '/_vercel/insights/script.js'; document.head.appendChild(s); }</script>
+</body>
+</html>

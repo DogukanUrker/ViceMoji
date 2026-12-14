@@ -9,12 +9,12 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="vicemoji wallpaper maker">
 <meta property="og:description" content="pick a few contact avatars from GTA VI's in-game phone and get a phone or desktop wallpaper in their colours.">
-<meta property="og:image" content="https://vicemoji.dogukanurker.com/og.png">
+<meta property="og:image" content="https://vicemoji.dogukanurker.com/og.png?v=2">
 <meta property="og:url" content="https://vicemoji.dogukanurker.com/wallpaper">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="vicemoji wallpaper maker">
 <meta name="twitter:description" content="pick a few contact avatars from GTA VI's in-game phone and get a phone or desktop wallpaper in their colours.">
-<meta name="twitter:image" content="https://vicemoji.dogukanurker.com/og.png">
+<meta name="twitter:image" content="https://vicemoji.dogukanurker.com/og.png?v=2">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" href="/favicon.png">
@@ -49,6 +49,9 @@ h3 button { border: 0; background: none; color: #cfcfcf; font-size: 13px; font-w
 .picks button.on img { opacity: 1; box-shadow: 0 0 0 2px #000, 0 0 0 4px #fff; }
 .picks b { position: absolute; right: -3px; bottom: -3px; min-width: 18px; height: 18px; border-radius: 9px; background: #fff; color: #000; font-size: 11px; line-height: 18px; text-align: center; padding: 0 4px; display: none; }
 .picks button.on b { display: block; }
+.picks[hidden] { display: none; }
+#cpicks { max-height: 260px; overflow-y: auto; padding: 5px; margin: -5px; }
+.row label { display: flex; align-items: center; gap: 7px; cursor: pointer; }
 .seg { display: inline-flex; flex-wrap: wrap; background: var(--chip); border-radius: 18px; padding: 3px; }
 .seg button { border: 0; background: none; color: #cfcfcf; font-weight: 700; font-size: 13.5px; padding: 7px 13px; border-radius: 999px; cursor: pointer; }
 .seg button.on { background: var(--fg); color: #000; }
@@ -88,14 +91,18 @@ footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line);
 <div class="work">
   <div class="stage"><div class="frame" id="frame"><canvas id="cv" width="1290" height="2796"></canvas><div class="clock" id="clock" hidden><small>Monday, 9 June</small><b>9:41</b></div></div></div>
   <div class="side">
-    <h3><span id="count">avatars</span><span><button type="button" id="p-all">all</button><button type="button" id="p-none">clear</button></span></h3>
+    <h3><span id="count">avatars</span><span><button type="button" id="p-rand">random crew</button><button type="button" id="p-all">all</button><button type="button" id="p-none">clear</button></span></h3>
     <div class="picks" id="picks"></div>
+    <h3><span>contact photos</span><span><button type="button" id="c-toggle">show all 82</button></span></h3>
+    <div class="picks" id="cpicks" hidden></div>
     <h3>layout</h3>
     <div class="seg" id="layout"></div>
     <div class="row" id="r-cols"><span>columns</span><input type="range" id="cols" min="2" max="8" step="1" value="3"><output id="cols-o">3</output></div>
     <div class="row" id="r-mix"><button type="button" id="mix">shuffle the order</button></div>
     <div class="row" id="r-size"><span>head size</span><input type="range" id="scale" min="50" max="140" step="1" value="100"><output id="scale-o">100</output></div>
     <div class="row" id="r-clock"><label><input type="checkbox" id="clockbox" checked> keep the top free for the lock screen clock</label></div>
+    <div class="row" id="r-names"><label><input type="checkbox" id="namesbox"> names under the heads</label></div>
+    <div class="row"><label><input type="checkbox" id="markbox"> small "vicemoji" mark at the bottom</label></div>
     <h3 id="h-bg">background</h3>
     <div class="sw" id="bg"></div>
     <h3>size</h3>
@@ -103,6 +110,7 @@ footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line);
     <div class="act">
       <button type="button" class="main" id="dl">download png</button>
       <button type="button" id="share" hidden>share or save to photos</button>
+      <button type="button" id="link">copy a link to this wallpaper</button>
     </div>
     <p class="note" id="note"></p>
   </div>
@@ -113,102 +121,144 @@ footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line);
 const $ = (id) => document.getElementById(id);
 const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
 const LAYOUTS = [['bands', 'bands'], ['crew', 'crew'], ['tiles', 'tiles'], ['pattern', 'pattern']];
-const SIZES = [['phone', 1290, 2796, 'phone'], ['tall', 1440, 3200, 'tall phone'], ['desk', 2560, 1440, 'desktop'], ['4k', 3840, 2160, '4k']];
-const S = { sel: ['jason', 'lucia'], layout: 'bands', size: 'phone', cols: 3, scale: 100, clock: true, bg: null, seed: 7 };
+const SIZES = [['phone', 1290, 2796, 'phone'], ['tall', 1440, 3200, 'tall phone'], ['tablet', 2048, 2732, 'tablet'], ['watch', 416, 496, 'watch'], ['desk', 2560, 1440, 'desktop'], ['4k', 3840, 2160, '4k']];
+const S = { sel: ['jason', 'lucia'], layout: 'bands', size: 'phone', cols: 3, scale: 100, clock: true, bg: null, seed: 7, names: false, mark: false };
+const FONT = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
 const cv = $('cv'), g = cv.getContext('2d'), heads = new Map();
+const hex = (r, gg, b) => '#' + [r, gg, b].map((v) => Math.round(v).toString(16).padStart(2, '0')).join('');
+const ink = (c) => { const n = parseInt(c.slice(1), 16), l = (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255; return l > 0.55 ? '#000000' : '#ffffff'; };
 
-// a cut-out head and the box its pixels really fill, so heads can sit close together
+// a picture ready to draw and the box its pixels really fill, so heads can sit close together.
+// an avatar is a cut-out head. a contact photo is a round picture, and its colour is the average of its most colourful pixels
 function head(a) {
   if (!heads.has(a.id)) heads.set(a.id, new Promise((ok, no) => {
     const im = new Image();
     im.onload = () => {
       const n = 128, c = document.createElement('canvas'); c.width = c.height = n; const x = c.getContext('2d', { willReadFrequently: true });
-      x.drawImage(im, 0, 0, n, n); const d = x.getImageData(0, 0, n, n).data; let x0 = n, y0 = n, x1 = 0, y1 = 0;
-      for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) if (d[(j * n + i) * 4 + 3] > 24) { if (i < x0) x0 = i; if (i > x1) x1 = i; if (j < y0) y0 = j; if (j > y1) y1 = j; }
+      x.drawImage(im, 0, 0, n, n); const d = x.getImageData(0, 0, n, n).data; let x0 = n, y0 = n, x1 = 0, y1 = 0, r = 0, gg = 0, b = 0, m = 0;
+      for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const o = (j * n + i) * 4; if (d[o + 3] > 24) { if (i < x0) x0 = i; if (i > x1) x1 = i; if (j < y0) y0 = j; if (j > y1) y1 = j; const mx = Math.max(d[o], d[o + 1], d[o + 2]), mn = Math.min(d[o], d[o + 1], d[o + 2]), wt = ((mx - mn) / 255) ** 2 * (mx / 255) + 0.002; r += d[o] * wt; gg += d[o + 1] * wt; b += d[o + 2] * wt; m += wt; } }
+      if (a.photo && m) a.bg = hex(r / m, gg / m, b / m);
       const k = im.width / n; ok({ im, x: x0 * k, y: y0 * k, w: (x1 - x0 + 1) * k, h: (y1 - y0 + 1) * k });
     };
-    im.onerror = no; im.src = `/avatars/${a.id}/cutout.png`;
+    im.onerror = no; im.src = a.photo ? `/contacts/up/${a.photo}.webp` : `/avatars/${a.id}/${a.files && a.files.hd ? a.files.hd : 'cutout.png'}`;
   }));
   return heads.get(a.id);
 }
-// draws a head as big as fits in a box, centred on (cx, cy). returns the size it used
+// draws a head as big as fits in a box, centred on (cx, cy). returns the height it used
 function put(h, cx, cy, bw, bh) {
   const k = Math.min(bw / h.w, bh / h.h), w = h.w * k, hh = h.h * k;
-  g.drawImage(h.im, h.x, h.y, h.w, h.h, cx - w / 2, cy - hh / 2, w, hh); return k;
+  g.drawImage(h.im, h.x, h.y, h.w, h.h, cx - w / 2, cy - hh / 2, w, hh); return hh;
 }
-
+function word(text, cx, y, px, colour, alpha = 1) {
+  g.save(); g.font = `800 ${Math.round(px)}px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.fillStyle = colour; g.globalAlpha = alpha; g.fillText(text, cx, y); g.restore();
+}
+const short = (a) => a.label.split(' (')[0];
 // small seeded random, so the same mix comes back until you shuffle
 const rng = (seed) => () => { seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
-let A = [], byId = {}, job = 0;
+let A = [], byId = {}, job = 0, drawnBg = '';
 async function draw() {
   const mine = ++job, [, W, H] = SIZES.find((s) => s[0] === S.size), list = S.sel.map((id) => byId[id]), n = list.length, tall = H > W, z = S.scale / 100;
   const hs = await Promise.all(list.map(head)); if (mine !== job) return;
   if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
   g.imageSmoothingQuality = 'high';
-  const flat = S.bg || (list[0] ? list[0].bg : '#000000'), top = tall && S.clock ? H * 0.3 : 0;
+  const flat = S.bg || (list[0] ? list[0].bg : '#000000'), top = tall && S.clock && S.size !== 'watch' ? H * 0.3 : 0, names = S.names;
+  let foot = flat; // the colour at the very bottom, for the mark
   g.fillStyle = n ? flat : '#111'; g.fillRect(0, 0, W, H);
-  if (!n) return;
-  if (S.layout === 'bands') {
-    if (tall) {
-      // one band per avatar. with the clock, the first colour also fills the free top part
-      const bh = (H - top) / n;
-      hs.forEach((h, i) => { const y = top + i * bh; g.fillStyle = list[i].bg; g.fillRect(0, i ? Math.floor(y) : 0, W, Math.ceil(bh) + (i ? 1 : Math.ceil(top) + 1)); put(h, W / 2, y + bh / 2, W * 0.84 * z, bh * 0.86 * z); });
+  if (n) {
+    if (S.layout === 'bands') {
+      if (tall) {
+        // one band per avatar. with the clock, the first colour also fills the free top part
+        const keep = S.mark ? H * 0.05 : 0, bh = (H - top - keep) / n; // room for the mark under the last band
+        hs.forEach((h, i) => {
+          const y = top + i * bh; g.fillStyle = list[i].bg; g.fillRect(0, i ? Math.floor(y) : 0, W, Math.ceil(bh) + (i ? 1 : Math.ceil(top) + 1) + (i === n - 1 ? Math.ceil(keep) + 1 : 0));
+          if (names) { put(h, W / 2, y + bh * 0.44, W * 0.84 * z, bh * 0.7 * z); word(short(list[i]), W / 2, y + bh * 0.93, Math.min(bh * 0.1, W * 0.075), ink(list[i].bg)); }
+          else put(h, W / 2, y + bh / 2, W * 0.84 * z, bh * 0.86 * z);
+        });
+        foot = list[n - 1].bg;
+      } else {
+        const bw = W / n;
+        hs.forEach((h, i) => { g.fillStyle = list[i].bg; g.fillRect(Math.floor(i * bw), 0, Math.ceil(bw) + 1, H); put(h, i * bw + bw / 2, H * (names ? 0.47 : 0.5), bw * 0.86 * z, H * 0.7 * z); if (names) word(short(list[i]), i * bw + bw / 2, H * 0.92, Math.min(H * 0.05, bw * 0.13), ink(list[i].bg)); });
+        foot = list[Math.floor((n - 1) / 2)].bg;
+      }
+    } else if (S.layout === 'crew') {
+      // everyone close together on one colour, each one a bit in front of the next. on a phone they stand in rows
+      const per = tall ? (n <= 2 ? 1 : n <= 6 ? 2 : n <= 12 ? 3 : 4) : (n <= 8 ? n : Math.ceil(n / 2)), rows = Math.ceil(n / per), lap = 0.7, up = 0.74;
+      const hh = Math.min((W * 0.94) / (1 + (Math.min(per, n) - 1) * lap), ((H - top) * 0.9) / (1 + (rows - 1) * up)) * z;
+      const cy0 = top + (H - top) / 2 - (hh * (rows - 1) * up) / 2;
+      for (let r = 0; r < rows; r++) {
+        const row = hs.slice(r * per, r * per + per), m = row.length, total = hh * (1 + (m - 1) * lap);
+        const order = row.map((_, i) => i).sort((a, b) => Math.abs(b - (m - 1) / 2) - Math.abs(a - (m - 1) / 2));
+        for (const i of order) put(row[i], W / 2 - total / 2 + hh / 2 + i * hh * lap, cy0 + r * hh * up, hh, hh);
+      }
+    } else if (S.layout === 'tiles') {
+      const cols = S.cols, t = W / cols, rows = Math.ceil(H / t), y0 = (H - rows * t) / 2;
+      for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+        const i = (r * cols + c + (n > 1 && cols % n === 0 ? r : 0)) % n;
+        g.fillStyle = list[i].bg; g.fillRect(Math.floor(c * t), Math.floor(y0 + r * t), Math.ceil(t) + 1, Math.ceil(t) + 1);
+        if (names) { put(hs[i], c * t + t / 2, y0 + r * t + t * 0.44, t * 0.74 * z, t * 0.66 * z); word(short(list[i]), c * t + t / 2, y0 + r * t + t * 0.93, t * 0.11, ink(list[i].bg)); }
+        else put(hs[i], c * t + t / 2, y0 + r * t + t / 2, t * 0.8 * z, t * 0.8 * z);
+        if (r === rows - 1 && c === Math.floor(cols / 2)) foot = list[i].bg;
+      }
     } else {
-      const bw = W / n;
-      hs.forEach((h, i) => { g.fillStyle = list[i].bg; g.fillRect(Math.floor(i * bw), 0, Math.ceil(bw) + 1, H); put(h, i * bw + bw / 2, H / 2, bw * 0.86 * z, H * 0.7 * z); });
+      // pattern: small heads in shifted rows on one colour, in a mixed order.
+      // a head is never next to itself, and never right above itself two rows up, as long as enough are picked
+      const cols = S.cols, t = W / cols, rows = Math.ceil(H / t) + 1, w = cols + 2, cell = [], used = new Array(n).fill(0), rnd = rng(S.seed);
+      for (let r = 0; r < rows; r++) for (let c = 0; c < w; c++) {
+        const at = (rr, cc) => (rr >= 0 && cc >= 0 && cc < w ? cell[rr * w + cc] : -1), odd = r % 2;
+        const near = [at(r, c - 1), at(r - 1, odd ? c : c - 1), at(r - 1, odd ? c + 1 : c), at(r - 2, c), at(r - 1, odd ? c - 1 : c + 1), at(r, c - 2)];
+        let ok = [];
+        for (let k = near.length; k >= 0 && !ok.length; k--) { const no = new Set(near.slice(0, k)); ok = hs.map((_, i) => i).filter((i) => !no.has(i)); }
+        const low = Math.min(...ok.map((i) => used[i])), wt = ok.map((i) => 1 / (1 + used[i] - low) ** 2); let x = rnd() * wt.reduce((a, b) => a + b, 0), pick = ok[ok.length - 1];
+        for (let i = 0; i < ok.length; i++) { x -= wt[i]; if (x <= 0) { pick = ok[i]; break; } }
+        cell.push(pick); used[pick]++;
+        put(hs[pick], (c - 1) * t + t / 2 + (odd ? t / 2 : 0), r * t + t * 0.2, t * 0.62 * z, t * 0.62 * z);
+      }
     }
-  } else if (S.layout === 'crew') {
-    // everyone close together on one colour, each one a bit in front of the next. on a phone they stand in rows
-    const per = tall ? (n <= 2 ? 1 : n <= 6 ? 2 : n <= 12 ? 3 : 4) : (n <= 8 ? n : Math.ceil(n / 2)), rows = Math.ceil(n / per), lap = 0.7, up = 0.74;
-    const hh = Math.min((W * 0.94) / (1 + (Math.min(per, n) - 1) * lap), ((H - top) * 0.9) / (1 + (rows - 1) * up)) * z;
-    const cy0 = top + (H - top) / 2 - (hh * (rows - 1) * up) / 2;
-    for (let r = 0; r < rows; r++) {
-      const row = hs.slice(r * per, r * per + per), m = row.length, total = hh * (1 + (m - 1) * lap);
-      const order = row.map((_, i) => i).sort((a, b) => Math.abs(b - (m - 1) / 2) - Math.abs(a - (m - 1) / 2));
-      for (const i of order) put(row[i], W / 2 - total / 2 + hh / 2 + i * hh * lap, cy0 + r * hh * up, hh, hh);
-    }
-  } else if (S.layout === 'tiles') {
-    const cols = S.cols, t = W / cols, rows = Math.ceil(H / t), y0 = (H - rows * t) / 2;
-    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
-      const i = (r * cols + c + (n > 1 && cols % n === 0 ? r : 0)) % n;
-      g.fillStyle = list[i].bg; g.fillRect(Math.floor(c * t), Math.floor(y0 + r * t), Math.ceil(t) + 1, Math.ceil(t) + 1);
-      put(hs[i], c * t + t / 2, y0 + r * t + t / 2, t * 0.8 * z, t * 0.8 * z);
-    }
-  } else {
-    // pattern: small heads in shifted rows on one colour, in a mixed order.
-    // a head is never next to itself, and never right above itself two rows up, as long as enough are picked
-    const cols = S.cols, t = W / cols, rows = Math.ceil(H / t) + 1, w = cols + 2, cell = [], used = new Array(n).fill(0), rnd = rng(S.seed);
-    for (let r = 0; r < rows; r++) for (let c = 0; c < w; c++) {
-      const at = (rr, cc) => (rr >= 0 && cc >= 0 && cc < w ? cell[rr * w + cc] : -1), odd = r % 2;
-      const near = [at(r, c - 1), at(r - 1, odd ? c : c - 1), at(r - 1, odd ? c + 1 : c), at(r - 2, c), at(r - 1, odd ? c - 1 : c + 1), at(r, c - 2)];
-      let ok = [];
-      for (let k = near.length; k >= 0 && !ok.length; k--) { const no = new Set(near.slice(0, k)); ok = hs.map((_, i) => i).filter((i) => !no.has(i)); }
-      // prefer the ones used least so far, so everyone shows up about as often
-      const low = Math.min(...ok.map((i) => used[i])), wt = ok.map((i) => 1 / (1 + used[i] - low) ** 2); let x = rnd() * wt.reduce((a, b) => a + b, 0), pick = ok[ok.length - 1];
-      for (let i = 0; i < ok.length; i++) { x -= wt[i]; if (x <= 0) { pick = ok[i]; break; } }
-      cell.push(pick); used[pick]++;
-      put(hs[pick], (c - 1) * t + t / 2 + (odd ? t / 2 : 0), r * t + t * 0.2, t * 0.62 * z, t * 0.62 * z);
-    }
+    if (S.mark) word('vicemoji', W / 2, H - Math.max(H * 0.03, 14), Math.max(W * 0.03, 13), ink(foot), 0.6);
   }
-  $('note').textContent = `${W} × ${H} px. the heads come from 1024 px pictures, so one very big head gets a little soft.`;
+  $('note').textContent = `${W} × ${H} px.` + (list.some((a) => a.photo) ? ' the contact photos are 1024 px, so a very big one gets a little soft.' : '');
+  // contact photos get their colour only after loading, so the swatches may need a second pass
+  const key = list.map((a) => a.bg).join(); if (key !== drawnBg) { drawnBg = key; swatches(); }
 }
 let raf = 0; const redraw = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); };
 
+function swatches() {
+  const sw = $('bg'); sw.innerHTML = ''; const cur = S.bg || (S.sel[0] ? byId[S.sel[0]].bg : '#000000');
+  for (const c of [...new Set([...S.sel.map((id) => byId[id].bg), '#000000', '#ffffff'])]) { const s = el('i', c === cur ? 'on' : ''); s.style.background = c; s.title = c; s.onclick = () => { S.bg = c; ui(); }; sw.append(s); }
+  const p = el('input'); p.type = 'color'; p.value = /^#[0-9a-f]{6}$/i.test(cur) ? cur : '#000000'; p.setAttribute('aria-label', 'any colour'); p.oninput = () => { S.bg = p.value; redraw(); }; sw.append(p);
+}
+// the whole wallpaper fits in the address, so a link brings back the same one
+function toQuery() {
+  const q = new URLSearchParams({ a: S.sel.join(','), l: S.layout, s: S.size });
+  if (S.layout === 'tiles' || S.layout === 'pattern') q.set('c', S.cols);
+  if (S.scale !== 100) q.set('z', S.scale); if (!S.clock) q.set('k', 0); if (S.bg) q.set('bg', S.bg.slice(1)); if (S.layout === 'pattern') q.set('seed', S.seed); if (S.names) q.set('n', 1); if (S.mark) q.set('m', 1);
+  return q.toString().replace(/%2C/g, ',');
+}
+function fromQuery() {
+  const q = new URLSearchParams(location.search); if (!q.has('a')) return;
+  S.sel = q.get('a').split(',').filter((id) => byId[id]);
+  if (LAYOUTS.some((x) => x[0] === q.get('l'))) S.layout = q.get('l');
+  if (SIZES.some((x) => x[0] === q.get('s'))) S.size = q.get('s');
+  S.cols = defCols(); const c = +q.get('c'); if (c >= 2 && c <= 8) S.cols = c;
+  const z = +q.get('z'); if (z >= 50 && z <= 140) S.scale = z;
+  S.clock = q.get('k') !== '0'; S.names = q.get('n') === '1'; S.mark = q.get('m') === '1';
+  if (/^[0-9a-f]{6}$/i.test(q.get('bg') || '')) S.bg = '#' + q.get('bg').toLowerCase();
+  const seed = parseInt(q.get('seed'), 10); if (Number.isFinite(seed)) S.seed = seed;
+}
 function ui() {
   const [, W, H] = SIZES.find((s) => s[0] === S.size), tall = H > W, grid = S.layout === 'tiles' || S.layout === 'pattern', flatBg = S.layout === 'crew' || S.layout === 'pattern';
   [...$('layout').children].forEach((b) => b.classList.toggle('on', b.dataset.v === S.layout));
   [...$('size').children].forEach((b) => b.classList.toggle('on', b.dataset.v === S.size));
-  [...$('picks').children].forEach((b) => { const i = S.sel.indexOf(b.dataset.id); b.classList.toggle('on', i >= 0); b.querySelector('b').textContent = i + 1; });
+  for (const box of [$('picks'), $('cpicks')]) [...box.children].forEach((b) => { const i = S.sel.indexOf(b.dataset.id); b.classList.toggle('on', i >= 0); b.querySelector('b').textContent = i + 1; });
   $('count').textContent = S.sel.length ? `avatars · ${S.sel.length} picked, in this order` : 'avatars · pick at least one';
   $('r-mix').hidden = S.layout !== 'pattern';
-  $('r-cols').hidden = !grid; $('cols-o').textContent = S.cols; $('scale-o').textContent = S.scale;
-  $('r-clock').hidden = !tall || S.layout === 'tiles' || S.layout === 'pattern';
-  $('h-bg').hidden = $('bg').hidden = !flatBg;
-  const sw = $('bg'); sw.innerHTML = ''; const cur = S.bg || (S.sel[0] ? byId[S.sel[0]].bg : '#000000');
-  for (const c of [...new Set([...S.sel.map((id) => byId[id].bg), '#000000', '#ffffff'])]) { const s = el('i', c === cur ? 'on' : ''); s.style.background = c; s.title = c; s.onclick = () => { S.bg = c; ui(); }; sw.append(s); }
-  const p = el('input'); p.type = 'color'; p.value = cur; p.setAttribute('aria-label', 'any colour'); p.oninput = () => { S.bg = p.value; redraw(); }; sw.append(p);
-  const clock = $('clock'); clock.hidden = !tall || !S.clock || $('r-clock').hidden; clock.style.fontSize = Math.max(8, cv.getBoundingClientRect().width / 22) + 'px';
+  $('r-cols').hidden = !grid; $('cols').value = S.cols; $('cols-o').textContent = S.cols; $('scale').value = S.scale; $('scale-o').textContent = S.scale;
+  $('r-clock').hidden = !tall || S.size === 'watch' || S.layout === 'tiles' || S.layout === 'pattern'; $('clockbox').checked = S.clock;
+  $('r-names').hidden = S.layout === 'crew' || S.layout === 'pattern'; $('namesbox').checked = S.names; $('markbox').checked = S.mark;
+  $('h-bg').hidden = $('bg').hidden = !flatBg; swatches();
+  const clock = $('clock'); clock.hidden = !S.clock || $('r-clock').hidden; clock.style.fontSize = Math.max(8, cv.getBoundingClientRect().width / 22) + 'px';
   $('dl').disabled = !S.sel.length;
+  try { history.replaceState(null, '', location.pathname + '?' + toQuery()); } catch {}
   redraw();
 }
 const blob = () => new Promise((ok) => cv.toBlob(ok, 'image/png'));
@@ -217,25 +267,40 @@ $('dl').onclick = async () => { const b = await blob(), u = URL.createObjectURL(
 const canShare = (() => { try { return !!navigator.canShare && navigator.canShare({ files: [new File([new Blob(['x'], { type: 'image/png' })], 'a.png', { type: 'image/png' })] }); } catch { return false; } })();
 $('share').hidden = !canShare;
 $('share').onclick = async () => { try { const b = await blob(); await navigator.share({ files: [new File([b], fileName(), { type: 'image/png' })] }); } catch {} };
-$('mix').onclick = () => { S.seed = (Math.random() * 1e9) | 0; redraw(); };
+$('link').onclick = async () => {
+  const url = location.origin + location.pathname.replace(/\/$/, '') + '?' + toQuery(), b = $('link');
+  try { await navigator.clipboard.writeText(url); } catch { const t = el('textarea'); t.value = url; t.style.cssText = 'position:fixed;opacity:0'; document.body.append(t); t.select(); try { document.execCommand('copy'); } catch {} t.remove(); }
+  b.textContent = 'link copied'; setTimeout(() => (b.textContent = 'copy a link to this wallpaper'), 1400);
+};
+$('mix').onclick = () => { S.seed = (Math.random() * 1e9) | 0; ui(); };
 $('cols').oninput = (e) => { S.cols = +e.target.value; ui(); };
 $('scale').oninput = (e) => { S.scale = +e.target.value; ui(); };
 $('clockbox').onchange = (e) => { S.clock = e.target.checked; ui(); };
+$('namesbox').onchange = (e) => { S.names = e.target.checked; ui(); };
+$('markbox').onchange = (e) => { S.mark = e.target.checked; ui(); };
+$('c-toggle').onclick = () => { const box = $('cpicks'); box.hidden = !box.hidden; $('c-toggle').textContent = box.hidden ? 'show all 82' : 'hide'; };
 addEventListener('resize', () => { $('clock').style.fontSize = Math.max(8, cv.getBoundingClientRect().width / 22) + 'px'; });
-const defCols = () => (S.size === 'desk' || S.size === '4k' ? 8 : S.layout === 'pattern' ? 4 : 3);
-for (const [v, label] of LAYOUTS) { const b = el('button', '', label); b.type = 'button'; b.dataset.v = v; b.onclick = () => { S.layout = v; S.cols = defCols(); $('cols').value = S.cols; ui(); }; $('layout').append(b); }
-for (const [v, , , label] of SIZES) { const b = el('button', '', label); b.type = 'button'; b.dataset.v = v; b.onclick = () => { S.size = v; S.cols = defCols(); $('cols').value = S.cols; ui(); }; $('size').append(b); }
+const wide = () => { const [, W, H] = SIZES.find((s) => s[0] === S.size); return W > H; };
+const defCols = () => (wide() ? 8 : S.layout === 'pattern' ? 4 : 3);
+for (const [v, label] of LAYOUTS) { const b = el('button', '', label); b.type = 'button'; b.dataset.v = v; b.onclick = () => { S.layout = v; S.cols = defCols(); ui(); }; $('layout').append(b); }
+for (const [v, , , label] of SIZES) { const b = el('button', '', label); b.type = 'button'; b.dataset.v = v; b.onclick = () => { S.size = v; S.cols = defCols(); ui(); }; $('size').append(b); }
 
 fetch('/data.json').then((r) => r.json()).then((D) => {
   A = D.avatars; byId = Object.fromEntries(A.map((a) => [a.id, a]));
-  S.sel = S.sel.filter((id) => byId[id]);
-  for (const a of A) {
-    const b = el('button'), im = el('img'); b.type = 'button'; b.dataset.id = a.id; b.title = a.label; im.src = `/avatars/${a.id}/thumb.webp`; im.alt = a.label; b.append(im, el('b'));
-    b.onclick = () => { const i = S.sel.indexOf(a.id); if (i >= 0) S.sel.splice(i, 1); else S.sel.push(a.id); S.bg = null; ui(); };
-    $('picks').append(b);
-  }
+  const P = D.contacts.map((n) => ({ id: 'c-' + n.replace('contact_', ''), label: (D.info && D.info[n] ? D.info[n].name : n.replace('contact_', '').replace(/_b$/, '')), bg: '#000000', photo: n }));
+  for (const p of P) byId[p.id] = p;
+  const toggle = (id) => { const i = S.sel.indexOf(id); if (i >= 0) S.sel.splice(i, 1); else S.sel.push(id); S.bg = null; ui(); };
+  for (const a of A) { const b = el('button'), im = el('img'); b.type = 'button'; b.dataset.id = a.id; b.title = a.label; im.src = `/avatars/${a.id}/thumb.webp`; im.alt = a.label; b.append(im, el('b')); b.onclick = () => toggle(a.id); $('picks').append(b); }
+  for (const p of P) { const b = el('button'), im = el('img'); b.type = 'button'; b.dataset.id = p.id; b.title = p.label; im.loading = 'lazy'; im.src = `/contacts/up/thumb/${p.photo}.webp`; im.alt = p.label; b.append(im, el('b')); b.onclick = () => toggle(p.id); $('cpicks').append(b); }
   $('p-all').onclick = () => { S.sel = A.map((a) => a.id); S.bg = null; ui(); };
   $('p-none').onclick = () => { S.sel = []; S.bg = null; ui(); };
+  $('p-rand').onclick = () => {
+    const pool = A.map((a) => a.id), k = 3 + Math.floor(Math.random() * 3); S.sel = [];
+    while (S.sel.length < k) S.sel.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
+    S.layout = ['bands', 'crew', 'tiles'][Math.floor(Math.random() * 3)]; S.cols = defCols(); S.bg = null; S.seed = (Math.random() * 1e9) | 0; ui();
+  };
+  S.sel = S.sel.filter((id) => byId[id]); fromQuery();
+  if (S.sel.some((id) => id.startsWith('c-'))) { $('cpicks').hidden = false; $('c-toggle').textContent = 'hide'; }
   ui();
 });
 </script>

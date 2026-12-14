@@ -1,0 +1,25 @@
+name: a wrong or missing name
+description: an avatar or contact has the wrong name, or you know a name that is missing
+title: "name: "
+labels: ["name"]
+body:
+  - type: input
+    id: which
+    attributes:
+      label: which picture
+      description: the link to it on the site, for example https://vicemoji.dogukanurker.com/nate
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: the right name
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: how do you know
+      description: where in the game, or a link
+    validations:
+      required: false

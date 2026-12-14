@@ -94,6 +94,6 @@ http.createServer((req, res) => {
   // the static site
   let f = path.normalize(path.join(SITE, p));
   if (!f.startsWith(SITE)) { res.writeHead(403); return res.end(); }
-  if (p.endsWith('/')) f = path.join(f, 'index.html'); else if (!path.extname(f) && fs.existsSync(f + '.html')) f += '.html'; else if (fs.existsSync(f) && fs.statSync(f).isDirectory()) { res.writeHead(302, { location: p + '/' }); return res.end(); }
+  if (p.endsWith('/')) f = path.join(f, 'index.html'); else if (!path.extname(f) && fs.existsSync(f + '.html')) f += '.html'; else if (fs.existsSync(f) && fs.statSync(f).isDirectory()) f = path.join(f, 'index.html'); // like the deployed site: /wallpaper serves the folder's page, and the query stays
   file(res, f);
 }).listen(PORT, HOST, () => console.log(`vicemoji on http://localhost:${PORT}  (generator: /generator/)`));

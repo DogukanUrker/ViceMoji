@@ -1,0 +1,30 @@
+name: a missing avatar or contact picture
+description: you found a contact avatar or contact picture from the game that is not on the site
+title: "missing: "
+labels: ["missing picture"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        thanks. the best source is the game's own file (128 × 128). a clean screenshot of the in-game phone also works.
+        please do not attach game dumps or links to them. one picture is enough.
+  - type: input
+    id: who
+    attributes:
+      label: who is it
+      description: the character's name as the game shows it, if you know it
+    validations:
+      required: false
+  - type: textarea
+    id: picture
+    attributes:
+      label: the picture
+      description: drag the image in here. say where it comes from (game file name, or where in the game you saw it)
+    validations:
+      required: true
+  - type: textarea
+    id: more
+    attributes:
+      label: anything else
+    validations:
+      required: false

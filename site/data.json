@@ -13,7 +13,8 @@
     "cutout": "cutout.png",
     "svg": "vector.svg",
     "svg_cutout": "vector_cutout.svg",
-    "upscale": "upscale.jpg"
+    "upscale": "upscale.jpg",
+    "hd": "hd.webp"
    },
    "svg_kb": 313,
    "svg_cutout_kb": 317,
@@ -33,7 +34,8 @@
     "cutout": "cutout.png",
     "svg": "vector.svg",
     "svg_cutout": "vector_cutout.svg",
-    "upscale": "upscale.jpg"
+    "upscale": "upscale.jpg",
+    "hd": "hd.webp"
    },
    "svg_kb": 518,
    "svg_cutout_kb": 519,
@@ -53,7 +55,8 @@
     "cutout": "cutout.png",
     "svg": "vector.svg",
     "svg_cutout": "vector_cutout.svg",
-    "upscale": "upscale.jpg"
+    "upscale": "upscale.jpg",
+    "hd": "hd.webp"
    },
    "svg_kb": 826,
    "svg_cutout_kb": 828,
@@ -73,7 +76,8 @@
     "cutout": "cutout.png",
     "svg": "vector.svg",
     "svg_cutout": "vector_cutout.svg",
-    "upscale": "upscale.jpg"
+    "upscale": "upscale.jpg",
+    "hd": "hd.webp"
    },
    "svg_kb": 801,
    "svg_cutout_kb": 783,
@@ -92,7 +96,8 @@
     "cutout": "cutout.png",
     "svg": "vector.svg",
     "svg_cutout": "vector_cutout.svg",
-    "upscale": "upscale.jpg"
+    "upscale": "upscale.jpg",
+    "hd": "hd.webp"
    },
    "svg_kb": 358,
    "svg_cutout_kb": 339,
@@ -111,7 +116,8 @@
     "cutout": "cutout.png",
     "svg": "vector.svg",
     "svg_cutout": "vector_cutout.svg",
-    "upscale": "upscale.jpg"
+    "upscale": "upscale.jpg",
+    "hd": "hd.webp"
    },
    "svg_kb": 386,
    "svg_cutout_kb": 378,
@@ -130,7 +136,8 @@
     "cutout": "cutout.png",
     "svg": "vector.svg",
     "svg_cutout": "vector_cutout.svg",
-    "upscale": "upscale.jpg"
+    "upscale": "upscale.jpg",
+    "hd": "hd.webp"
    },
    "svg_kb": 255,
    "svg_cutout_kb": 256,
@@ -149,7 +156,8 @@
     "cutout": "cutout.png",
     "svg": "vector.svg",
     "svg_cutout": "vector_cutout.svg",
-    "upscale": "upscale.jpg"
+    "upscale": "upscale.jpg",
+    "hd": "hd.webp"
    },
    "svg_kb": 462,
    "svg_cutout_kb": 457,
@@ -168,7 +176,8 @@
     "cutout": "cutout.png",
     "svg": "vector.svg",
     "svg_cutout": "vector_cutout.svg",
-    "upscale": "upscale.jpg"
+    "upscale": "upscale.jpg",
+    "hd": "hd.webp"
    },
    "svg_kb": 390,
    "svg_cutout_kb": 377,
@@ -187,7 +196,8 @@
     "cutout": "cutout.png",
     "svg": "vector.svg",
     "svg_cutout": "vector_cutout.svg",
-    "upscale": "upscale.jpg"
+    "upscale": "upscale.jpg",
+    "hd": "hd.webp"
    },
    "svg_kb": 524,
    "svg_cutout_kb": 531,
@@ -206,7 +216,8 @@
     "cutout": "cutout.png",
     "svg": "vector.svg",
     "svg_cutout": "vector_cutout.svg",
-    "upscale": "upscale.jpg"
+    "upscale": "upscale.jpg",
+    "hd": "hd.webp"
    },
    "svg_kb": 481,
    "svg_cutout_kb": 472,
@@ -226,7 +237,8 @@
     "cutout": "cutout.png",
     "svg": "vector.svg",
     "svg_cutout": "vector_cutout.svg",
-    "upscale": "upscale.jpg"
+    "upscale": "upscale.jpg",
+    "hd": "hd.webp"
    },
    "svg_kb": 1010,
    "svg_cutout_kb": 989,
@@ -246,7 +258,8 @@
     "cutout": "cutout.png",
     "svg": "vector.svg",
     "svg_cutout": "vector_cutout.svg",
-    "upscale": "upscale.jpg"
+    "upscale": "upscale.jpg",
+    "hd": "hd.webp"
    },
    "svg_kb": 1157,
    "svg_cutout_kb": 1168,
@@ -266,7 +279,8 @@
     "cutout": "cutout.png",
     "svg": "vector.svg",
     "svg_cutout": "vector_cutout.svg",
-    "upscale": "upscale.png"
+    "upscale": "upscale.png",
+    "hd": "hd.webp"
    },
    "svg_kb": 1017,
    "svg_cutout_kb": 989,
@@ -286,7 +300,8 @@
     "cutout": "cutout.png",
     "svg": "vector.svg",
     "svg_cutout": "vector_cutout.svg",
-    "upscale": "upscale.png"
+    "upscale": "upscale.png",
+    "hd": "hd.webp"
    },
    "svg_kb": 654,
    "svg_cutout_kb": 650,
@@ -306,7 +321,8 @@
     "cutout": "cutout.png",
     "svg": "vector.svg",
     "svg_cutout": "vector_cutout.svg",
-    "upscale": "upscale.png"
+    "upscale": "upscale.png",
+    "hd": "hd.webp"
    },
    "svg_kb": 815,
    "svg_cutout_kb": 814,
@@ -397,5 +413,382 @@
   "contact_yasmani",
   "contact_yvonne",
   "contact_zach"
- ]
+ ],
+ "info": {
+  "contact_ahol": {
+   "name": "Ahol Sniffs Glue",
+   "line": "real street artist whose art pieces are collectibles in the game",
+   "source": "https://gta.wiki/w/Ahol_Sniffs_Glue"
+  },
+  "contact_ammunation": {
+   "name": "Ammu-Nation",
+   "line": "gun store brand with resellers across leonida",
+   "source": "https://gta.wiki/w/Ammu-Nation_(HD_Universe)"
+  },
+  "contact_andrea": {
+   "name": "Andrea",
+   "line": "handles communications and disguises in raul bautista's crew",
+   "source": "https://gta.wiki/w/Andrea"
+  },
+  "contact_andres": {
+   "name": "Andrés de León",
+   "line": "famous telenovela actor married to a megamundo executive",
+   "source": "https://gta.wiki/w/Andr%C3%A9s_de_Le%C3%B3n"
+  },
+  "contact_billy": {
+   "name": "Billy",
+   "line": "leads the thrillbillies dirt bike crew at the thrillbilly mud club",
+   "source": "https://gta.wiki/w/Billy"
+  },
+  "contact_boobie": {
+   "name": "Boobie Ike",
+   "line": "vice city businessman who owns the jack of hearts strip club",
+   "source": "https://gta.fandom.com/wiki/Boobie_Ike"
+  },
+  "contact_brian": {
+   "name": "Brian Heder",
+   "line": "long-time drug runner who works out of his boat yard in the keys",
+   "source": "https://gta.fandom.com/wiki/Characters_in_GTA_VI"
+  },
+  "contact_brian_b": {
+   "name": "Brian Heder",
+   "line": "long-time drug runner who works out of his boat yard in the keys",
+   "source": "https://gta.fandom.com/wiki/Characters_in_GTA_VI"
+  },
+  "contact_cecilia": {
+   "name": "Cecilia Richardson",
+   "line": "founder and ceo of cellerica",
+   "source": "https://gta.wiki/w/Cecilia_Richardson"
+  },
+  "contact_cesar": {
+   "name": "César Navarro",
+   "line": "head of the megamundo media network",
+   "source": "https://gta.wiki/w/C%C3%A9sar_Navarro"
+  },
+  "contact_danny": {
+   "name": "Danny",
+   "line": "night manager at the starlet motel",
+   "source": "https://gta.wiki/w/Danny_(GTA_VI)"
+  },
+  "contact_dook": {
+   "name": "Dook",
+   "line": "associate of vice city dealer tyrone russo",
+   "source": "https://gta.wiki/w/Dook"
+  },
+  "contact_dunk": {
+   "name": "Dunk Porter",
+   "line": "drug dealer who lives in a trailer in port gellhorn",
+   "source": "https://gta.wiki/w/Dunk_Porter"
+  },
+  "contact_evelyn": {
+   "name": "Evelyn Andrews",
+   "line": "antiques collector who owns andrews antiques in capri",
+   "source": "https://gta.wiki/w/Evelyn_Andrews"
+  },
+  "contact_felipe": {
+   "name": "Felipe",
+   "line": "getaway driver for raul bautista's crew",
+   "source": "https://gta.wiki/w/Felipe_(GTA_VI)"
+  },
+  "contact_francisco": {
+   "name": "Francisco \"Cisco\" Delgado",
+   "line": "bodybuilder in kordell grant's crew at ajax gym",
+   "source": "https://gta.wiki/w/Francisco_Delgado"
+  },
+  "contact_freddie": {
+   "name": "Freddie Gibbs",
+   "line": "real rapper playing himself, a doomsday prepper with a podcast",
+   "source": "https://gta.wiki/w/Freddie_Gibbs"
+  },
+  "contact_giorgio": {
+   "name": "Giorgio Gallo",
+   "line": "shipping magnate in vice city, heir to the bilgeco company",
+   "source": "https://gta.wiki/w/Giorgio_Gallo"
+  },
+  "contact_gustavo": {
+   "name": "Gustavo Herrera",
+   "line": "head of security for megamundo boss césar navarro",
+   "source": "https://gta.wiki/w/Gustavo_Herrera"
+  },
+  "contact_halifax": {
+   "name": "Benedict Halifax",
+   "line": "antiques dealer based in capri",
+   "source": "https://gta.wiki/w/Benedict_Halifax"
+  },
+  "contact_jalen": {
+   "name": "Jalen Wang",
+   "line": "works the front desk at ajax gym, known as j-wang",
+   "source": "https://gta.wiki/w/Jalen_Wang"
+  },
+  "contact_jason": {
+   "name": "Jason Duval",
+   "line": "playable lead, an ex-army man doing drug runs in the leonida keys",
+   "source": "https://gta.fandom.com/wiki/Characters_in_GTA_VI"
+  },
+  "contact_jason_b": {
+   "name": "Jason Duval",
+   "line": "playable lead, an ex-army man doing drug runs in the leonida keys",
+   "source": "https://gta.fandom.com/wiki/Characters_in_GTA_VI"
+  },
+  "contact_joey": {
+   "name": "Joey",
+   "line": "mechanic who owns coastal auto care in key lento",
+   "source": "https://gta.wiki/w/Joey"
+  },
+  "contact_judd": {
+   "name": "Judd Beavan",
+   "line": "director of the adult show los coochie cousins",
+   "source": "https://gta.wiki/w/Amateur_Hour"
+  },
+  "contact_karim": {
+   "name": "Karim",
+   "line": "tech expert in raul bautista's crew",
+   "source": "https://gta.wiki/w/Karim"
+  },
+  "contact_kenton": {
+   "name": "Kenton Rees",
+   "line": "treasure hunter with the island dreams dive shop in key lento",
+   "source": "https://gta.wiki/w/Kenton_Rees"
+  },
+  "contact_kenton_b": {
+   "name": "Kenton Rees",
+   "line": "treasure hunter with the island dreams dive shop in key lento",
+   "source": "https://gta.wiki/w/Kenton_Rees"
+  },
+  "contact_kevin": {
+   "name": "Kevin Kueh",
+   "line": "ex-navy man hired by shipping magnate giorgio gallo",
+   "source": "https://gta.wiki/w/Kevin_Kueh"
+  },
+  "contact_kirk": {
+   "name": "Kirk",
+   "line": "hunter searching the swamps of mariana county for the skunk ape",
+   "source": "https://gta.wiki/w/Kirk"
+  },
+  "contact_kordell": {
+   "name": "Kordell Grant",
+   "line": "bodybuilder who leads a heist crew out of ajax gym",
+   "source": "https://gta.wiki/w/Kordell_Grant"
+  },
+  "contact_kyle": {
+   "name": "Kyle McKittrick",
+   "line": "farmer with a crop duster at mckittrick farm in kelly county",
+   "source": "https://gta.wiki/w/Kyle_McKittrick"
+  },
+  "contact_levi": {
+   "name": "Levi",
+   "line": "owner of the record label mo' money music",
+   "source": "https://gta.wiki/w/Levi"
+  },
+  "contact_linda": {
+   "name": "Linda Sykes",
+   "line": "manager of the starlet motel near port gellhorn",
+   "source": "https://gta.fandom.com/wiki/Linda_Sykes"
+  },
+  "contact_lucia": {
+   "name": "Lucia Caminos",
+   "line": "playable lead, jason's partner, recently released from prison",
+   "source": "https://gta.fandom.com/wiki/Characters_in_GTA_VI"
+  },
+  "contact_lucia_b": {
+   "name": "Lucia Caminos",
+   "line": "playable lead, jason's partner, recently released from prison",
+   "source": "https://gta.fandom.com/wiki/Characters_in_GTA_VI"
+  },
+  "contact_mandy": {
+   "name": "Mandy",
+   "line": "tenant in one of brian heder's houses in key lento",
+   "source": "https://gta.wiki/w/Mandy"
+  },
+  "contact_mattia": {
+   "name": "Mattia Tauro",
+   "line": "italian nightclub party host, boyfriend of lucia's former cellmate",
+   "source": "https://gta.wiki/w/Mattia_Tauro"
+  },
+  "contact_nicole": {
+   "name": "Nicole Park",
+   "line": "security expert at sinfrontera national bank",
+   "source": "https://gta.wiki/w/Nicole_Park"
+  },
+  "contact_payment_app": {
+   "name": "BuckMe",
+   "line": "banking and payment app on the in-game phone",
+   "source": "https://gta.wiki/w/BuckMe"
+  },
+  "contact_petra": {
+   "name": "Petra Navarro",
+   "line": "chief operating officer of the megamundo network",
+   "source": "https://gta.wiki/w/Petra_Navarro"
+  },
+  "contact_raina": {
+   "name": "Raina Koleva",
+   "line": "russian bodybuilder in kordell grant's crew at ajax gym",
+   "source": "https://gta.wiki/w/Raina_Koleva"
+  },
+  "contact_randy": {
+   "name": "Randy Kozlov",
+   "line": "car fence in balsero who buys stolen vehicles",
+   "source": "https://gta.wiki/w/Randy_Kozlov"
+  },
+  "contact_raul": {
+   "name": "Raul Bautista",
+   "line": "long-time bank robber operating in vice city",
+   "source": "https://gta.fandom.com/wiki/Characters_in_GTA_VI"
+  },
+  "contact_rusty_anchor": {
+   "name": "The Rusty Anchor",
+   "line": "bar in key lento, in the leonida keys",
+   "source": "https://gta.wiki/w/The_Rusty_Anchor"
+  },
+  "contact_scarlet": {
+   "name": "Scarlet Sun",
+   "line": "spirit medium who gives aura readings",
+   "source": "https://gta.wiki/w/Strangers_%26_Freaks_in_GTA_VI"
+  },
+  "contact_shayna": {
+   "name": "Shayna",
+   "line": "lucia's friend from prison",
+   "source": "https://gta.wiki/w/Strangers_%26_Freaks_in_GTA_VI"
+  },
+  "contact_shirley": {
+   "name": "Shirley Baker",
+   "line": "jason's neighbor on peach palm drive in key lento",
+   "source": "https://gta.wiki/w/Shirley_Baker"
+  },
+  "contact_stefanie": {
+   "name": "Stefanie Gates",
+   "line": "prison counselor for the leonida department of corrections",
+   "source": "https://gta.wiki/w/Stefanie_Gates"
+  },
+  "contact_stefanie_b": {
+   "name": "Stefanie Gates",
+   "line": "prison counselor for the leonida department of corrections",
+   "source": "https://gta.wiki/w/Stefanie_Gates"
+  },
+  "contact_tyrone": {
+   "name": "Tyrone Russo",
+   "line": "drug dealer based in la perle, vice city",
+   "source": "https://gta.wiki/w/Tyrone_Russo"
+  },
+  "contact_valentina": {
+   "name": "Valentina",
+   "line": "accountant who handles the money for raul bautista",
+   "source": "https://gta.wiki/w/Valentina"
+  },
+  "contact_vicki": {
+   "name": "Vicki",
+   "line": "dancer at the delights strip club who lives at the starlet motel",
+   "source": "https://gta.wiki/w/Vicki"
+  },
+  "contact_vicki_b": {
+   "name": "Vicki",
+   "line": "dancer at the delights strip club who lives at the starlet motel",
+   "source": "https://gta.wiki/w/Vicki"
+  },
+  "contact_vinny": {
+   "name": "Vinny Capsik",
+   "line": "ex-navy man hired by shipping magnate giorgio gallo",
+   "source": "https://gta.wiki/w/Vinny_Capsik"
+  },
+  "contact_yago": {
+   "name": "Yago Jiménez",
+   "line": "short-order cook in little cuba and street racing enthusiast",
+   "source": "https://gta.wiki/w/Yago_Jim%C3%A9nez"
+  },
+  "contact_yasmani": {
+   "name": "Yasmani Cabrera",
+   "line": "fence who owns the tropik haze vape and smoke shop in little cuba",
+   "source": "https://gta.wiki/w/Yasmani_Cabrera"
+  },
+  "contact_yvonne": {
+   "name": "Mother Dodo Yvonne",
+   "line": "leader of the animal rights group dodos rising",
+   "source": "https://gta.wiki/w/Pelican_Valley_Visitor_Center"
+  },
+  "contact_zach": {
+   "name": "Zach Fletcher",
+   "line": "resident of the starlet motel in port gellhorn",
+   "source": "https://gta.wiki/w/Zach_Fletcher"
+  },
+  "jason": {
+   "name": "Jason Duval",
+   "line": "playable lead, an ex-army man doing drug runs in the leonida keys",
+   "source": "https://gta.fandom.com/wiki/Characters_in_GTA_VI"
+  },
+  "lucia": {
+   "name": "Lucia Caminos",
+   "line": "playable lead, jason's partner, recently released from prison",
+   "source": "https://gta.fandom.com/wiki/Characters_in_GTA_VI"
+  },
+  "vicki": {
+   "name": "Vicki",
+   "line": "dancer at the delights strip club who lives at the starlet motel",
+   "source": "https://gta.wiki/w/Vicki"
+  },
+  "brian": {
+   "name": "Brian Heder",
+   "line": "long-time drug runner who works out of his boat yard in the keys",
+   "source": "https://gta.fandom.com/wiki/Characters_in_GTA_VI"
+  },
+  "cal": {
+   "name": "Cal Hampton",
+   "line": "jason's friend who also works for brian heder at the marina",
+   "source": "https://gta.wiki/w/Cal_Hampton"
+  },
+  "donnie": {
+   "name": "Donnie Carter",
+   "line": "pilot for brian heder's boat works in key lento",
+   "source": "https://gta.wiki/w/Donnie_Carter"
+  },
+  "mia": {
+   "name": "Mia Caminos",
+   "line": "lucia's mother, works in real estate",
+   "source": "https://gta.wiki/w/Mia_Caminos"
+  },
+  "andy": {
+   "name": "Andy Lee-Scott",
+   "line": "old friend of lucia",
+   "source": "https://gta.wiki/w/Andy_Lee-Scott"
+  },
+  "nate": {
+   "name": "Nate Bozer",
+   "line": "bodybuilder in kordell grant's crew at ajax gym",
+   "source": "https://gta.wiki/w/Nate_Bozer"
+  },
+  "baeluxe": {
+   "name": "Bae-Luxe",
+   "line": "one half of the vice city rap duo real dimez",
+   "source": "https://gta.wiki/w/Bae-Luxe"
+  },
+  "roxy": {
+   "name": "Roxy Rashad",
+   "line": "one half of the vice city rap duo real dimez",
+   "source": "https://gta.wiki/w/Roxy_Rashad"
+  },
+  "kenton": {
+   "name": "Kenton Rees",
+   "line": "treasure hunter with the island dreams dive shop in key lento",
+   "source": "https://gta.wiki/w/Kenton_Rees"
+  },
+  "stefanie": {
+   "name": "Stefanie Gates",
+   "line": "prison counselor for the leonida department of corrections",
+   "source": "https://gta.wiki/w/Stefanie_Gates"
+  },
+  "dwnply": {
+   "name": "DWNPLY",
+   "line": "vice city hip-hop artist",
+   "source": "https://gta.wiki/w/DWNPLY"
+  },
+  "wyman": {
+   "name": "Wyman",
+   "line": "mechanic who runs wyman's world auto salvage",
+   "source": "https://gta.wiki/w/Wyman"
+  },
+  "lori": {
+   "name": "Lori Heder",
+   "line": "brian heder's wife",
+   "source": "https://gta.wiki/w/Lori_Heder"
+  }
+ }
 }

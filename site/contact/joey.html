@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Joey · vicemoji</title>
+<meta name="description" content="Joey&#x27;s contact picture from GTA VI&#x27;s in-game phone, upscaled to 1024 px, with the original 128 px game file. free to download.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="canonical" href="https://vicemoji.dogukanurker.com/contact/joey">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Joey · vicemoji">
+<meta property="og:description" content="Joey&#x27;s contact picture from GTA VI&#x27;s in-game phone, upscaled to 1024 px, with the original 128 px game file. free to download.">
+<meta property="og:image" content="https://vicemoji.dogukanurker.com/contacts/up/og/contact_joey.jpg">
+<meta property="og:url" content="https://vicemoji.dogukanurker.com/contact/joey">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Joey · vicemoji">
+<meta name="twitter:description" content="Joey&#x27;s contact picture from GTA VI&#x27;s in-game phone, upscaled to 1024 px, with the original 128 px game file. free to download.">
+<meta name="twitter:image:alt" content="Joey&#x27;s round contact picture next to the name">
+<meta name="twitter:image" content="https://vicemoji.dogukanurker.com/contacts/up/og/contact_joey.jpg">
+<link rel="stylesheet" href="/app.css">
+<!-- visit counts (vercel web analytics, no cookies). only loads on the deployed https site -->
+<script>if (location.protocol === 'https:') { window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); }; var s = document.createElement('script'); s.defer = true; s.src = '/_vercel/insights/script.js'; document.head.appendChild(s); }</script>
+</head>
+<body class="wall">
+<main>
+<header>
+  <h1><a href="/"><img src="/favicon.png" alt="">vicemoji</a></h1>
+  <nav><a class="wp" href="/wallpaper">wallpaper</a><a class="gh" href="https://github.com/DogukanUrker/ViceMoji">github</a></nav>
+</header>
+<p class="lead">the contact avatars from the in-game phone. tap one to get it in any format.</p>
+
+<div class="bar">
+  <div class="seg" id="g-mode" role="group" aria-label="shape of every avatar">
+    <button type="button" data-m="square">square</button>
+    <button type="button" data-m="circle">circle</button>
+    <button type="button" data-m="cutout">cutout</button>
+  </div>
+  <div class="all">
+    <button type="button" id="all-btn" aria-haspopup="true" aria-expanded="false">download all</button>
+    <div id="all-menu" class="menu" hidden></div>
+  </div>
+</div>
+
+<div class="grid" id="grid" data-mode="square"></div>
+
+<h2 id="contacts">every contact picture in the game files</h2>
+<p class="lead">all 82 pictures named <code>contact_*</code> in the game's interface textures. the game stores them at only 128 × 128 px. the upscaled ones are made here at 1024 × 1024: fine detail like faces and small text is partly the model's guess. tap one to open it.</p>
+<div class="bar2"><div class="seg" id="c-mode" role="group" aria-label="size of the contact pictures"><button type="button" data-m="up">upscaled</button><button type="button" data-m="orig">original</button></div><input type="search" id="c-q" placeholder="search a name" aria-label="search a contact" autocomplete="off"><div class="all"><button type="button" id="call-btn" aria-haspopup="true" aria-expanded="false">download all</button><div id="call-menu" class="menu" hidden></div></div></div>
+<p class="none" id="c-none" hidden>no contact with that name.</p>
+<div class="small" id="small"></div>
+
+<footer id="foot">
+  <div class="fhero" id="fhero"></div>
+  <div class="fbar"><a href="/about">about</a><a href="/wallpaper">wallpaper maker</a><a href="https://github.com/DogukanUrker/ViceMoji">github</a></div>
+  <p class="fline">fan-made. not affiliated with or endorsed by Rockstar Games or Take-Two. all characters and images belong to their owners.</p>
+</footer>
+</main>
+
+<div id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="s-name">
+  <div class="panel">
+    <div class="picwrap"><div class="pic" id="s-pic"><div class="clip"><div class="fill"></div><img alt=""></div></div></div>
+    <div class="side">
+      <div class="top">
+        <h2 id="s-name"></h2>
+        <span class="nav">
+          <button type="button" id="s-prev" aria-label="previous avatar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button type="button" id="s-next" aria-label="next avatar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+          <button type="button" id="s-x" aria-label="close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        </span>
+      </div>
+      <div class="chips" id="s-views"></div>
+      <p class="hint" id="s-hint"></p>
+      <div class="custom" id="s-custom" hidden></div>
+      <div class="opt" id="s-opt"></div>
+      <div class="act">
+        <button type="button" class="main" id="s-dl">download png</button>
+        <button type="button" id="s-copy">copy image</button>
+        <button type="button" id="s-share">share</button>
+        <button type="button" id="s-link">copy link</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="lb" hidden><div class="box"><div class="pic"><img class="under" alt="" hidden><img class="top" alt=""><i class="bar" hidden></i></div><div class="cap"></div><div class="line"></div><div class="seg" id="lb-mode"><button type="button" data-m="up">upscaled</button><button type="button" data-m="orig">original</button><button type="button" data-m="cmp">compare</button></div><div class="seg" id="lb-size" hidden></div><div class="sub"></div><div class="row"><button id="lb-dl" class="main" type="button">download png</button><button id="lb-link" type="button">copy link</button><button id="lb-x" type="button">close</button></div><button type="button" class="pairbtn" id="lb-pair" hidden></button></div></div>
+<script src="/app.js"></script>
+</body>
+</html>

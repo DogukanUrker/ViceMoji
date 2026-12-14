@@ -9,6 +9,9 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="canonical" href="https://vicemoji.dogukanurker.com/vicki">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Vicki · vicemoji">
@@ -24,7 +27,7 @@
 <!-- visit counts (vercel web analytics, no cookies). only loads on the deployed https site -->
 <script>if (location.protocol === 'https:') { window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); }; var s = document.createElement('script'); s.defer = true; s.src = '/_vercel/insights/script.js'; document.head.appendChild(s); }</script>
 </head>
-<body>
+<body class="wall">
 <main>
 <header>
   <h1><a href="/"><img src="/favicon.png" alt="">vicemoji</a></h1>
@@ -46,31 +49,29 @@
 
 <div class="grid" id="grid" data-mode="square"></div>
 
-<h2>every contact picture in the game files</h2>
+<h2 id="contacts">every contact picture in the game files</h2>
 <p class="lead">all 82 pictures named <code>contact_*</code> in the game's interface textures. the game stores them at only 128 × 128 px. the upscaled ones are made here at 1024 × 1024: fine detail like faces and small text is partly the model's guess. tap one to open it.</p>
-<div class="bar2"><div class="seg" id="c-mode" role="group" aria-label="size of the contact pictures"><button type="button" data-m="up">upscaled</button><button type="button" data-m="orig">original</button></div><div class="all"><button type="button" id="call-btn" aria-haspopup="true" aria-expanded="false">download all</button><div id="call-menu" class="menu" hidden></div></div></div>
+<div class="bar2"><div class="seg" id="c-mode" role="group" aria-label="size of the contact pictures"><button type="button" data-m="up">upscaled</button><button type="button" data-m="orig">original</button></div><input type="search" id="c-q" placeholder="search a name" aria-label="search a contact" autocomplete="off"><div class="all"><button type="button" id="call-btn" aria-haspopup="true" aria-expanded="false">download all</button><div id="call-menu" class="menu" hidden></div></div></div>
+<p class="none" id="c-none" hidden>no contact with that name.</p>
 <div class="small" id="small"></div>
 
-<footer>
-  <p><b>the formats.</b> square: the head on its own colour. circle: the same with transparent corners. cutout: only the head, no background. custom bg: the head on any colour. svg: a traced vector. upscale: the big source picture as it was posted. original: the real 128 × 128 game file, where a copy exists.</p>
-  <p><b>where they come from.</b> the game stores these pictures at only 128 × 128, so every big version is an upscale: fan upscales posted by <a href="https://x.com/SourceVI/status/2131827980569583641">@SourceVI</a>, except DWNPLY, Wyman and Lori, which are upscaled here. the 82 contact pictures are upscaled here too. the game textures were extracted by <a href="https://six.mics.dev/phone-pictures">GTA VI Explorer</a>. cutouts, squares and svg tracings are made here.</p>
-  <p><b>names.</b> they come from the game's file names where they are known. the rest are matched by look or come from players. know a missing or wrong one? <a href="https://github.com/DogukanUrker/ViceMoji/issues">open an issue</a>.</p>
-  <p><a class="try" href="/wallpaper">make a wallpaper</a>: pick a few avatars and get a phone or desktop wallpaper in their colours.</p>
-  <p><a class="try" href="/generator/">try the generator</a>: make your own avatar in this style. it must run locally (it needs a gpu), it is still in development, and the results are not that good yet.</p>
-  <p>fan-made. not affiliated with or endorsed by Rockstar Games or Take-Two. all characters and images belong to their owners. code on <a href="https://github.com/DogukanUrker/ViceMoji">github</a> (apache 2.0, code only).</p>
+<footer id="foot">
+  <div class="fhero" id="fhero"></div>
+  <div class="fbar"><a href="/about">about</a><a href="/wallpaper">wallpaper maker</a><a href="https://github.com/DogukanUrker/ViceMoji">github</a></div>
+  <p class="fline">fan-made. not affiliated with or endorsed by Rockstar Games or Take-Two. all characters and images belong to their owners.</p>
 </footer>
 </main>
 
 <div id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="s-name">
   <div class="panel">
-    <div class="picwrap"><div class="pic" id="s-pic"><div class="fill"></div><img alt=""></div></div>
+    <div class="picwrap"><div class="pic" id="s-pic"><div class="clip"><div class="fill"></div><img alt=""></div></div></div>
     <div class="side">
       <div class="top">
         <h2 id="s-name"></h2>
         <span class="nav">
-          <button type="button" id="s-prev" aria-label="previous avatar">&#8249;</button>
-          <button type="button" id="s-next" aria-label="next avatar">&#8250;</button>
-          <button type="button" id="s-x" aria-label="close">&#10005;</button>
+          <button type="button" id="s-prev" aria-label="previous avatar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button type="button" id="s-next" aria-label="next avatar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+          <button type="button" id="s-x" aria-label="close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
         </span>
       </div>
       <div class="chips" id="s-views"></div>
@@ -87,7 +88,7 @@
   </div>
 </div>
 
-<div id="lb" hidden><div class="box"><div class="pic"><img alt=""></div><div class="cap"></div><div class="seg" id="lb-mode"><button type="button" data-m="up">upscaled</button><button type="button" data-m="orig">original</button></div><div class="sub"></div><div class="row"><button id="lb-dl" class="main" type="button">download png</button><button id="lb-x" type="button">close</button></div></div></div>
+<div id="lb" hidden><div class="box"><div class="pic"><img class="under" alt="" hidden><img class="top" alt=""><i class="bar" hidden></i></div><div class="cap"></div><div class="line"></div><div class="seg" id="lb-mode"><button type="button" data-m="up">upscaled</button><button type="button" data-m="orig">original</button><button type="button" data-m="cmp">compare</button></div><div class="seg" id="lb-size" hidden></div><div class="sub"></div><div class="row"><button id="lb-dl" class="main" type="button">download png</button><button id="lb-link" type="button">copy link</button><button id="lb-x" type="button">close</button></div><button type="button" class="pairbtn" id="lb-pair" hidden></button></div></div>
 <script src="/app.js"></script>
 </body>
 </html>

@@ -3,8 +3,10 @@
 
   site/avatars/<id>/thumb.webp          small square for the grid
   site/avatars/<id>/thumb_cutout.webp   small cut-out head for the grid
+  site/avatars/<id>/thumb_wall.webp     800 px cut-out head for the wall
   site/avatars/<id>/og.jpg              share image for /<id>
   site/<id>.html                        the landing page with that avatar's title and share tags
+  site/contact/<name>.html              the same for every contact picture, with site/contacts/up/og/<name>.jpg
   site/sitemap.xml, site/robots.txt     every page, for search engines
 
     python tools/build_pages.py /path/to/Inter-variable.ttf [ids...]
@@ -34,6 +36,8 @@ def short(label):
 def thumbs(a, d):
     Image.open(os.path.join(d, 'square.png')).convert('RGB').resize((THUMB, THUMB), Image.LANCZOS).save(os.path.join(d, 'thumb.webp'), quality=86, method=6)
     Image.open(os.path.join(d, 'cutout.png')).convert('RGBA').resize((THUMB, THUMB), Image.LANCZOS).save(os.path.join(d, 'thumb_cutout.webp'), quality=86, method=6)
+    big = os.path.join(d, 'hd.webp') if os.path.exists(os.path.join(d, 'hd.webp')) else os.path.join(d, 'cutout.png')
+    Image.open(big).convert('RGBA').resize((800, 800), Image.LANCZOS).save(os.path.join(d, 'thumb_wall.webp'), quality=86, method=6)
 
 def og(a, d):
     # the avatar's own colour edge to edge, the head big on the right, the name big on the left. no boxes
@@ -51,7 +55,54 @@ def og(a, d):
     dr.text((64, 566), 'square · circle · cutout · svg', font=font(30, 600), fill=(0, 0, 0), anchor='ls')
     im.save(os.path.join(d, 'og.jpg'), quality=90, optimize=True, subsampling=0)
 
+def meta(shell, title, desc, alt, image, url):
+    s = shell; t = html.escape(title, quote=True); desc = html.escape(desc, quote=True); alt = html.escape(alt, quote=True)
+    def sub(pattern, value):
+        nonlocal s
+        s, n = re.subn(pattern, lambda m: m.group(1) + value + m.group(2), s, count=1)
+        assert n == 1, pattern
+    s, n = re.subn(r'<title>.*?</title>', lambda m: f'<title>{t}</title>', s, count=1); assert n == 1
+    sub(r'(<meta name="description" content=")[^"]*(")', desc)
+    sub(r'(<meta property="og:title" content=")[^"]*(")', t)
+    sub(r'(<meta property="og:description" content=")[^"]*(")', desc)
+    sub(r'(<meta property="og:image" content=")[^"]*(")', image)
+    sub(r'(<meta property="og:url" content=")[^"]*(")', url)
+    sub(r'(<link rel="canonical" href=")[^"]*(")', url)
+    sub(r'(<meta name="twitter:title" content=")[^"]*(")', t)
+    sub(r'(<meta name="twitter:description" content=")[^"]*(")', desc)
+    sub(r'(<meta name="twitter:image:alt" content=")[^"]*(")', alt)
+    sub(r'(<meta name="twitter:image" content=")[^"]*(")', image)
+    return s
+
+def contact_og(n, name, out):
+    # the round picture on black, the name big next to it
+    W, H = 1200, 630
+    im = Image.new('RGB', (W, H), (0, 0, 0)); dr = ImageDraw.Draw(im)
+    ph = Image.open(os.path.join(SITE, 'contacts', 'up', n + '.webp')).convert('RGBA').resize((540, 540), Image.LANCZOS)
+    im.paste(ph, (W - 45 - 540, 45), ph)
+    room = W - 45 - 540 - 64 - 30; size = 170
+    while size > 60 and font(size, 900).getlength(name) > room: size -= 4
+    dr.text((60, 350), name, font=font(size, 900), fill=(255, 255, 255), anchor='ls')
+    dr.text((64, 420), 'vicemoji', font=font(54, 800), fill=(255, 255, 255), anchor='ls')
+    dr.text((64, 566), 'contact picture · upscaled · original', font=font(30, 600), fill=(150, 150, 150), anchor='ls')
+    im.save(out, quality=88, optimize=True)
+
 def page(a, shell):
+    name = short(a['label'])
+    s = meta(shell, f'{name} · vicemoji', f"{a['label']}'s contact avatar from GTA VI's in-game phone. square, circle, transparent cutout, any background colour and svg. free to download.",
+             f"{name}'s cartoon contact avatar next to the name", f"{URL}/avatars/{a['id']}/og.jpg", f"{URL}/{a['id']}")
+    open(os.path.join(SITE, a['id'] + '.html'), 'w', encoding='utf8').write(s)
+
+def contact_page(n, info, shell):
+    key = n.replace('contact_', ''); name = (info or {}).get('name') or key
+    os.makedirs(os.path.join(SITE, 'contact'), exist_ok=True); os.makedirs(os.path.join(SITE, 'contacts', 'up', 'og'), exist_ok=True)
+    og_file = os.path.join(SITE, 'contacts', 'up', 'og', n + '.jpg')
+    contact_og(n, name, og_file)
+    s = meta(shell, f'{name} · vicemoji', f"{name}'s contact picture from GTA VI's in-game phone, upscaled to 1024 px, with the original 128 px game file. free to download.",
+             f"{name}'s round contact picture next to the name", f"{URL}/contacts/up/og/{n}.jpg", f"{URL}/contact/{key}")
+    open(os.path.join(SITE, 'contact', key + '.html'), 'w', encoding='utf8').write(s)
+
+def _old_page(a, shell):
     name = short(a['label']); t = html.escape(f'{name} · vicemoji', quote=True)
     desc = html.escape(f"{a['label']}'s contact avatar from GTA VI's in-game phone. square, circle, transparent cutout, any background colour and svg. free to download.", quote=True)
     alt = html.escape(f"{name}'s cartoon contact avatar next to the name", quote=True)
@@ -81,11 +132,16 @@ for a in data['avatars']:
     thumbs(a, d); og(a, d); page(a, shell)
     print(a['id'], 'ok')
 
+if not ONLY:
+    for n in data['contacts']: contact_page(n, (data.get('info') or {}).get(n), shell)
+    print(len(data['contacts']), 'contact pages')
+
 # sitemap and robots, so search engines find every avatar page
 if not ONLY:
     import datetime
     day = datetime.date.today().isoformat()
-    urls = [URL + '/'] + [f"{URL}/{a['id']}" for a in data['avatars']] + [URL + '/wallpaper', URL + '/generator']
+    # /phone and /call exist but are not linked or listed yet
+    urls = [URL + '/'] + [f"{URL}/{a['id']}" for a in data['avatars']] + [URL + '/wallpaper', URL + '/about', URL + '/generator'] + [f"{URL}/contact/{n.replace('contact_', '')}" for n in data['contacts']]
     xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{u}</loc><lastmod>{day}</lastmod></url>\n' for u in urls) + '</urlset>\n'
     open(os.path.join(SITE, 'sitemap.xml'), 'w', encoding='utf8').write(xml)
     open(os.path.join(SITE, 'robots.txt'), 'w', encoding='utf8').write(f'User-agent: *\nAllow: /\n\nSitemap: {URL}/sitemap.xml\n')

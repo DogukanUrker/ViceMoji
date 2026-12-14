@@ -15,6 +15,30 @@ the memoji-style contact avatars from GTA VI's in-game phone, in every format.
 
 the game stores these pictures at only 128 × 128 (`original.png`). every big version is an upscale (`upscale.jpg` from @SourceVI, `upscale.png` made here). names come from the game's file names where they are known, the rest are matched by look or by players. if a name is wrong, open an issue.
 
+## use the pictures in your own thing
+
+everything on the site is a plain file, so it works as a small free api. no key, no limit beyond being nice.
+
+```
+https://vicemoji.dogukanurker.com/data.json
+```
+
+gives `avatars` (id, label, background colour, file names) and `contacts` (the 82 game texture names). from there:
+
+| what | address |
+|---|---|
+| avatar, 1024 px | `/avatars/<id>/square.png`, `circle.png`, `cutout.png` |
+| avatar, small | `/avatars/<id>/thumb.webp` (400 px), `thumb_cutout.webp` |
+| avatar, vector | `/avatars/<id>/vector.svg`, `vector_cutout.svg` |
+| avatar, game file | `/avatars/<id>/original.png` (128 px, only where `files.original` is set) |
+| contact, upscaled | `/contacts/up/<name>.webp` (1024 px), `/contacts/up/thumb/<name>.webp` (384 px) |
+| contact, game file | `/contacts/<name>.png` (128 px) |
+| a page per picture | `/<id>` and `/contact/<name without contact_>` |
+
+example, a discord bot that posts Lucia: `https://vicemoji.dogukanurker.com/avatars/lucia/circle.png`.
+
+the pictures belong to Rockstar Games. this is a fan project, so keep it to fan use.
+
 ## run it
 
 the site is plain html, no build step.
