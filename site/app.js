@@ -384,7 +384,9 @@ fetch('/data.json').then((r) => r.json()).then((D) => {
   swipe(lbPic, (d) => { if (L !== 'cmp') stepContact(d); });
   // compare: the line follows the finger or the mouse
   const split = (e) => { if (L !== 'cmp') return; const r = lbPic.getBoundingClientRect(); lbPic.style.setProperty('--x', Math.max(0, Math.min(100, ((e.clientX - r.left) / r.width) * 100)) + '%'); };
-  lbPic.addEventListener('pointerdown', (e) => { if (L === 'cmp') { lbPic.setPointerCapture(e.pointerId); split(e); } });
+  lbPic.addEventListener('pointerdown', (e) => { if (L === 'cmp') { e.preventDefault(); try { lbPic.setPointerCapture(e.pointerId); } catch {} split(e); } });
+  lbPic.addEventListener('dragstart', (e) => e.preventDefault()); // no picking up the picture itself
+  for (const im of lbPic.querySelectorAll('img')) im.draggable = false;
   lbPic.addEventListener('pointermove', (e) => { if (e.buttons || e.pointerType === 'touch') split(e); });
   setContacts(C);
 

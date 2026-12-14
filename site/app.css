@@ -111,7 +111,10 @@ p.lead code { color: #bbb; }
 #lb .seg[hidden] { display: none; }
 #lb .pic img.px { image-rendering: pixelated; }
 #lb .pic .under { image-rendering: pixelated; }
-#lb .pic.cmp { cursor: ew-resize; touch-action: none; }
+/* the pictures can never be picked up and dragged away by the browser: in compare, a drag has to move the line */
+#lb .pic img { -webkit-user-drag: none; user-select: none; -webkit-user-select: none; }
+#lb .pic.cmp { cursor: ew-resize; touch-action: none; user-select: none; -webkit-user-select: none; }
+#lb .pic.cmp img { pointer-events: none; }
 #lb .pic.cmp .top { clip-path: inset(0 0 0 var(--x, 50%)); }
 #lb .pic .bar { position: absolute; top: 0; bottom: 0; left: var(--x, 50%); width: 2px; margin-left: -1px; background: #fff; pointer-events: none; }
 #lb .pic .bar::after { content: ''; position: absolute; top: 50%; left: 50%; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; background: #fff; }
