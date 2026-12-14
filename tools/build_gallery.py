@@ -23,6 +23,9 @@ import vtracer
 TINT = {'andy': [(770, 690)]}
 # upscales that came out with a pale rim around the head: pull the cut-out edge in by this many pixels
 SHRINK = {}
+# pictures made from the game's round file: the background fades lighter towards the rim, so patches of it can stay
+# between hair strands at the edge. for these, everything in the background's own tint that connects to the outside is opened
+OPEN = {'lori', 'dwnply'}
 sess = new_session('birefnet-general')
 
 def crop_circle(im):
@@ -43,7 +46,7 @@ def disc_mask(S):
     m = Image.new('L', (S * 2, S * 2), 0); ImageDraw.Draw(m).ellipse((0, 0, S * 2 - 1, S * 2 - 1), fill=255)
     return m.resize((S, S), Image.LANCZOS)
 
-def cutout(im, col, tint_seeds=(), shrink=0):
+def cutout(im, col, tint_seeds=(), shrink=0, open_edge=False):
     """head on transparent. birefnet finds the head, then a colour key opens every place where the
     flat background still shows inside it (earring holes, clear lenses, gaps in the hair)."""
     rgb = np.asarray(im.convert('RGB')).copy()
@@ -63,6 +66,17 @@ def cutout(im, col, tint_seeds=(), shrink=0):
         key = ndimage.binary_dilation(ok[lab], iterations=3)
         ramp = np.clip((dist - 12) / 26, 0, 1) * 255
         al = np.where(key, np.minimum(al, ramp), al).astype(np.uint8)
+    if open_edge:
+        # same tint as the background (lightness may differ), reachable from outside the head without crossing the head
+        lab3 = cv2.cvtColor(rgb, cv2.COLOR_RGB2LAB).astype(np.float32); c0 = cv2.cvtColor(np.uint8([[list(col)]]), cv2.COLOR_RGB2LAB)[0, 0].astype(np.float32)
+        tint = (np.abs(lab3[..., 1] - c0[1]) < 6) & (np.abs(lab3[..., 2] - c0[2]) < 7) & (lab3[..., 0] > c0[0] - 30)
+        reach = ndimage.binary_propagation(tint & (al < 128), mask=tint)
+        gone = ndimage.binary_dilation(reach & (al >= 128), iterations=2)
+        al = np.where(gone, 0, al).astype(np.uint8)
+        al = np.minimum(al, ndimage.gaussian_filter(np.where(gone, 0, 255).astype(np.float32), 1.2).astype(np.uint8))
+        # and drop the loose specks this can leave behind
+        lab2, n2 = ndimage.label(al > 60)
+        if n2 > 1: al[lab2 != (np.argmax(ndimage.sum(np.ones(al.shape), lab2, np.arange(1, n2 + 1))) + 1)] = 0
     al = al.astype(np.float32)
     # tinted glass over the background: take the background out, keep the tint half see-through
     b = np.array(col, np.float32)
@@ -105,7 +119,7 @@ def main():
         src = os.path.join(d, a['files']['upscale'])
         im = crop_circle(Image.open(src).convert('RGB')).resize((1024, 1024), Image.LANCZOS)
         col = bg_colour(im); a['bg'] = '#%02x%02x%02x' % col
-        cut = cutout(im, col, TINT.get(a['id'], ()), SHRINK.get(a['id'], 0))
+        cut = cutout(im, col, TINT.get(a['id'], ()), SHRINK.get(a['id'], 0), a['id'] in OPEN)
         # every variant is the cut-out head on one flat colour: no vignette, no ring from the source
         flat = Image.new('RGB', (1024, 1024), col); flat.paste(cut.convert('RGB'), (0, 0), cut.split()[3])
         circ = flat.convert('RGBA'); circ.putalpha(disc_mask(1024))
