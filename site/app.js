@@ -248,6 +248,7 @@ fetch('/data.json').then((r) => r.json()).then((D) => {
     else if (S.view === 'svg') opt.append(seg([[false, 'with background'], [true, 'head only']], S.head, (v) => (S.head = v)), el('span', '', c.info));
     else opt.append(el('span', '', c.info));
     bDl.textContent = bDl.dataset.label = `download ${c.kind}`;
+    $('s-make').href = '/prompts?a=' + a.id;
     // fetch ahead what a tap on next, back or another format would need first
     const small = S.view === 'circle' ? 'thumb.webp' : 'thumb_wall.webp';
     for (const d of [1, -1]) ready(dir(A[(S.i + d + A.length) % A.length]) + small);

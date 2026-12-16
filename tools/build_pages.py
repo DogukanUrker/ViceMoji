@@ -156,7 +156,7 @@ if not ONLY:
 if not ONLY:
     import datetime
     day = datetime.date.today().isoformat()
-    urls = [URL + '/'] + [f"{URL}/{a['id']}" for a in data['avatars']] + [URL + '/wallpaper', URL + '/wallpapers', URL + '/phone', URL + '/call', URL + '/about', URL + '/generator'] + [f"{URL}/contact/{n.replace('contact_', '')}" for n in data['contacts']] + [f"{URL}/wallpapers/{wall_key(n)}" for n in data.get('wallpapers', [])]
+    urls = [URL + '/'] + [f"{URL}/{a['id']}" for a in data['avatars']] + [URL + '/wallpaper', URL + '/wallpapers', URL + '/prompts', URL + '/phone', URL + '/call', URL + '/about', URL + '/generator'] + [f"{URL}/contact/{n.replace('contact_', '')}" for n in data['contacts']] + [f"{URL}/wallpapers/{wall_key(n)}" for n in data.get('wallpapers', [])]
     xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{u}</loc><lastmod>{day}</lastmod></url>\n' for u in urls) + '</urlset>\n'
     open(os.path.join(SITE, 'sitemap.xml'), 'w', encoding='utf8').write(xml)
     open(os.path.join(SITE, 'robots.txt'), 'w', encoding='utf8').write(f'User-agent: *\nAllow: /\n\nSitemap: {URL}/sitemap.xml\n')

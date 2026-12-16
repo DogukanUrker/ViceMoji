@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>make yours · vicemoji</title>
+<meta name="description" content="Prompts for ChatGPT and Gemini that turn a photo of you into a contact avatar in the style of GTA VI's in-game phone.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://vicemoji.dogukanurker.com/prompts">
+<meta property="og:type" content="website">
+<meta property="og:title" content="make yours · vicemoji">
+<meta property="og:description" content="Prompts for ChatGPT and Gemini that turn a photo of you into a contact avatar in the style of GTA VI's in-game phone.">
+<meta property="og:image" content="https://vicemoji.dogukanurker.com/og.png?v=4">
+<meta property="og:url" content="https://vicemoji.dogukanurker.com/prompts">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="make yours · vicemoji">
+<meta name="twitter:description" content="Prompts for ChatGPT and Gemini that turn a photo of you into a contact avatar in the style of GTA VI's in-game phone.">
+<meta name="twitter:image:alt" content="sixteen cartoon contact avatars, each on its own tile of colour, above the word vicemoji">
+<meta name="twitter:image" content="https://vicemoji.dogukanurker.com/og.png?v=4">
+<link rel="stylesheet" href="/app.css">
+<style>
+/* make yours: two prompts for chatgpt and gemini. the page shares the main page's styles (app.css) */
+h1 span { color: var(--dim); font-weight: 600; }
+/* one column of 760 px in the middle of the screen. --gut is the side margin the main page's styles use */
+main { --gut: max(16px, calc((100% - 760px) / 2)); }
+.step { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin: 34px var(--gut) 0; }
+.step[hidden] { display: none; }
+.step h2 { margin: 0; font-size: clamp(30px, 6vw, 52px); line-height: .95; letter-spacing: -0.045em; font-weight: 800; }
+.step h2 small { display: block; color: var(--dim); font-size: 15px; letter-spacing: 0; font-weight: 600; margin-top: 10px; line-height: 1.4; }
+.how { margin: 0; padding: 0 0 0 20px; color: #cfcfcf; }
+.how li { margin: 2px 0; }
+.prompt { margin: 0; padding: 16px 18px; background: var(--chip); border-radius: 18px; color: #e8e8e8; font: 15px/1.5 inherit; white-space: pre-wrap; user-select: all; -webkit-user-select: all; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; }
+.row button, .row a { border: 0; background: var(--chip); color: #fff; font-weight: 700; font-size: 14px; padding: 11px 18px; border-radius: 999px; cursor: pointer; text-decoration: none; }
+.row .main { background: var(--acc); color: #000; }
+/* the style picture: one of the 16, as small tiles of colour */
+.picks { display: grid; grid-template-columns: repeat(8, 1fr); gap: 0; border-radius: 14px; overflow: hidden; }
+@media (max-width: 560px) { .picks { grid-template-columns: repeat(4, 1fr); } }
+.picks button { position: relative; aspect-ratio: 1; border: 0; padding: 0; background: var(--c); cursor: pointer; }
+.picks img { position: absolute; left: 8%; right: 8%; bottom: 0; width: 84%; height: 84%; object-fit: contain; object-position: 50% 100%; }
+.picks button.on { box-shadow: inset 0 0 0 4px #fff; }
+.picks button:not(.on) img { opacity: .55; }
+/* examples: the photo, then what came out */
+.ex { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.ex figure { margin: 0; }
+.ex img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; border-radius: 14px; background: #111; }
+.ex figcaption { color: var(--dim); font-size: 13px; padding: 5px 2px 0; }
+.note { color: var(--dim); font-size: 13.5px; margin: 34px var(--gut) 0; }
+footer { margin-top: 48px; padding-top: 34px; }
+</style>
+<!-- visit counts (vercel web analytics, no cookies). only loads on the deployed https site -->
+<script>if (location.protocol === 'https:') { window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); }; var s = document.createElement('script'); s.defer = true; s.src = '/_vercel/insights/script.js'; document.head.appendChild(s); }</script>
+</head>
+<body>
+<main>
+<header>
+  <h1><a href="/"><img src="/favicon.png" alt="">vicemoji <span>make yours</span></a></h1>
+</header>
+<p class="lead">turn a photo of you into a contact avatar like the ones in the game. paste one of these prompts into ChatGPT or Gemini, with your photo.</p>
+
+<section class="step">
+  <h2>with a style picture<small>works best. pick the avatar whose look you want, download it, and give it to the app with your photo.</small></h2>
+  <div class="picks" id="picks"></div>
+  <div class="row"><a class="main" id="style-dl" download>download the style picture</a></div>
+  <ol class="how"><li>attach your photo first</li><li>then attach the style picture</li><li>paste this and send</li></ol>
+  <p class="prompt" id="pa">Turn the person in the first image into a 3D cartoon avatar in exactly the style of the second image: the same rendering, lighting, proportions and framing. Keep the person recognisable: face shape, skin tone, hairstyle, facial hair, glasses and jewellery. Only the head, no neck or shoulders, turned slightly to one side, with a confident, slightly cocky look. One flat pastel background colour filling the whole square image. No text, no border.</p>
+  <div class="row"><button type="button" class="main" data-copy="pa">copy prompt</button></div>
+</section>
+
+<section class="step">
+  <h2>with only your photo<small>quicker: one picture, one prompt.</small></h2>
+  <p class="prompt" id="pb">Turn the person in this photo into a 3D cartoon avatar in the style of Apple Memoji, like the contact pictures on the phone in GTA VI: a smooth, rounded 3D head with soft matte skin, big glossy eyes, bold eyebrows and slightly exaggerated features, soft studio lighting. Keep the person recognisable: face shape, skin tone, hairstyle, facial hair, glasses and jewellery. Only the head, no neck or shoulders, turned slightly to one side, with a confident, slightly cocky look. One flat pastel background colour filling the whole square image. No text, no border.</p>
+  <div class="row"><button type="button" class="main" data-copy="pb">copy prompt</button></div>
+</section>
+
+<section class="step" id="examples" hidden>
+  <h2>examples<small>made with these prompts. every run comes out a little different.</small></h2>
+  <div class="ex" id="ex"></div>
+</section>
+
+<p class="note">the pictures are made by ChatGPT or Gemini, not by this site, and they change every time. a clear photo from the front, in good light, works best. your photo goes to the app you use, never to us.</p>
+
+<footer>
+  <div class="fbar"><a href="/">all avatars</a><a href="/wallpapers">wallpapers</a><a href="/call">call screen maker</a><a href="/about">about</a></div>
+  <p class="fline">fan-made. not affiliated with Rockstar Games.</p>
+</footer>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+// examples, when there are some: [photo, result, caption]. files in /prompts/ex/
+const EXAMPLES = [];
+const copyText = async (text) => {
+  try { await navigator.clipboard.writeText(text); }
+  catch { const t = el('textarea'); t.value = text; t.style.cssText = 'position:fixed;opacity:0'; document.body.append(t); t.select(); try { document.execCommand('copy'); } catch {} t.remove(); }
+};
+function flash(b, text) { const old = b.dataset.label || b.textContent; b.dataset.label = old; b.textContent = text; clearTimeout(b._t); b._t = setTimeout(() => (b.textContent = b.dataset.label), 1400); }
+for (const b of document.querySelectorAll('[data-copy]')) b.onclick = async () => { await copyText($(b.dataset.copy).textContent.trim()); flash(b, 'copied'); };
+if (EXAMPLES.length) {
+  $('examples').hidden = false;
+  for (const [photo, result, cap] of EXAMPLES) for (const [src, c] of [[photo, 'photo'], [result, cap]]) { const f = el('figure'), i = el('img'); i.src = '/prompts/ex/' + src; i.alt = c; i.loading = 'lazy'; f.append(i, el('figcaption', '', c)); $('ex').append(f); }
+}
+// the style picture: one of the 16 avatars, the square file. a link can pick one: /prompts?a=lucia
+fetch('/data.json').then((r) => r.json()).then((D) => {
+  const A = D.avatars, q = new URLSearchParams(location.search).get('a');
+  let cur = A.find((a) => a.id === q) || A[0];
+  const pick = (a, push) => {
+    cur = a; for (const b of $('picks').children) b.classList.toggle('on', b.dataset.id === a.id);
+    const dl = $('style-dl'); dl.href = `/avatars/${a.id}/square.png`; dl.download = `${a.id}-style.png`; dl.textContent = `download ${a.label.split(' (')[0]} as the style picture`;
+    if (push) try { history.replaceState(null, '', '/prompts?a=' + a.id); } catch {}
+  };
+  for (const a of A) { const b = el('button'), i = el('img'); b.type = 'button'; b.dataset.id = a.id; b.title = a.label; b.style.setProperty('--c', a.bg); i.src = `/avatars/${a.id}/thumb_wall.webp`; i.alt = a.label; i.loading = 'lazy'; b.append(i); b.onclick = () => pick(a, true); $('picks').append(b); }
+  pick(cur, false);
+});
+</script>
+</body>
+</html>

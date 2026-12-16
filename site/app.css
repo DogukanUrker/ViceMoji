@@ -14,7 +14,10 @@ h1 img { width: 34px; height: 34px; border-radius: 9px; }
 header nav { display: flex; gap: 8px; }
 header nav a { text-decoration: none; font-weight: 700; font-size: 14px; padding: 8px 14px; border-radius: 999px; white-space: nowrap; }
 header a.gh { color: #000; background: var(--fg); }
-header a.wp { color: #000; background: var(--acc); }
+/* make yours is the pink one. on small phones the wallpaper maker leaves the bar (its tile above the footer stays) */
+header a.mk { color: #000; background: var(--acc); }
+header a.wp { color: #fff; background: var(--chip); }
+@media (max-width: 440px) { header a.wp { display: none; } }
 h2 { font-size: 19px; margin: 52px var(--gut) 6px; scroll-margin-top: 70px; }
 p.lead { color: var(--dim); margin: 0 var(--gut) 14px; max-width: 780px; }
 p.lead code { color: #bbb; }
@@ -53,8 +56,12 @@ p.lead code { color: #bbb; }
 .grid[data-mode="circle"] .ph img { object-position: 50% 50%; border-radius: 50%; aspect-ratio: 1; width: auto; max-width: 100%; margin: 0 auto; }
 /* the links to the other pages are tiles of the same wall: a name of two words on two lines, the picture lower */
 .more { margin-top: 52px; }
+/* five tiles: on phones the first one, make yours, runs across both columns. on wider screens all five sit in one row */
+.more .tile:first-child { grid-column: span 2; aspect-ratio: 2 / 1; }
+@media (min-width: 700px) { .more { --cols: 5; } .more .tile:first-child { grid-column: auto; aspect-ratio: 1; } }
 .more .tile .nm { white-space: normal; }
 .more .tile .ph { top: 34%; left: 6%; right: 6%; }
+.more .tile picture { display: contents; }
 
 /* one avatar opened: it fills the screen. the whole screen takes the colour of the format (--c): the avatar's colour for
    square, black behind a circle or a cut-out head, the picked colour for custom. no fade on the colour: it has to switch
@@ -100,6 +107,9 @@ p.lead code { color: #bbb; }
 .act button[hidden] { display: none; }
 .act.two { grid-template-columns: 1fr 1fr; }
 .act.one { grid-template-columns: 1fr; }
+/* under the buttons: a plain link to the prompts page with this avatar as the style picture */
+.side .make { display: inline-block; margin-top: 16px; color: rgba(0, 0, 0, .74); font-weight: 700; font-size: 14px; }
+#sheet.dark .side .make { color: #cfcfcf; }
 @media (max-width: 760px) {
   .panel { grid-template-columns: 1fr; gap: 12px; padding: 12px 16px calc(20px + env(safe-area-inset-bottom)); align-items: start; align-content: start; }
   .pic { max-width: min(100%, 44vh); }
