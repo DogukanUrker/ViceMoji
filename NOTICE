@@ -17,6 +17,7 @@ Picture sources:
   GTA VI Explorer, https://six.mics.dev/phone-pictures
 - site/wallpapers/img (the phone's wallpapers, 512 x 1024 game textures phone_home_background_*):
   same source, unchanged
+  (site/wallpapers/img/up: the same, upscaled to 1024 x 2048 with tools/build_wallpapers.py)
   (site/wallpapers/img/call: the same, blurred and lightened for the call screen with
   tools/build_wallpapers.py)
 - cutouts, flat squares, circles and svg tracings: made with tools/build_gallery.py

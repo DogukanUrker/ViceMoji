@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>phone wallpapers · vicemoji</title>
-<meta name="description" content="the 26 wallpapers of GTA VI's in-game phone, straight from the game files. 512 × 1024 png, free to download.">
+<meta name="description" content="the 26 wallpapers of GTA VI's in-game phone: the game files as they are, and upscaled to 1024 × 2048. free to download.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" href="/favicon.png">
@@ -43,7 +43,7 @@ h1 span { color: var(--dim); font-weight: 600; }
 #wv .pic img { object-fit: cover; -webkit-user-drag: none; user-select: none; -webkit-user-select: none; }
 /* its name is two words: smaller type, and a break only between the words */
 #wv .side h2 { color: #fff; font-size: clamp(36px, 4.4vw, 72px); overflow-wrap: normal; }
-#wv .hint { color: #9a9a9a; }
+#wv .hint, #wv .opt { color: #9a9a9a; }
 #wv .act button.main, #wv .act button.main:hover { background: var(--acc); color: #000; }
 #wv .pairbtn { text-decoration: none; }
 @media (max-width: 760px) { #wv .pic { max-width: min(62%, 27vh); } #wv .side h2 { font-size: clamp(34px, 11.5vw, 56px); } }
@@ -57,8 +57,8 @@ footer { margin-top: 0; padding-top: 34px; }
 <header>
   <h1><a href="/"><img src="/favicon.png" alt="">vicemoji <span>wallpapers</span></a></h1>
 </header>
-<p class="lead">the 26 home screen backgrounds of the in-game phone, straight from the game files. tap one to get it.</p>
-<div class="wbar"><span class="note">512 × 1024 png</span><div class="all"><button type="button" id="all-btn">download all</button></div></div>
+<p class="lead">the 26 home screen backgrounds of the in-game phone, from the game files. tap one to get it.</p>
+<div class="wbar"><span class="note">upscaled to 1024 × 2048, and the game files</span><div class="all"><button type="button" id="all-btn" aria-haspopup="true" aria-expanded="false">download all</button><div id="all-menu" class="menu" hidden></div></div></div>
 <div class="walls" id="walls"></div>
 <footer>
   <div class="fbar"><a href="/">all avatars</a><a href="/phone">the phone</a><a href="/call">call screen maker</a><a href="/about">about</a></div>
@@ -79,6 +79,7 @@ footer { margin-top: 0; padding-top: 34px; }
         </span>
       </div>
       <p class="hint sub"></p>
+      <div class="opt"><div class="seg" id="wv-size"><button type="button" data-s="up">1024 × 2048</button><button type="button" data-s="game">512 × 1024</button></div><span>px</span></div>
       <div class="act one">
         <button type="button" class="main" id="wv-dl">download png</button>
         <button type="button" id="wv-link">copy link</button>
@@ -147,20 +148,25 @@ function zip(files) {
 const TITLE = 'phone wallpapers · vicemoji';
 fetch('/data.json').then((r) => r.json()).then((D) => {
   const W = D.wallpapers || [], wKey = (n) => n.replace('phone_home_background_', '').replace(/^([a-z]+)_\d+$/, '$1');
-  const wSrc = (n, thumb) => `/wallpapers/img/${thumb ? 'thumb/' + n + '.webp' : n + '.png'}`;
+  // three files per wallpaper: the small one for the wall, the game file, and the upscale made here
+  const wSrc = (n, kind) => `/wallpapers/img/${kind === 'thumb' ? 'thumb/' + n + '.webp' : kind === 'up' ? 'up/' + n + '.webp' : n + '.png'}`;
+  const SUB = { up: 'upscaled here from the game file. fine detail is the model\'s guess.', game: (n) => `${n} in the game files. 512 × 1024, this is all the game stores.` };
+  // a picture as a png file, at its own size
+  const png = async (src) => { const im = await load(src), cv = document.createElement('canvas'); cv.width = im.naturalWidth; cv.height = im.naturalHeight; cv.getContext('2d').drawImage(im, 0, 0); return new Promise((ok) => cv.toBlob(ok, 'image/png')); };
   const wName = (n) => (/^\d/.test(wKey(n)) ? `wallpaper ${wKey(n)}` : `${wKey(n)}'s wallpaper`);
-  const walls = $('walls'), wv = $('wv'), wvPic = wv.querySelector('.pic'), wvImg = wvPic.querySelector('img'); let cur = null, tok = 0;
+  const walls = $('walls'), wv = $('wv'), wvPic = wv.querySelector('.pic'), wvImg = wvPic.querySelector('img'), sizes = $('wv-size'); let cur = null, tok = 0, Z = 'up';
   for (const n of W) {
-    const x = el('a', 'wt'), i = el('img'); x.href = '/wallpapers/' + wKey(n); i.loading = 'lazy'; i.decoding = 'async'; i.alt = wName(n); i.width = 384; i.height = 768; i.src = wSrc(n, true);
+    const x = el('a', 'wt'), i = el('img'); x.href = '/wallpapers/' + wKey(n); i.loading = 'lazy'; i.decoding = 'async'; i.alt = wName(n); i.width = 384; i.height = 768; i.src = wSrc(n, 'thumb');
     x.append(i, el('b', '', wKey(n))); x.onclick = (e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); open(n, true, i); };
     walls.append(x);
   }
   function open(n, push = true, from = null) {
     const fresh = wv.hidden, mine = ++tok; cur = n;
-    // the small picture of the wall is there at once, the game file takes its place when it has arrived
-    wvImg.alt = wName(n); wvImg.src = wSrc(n, true); load(wSrc(n)).then(() => { if (mine === tok) wvImg.src = wSrc(n); }).catch(() => {});
+    // the small picture of the wall is there at once, the picked size takes its place when it has arrived
+    wvImg.alt = wName(n); if (fresh || !from) wvImg.src = wSrc(n, 'thumb'); load(wSrc(n, Z)).then(() => { if (mine === tok) wvImg.src = wSrc(n, Z); }).catch(() => {});
     wv.querySelector('.cap').textContent = wName(n);
-    wv.querySelector('.sub').textContent = `${n} in the game files. 512 × 1024, this is all the game stores.`;
+    wv.querySelector('.sub').textContent = Z === 'up' ? SUB.up : SUB.game(n);
+    [...sizes.children].forEach((b) => b.classList.toggle('on', b.dataset.s === Z));
     $('wv-call').href = '/call?w=' + wKey(n);
     wv.hidden = false; document.body.classList.add('lock'); if (fresh) wv.scrollTop = 0; document.title = `${wName(n)} · vicemoji`;
     if (push) history[fresh ? 'pushState' : 'replaceState']({}, '', '/wallpapers/' + wKey(n));
@@ -172,21 +178,28 @@ fetch('/data.json').then((r) => r.json()).then((D) => {
     if (push) history.pushState({}, '', '/wallpapers');
   }
   const step = (d) => { if (W.length) open(W[(W.indexOf(cur) + d + W.length) % W.length]); };
-  $('wv-dl').onclick = async () => { try { save(await grab(wSrc(cur)), `${cur}.png`); flash($('wv-dl'), 'saved'); } catch { flash($('wv-dl'), 'that did not work'); } };
+  [...sizes.children].forEach((b) => (b.onclick = () => { Z = b.dataset.s; open(cur, false, wvImg); }));
+  $('wv-dl').onclick = async () => { try { if (Z === 'up') save(await png(wSrc(cur, 'up')), `${cur}-1024x2048.png`); else save(await grab(wSrc(cur)), `${cur}.png`); flash($('wv-dl'), 'saved'); } catch { flash($('wv-dl'), 'that did not work'); } };
   $('wv-link').onclick = async () => { await copyText(location.origin + '/wallpapers/' + wKey(cur)); flash($('wv-link'), 'link copied'); };
   $('wv-x').onclick = () => close(); $('wv-prev').onclick = () => step(-1); $('wv-next').onclick = () => step(1);
   swipe(wvPic, step); wvImg.draggable = false;
-  // download all: one zip with every game file
-  const all = $('all-btn');
-  all.onclick = async () => {
-    all.disabled = true;
-    try {
-      const files = [];
-      for (const n of W) { all.textContent = `packing ${files.length + 1} / ${W.length}`; files.push({ name: `${n}.png`, data: new Uint8Array(await (await grab(wSrc(n))).arrayBuffer()) }); }
-      save(zip(files), 'vicemoji-wallpapers.zip'); all.textContent = 'saved';
-    } catch { all.textContent = 'that did not work, try again'; }
-    setTimeout(() => { all.textContent = 'download all'; all.disabled = false; }, 1600);
-  };
+  // download all: one zip per size. the upscales go in as webp (26 pngs of that size would be about 90 mb)
+  const all = $('all-btn'), menu = $('all-menu'), shut = () => { menu.hidden = true; all.setAttribute('aria-expanded', 'false'); };
+  for (const [key, label, info, kind, ext] of [['wallpapers-upscaled', 'upscaled', `webp · 1024 × 2048 · ${W.length}`, 'up', 'webp'], ['wallpapers', 'game files', `png · 512 × 1024 · ${W.length}`, 'game', 'png']]) {
+    const b = el('button'); b.type = 'button'; b.append(label, el('span', '', info));
+    b.onclick = async () => {
+      shut(); all.disabled = true;
+      try {
+        const files = [];
+        for (const n of W) { all.textContent = `packing ${files.length + 1} / ${W.length}`; files.push({ name: `${n}.${ext}`, data: new Uint8Array(await (await grab(wSrc(n, kind))).arrayBuffer()) }); }
+        save(zip(files), `vicemoji-${key}.zip`); all.textContent = 'saved';
+      } catch { all.textContent = 'that did not work, try again'; }
+      setTimeout(() => { all.textContent = 'download all'; all.disabled = false; }, 1600);
+    };
+    menu.append(b);
+  }
+  all.onclick = (e) => { e.stopPropagation(); if (menu.hidden) { menu.hidden = false; all.setAttribute('aria-expanded', 'true'); } else shut(); };
+  addEventListener('click', (e) => { if (!menu.hidden && !menu.contains(e.target)) shut(); });
   addEventListener('keydown', (e) => {
     if (wv.hidden) return;
     if (e.key === 'Escape') close(); if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1);

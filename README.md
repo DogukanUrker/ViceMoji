@@ -11,7 +11,7 @@ the memoji-style contact avatars from GTA VI's in-game phone, in every format.
 - **16 avatars**, each as a square, a circle with transparent corners, a cut-out head, on any background colour you pick, as svg, as the big upscale, and as the original 128 px game file where a copy exists. every avatar has its own link, and every format can be downloaded for all of them at once as a zip.
 - **a wallpaper maker** at `/wallpaper`: pick a few avatars, a layout and a size, and download a phone or desktop wallpaper in their colours.
 - **every contact picture in the game files**: all 82 `contact_*` textures as a wall of square tiles, with the round picture and the real 128 × 128 game file one tap away. the upscales are made here (`tools/build_contacts.py`): fine detail like faces and small text is partly the model's guess. the game stores the pictures round, so in the square version the round middle is the game's picture and the four corners are painted by an image model (`tools/square_contacts.py`).
-- **the phone's wallpapers** at `/wallpapers`: the 26 home screen backgrounds of the in-game phone (`phone_home_background_*`), as the game stores them: 512 × 1024 png. one tap to download, or all at once as a zip.
+- **the phone's wallpapers** at `/wallpapers`: the 26 home screen backgrounds of the in-game phone (`phone_home_background_*`), as the game stores them (512 × 1024 png) and upscaled here to 1024 × 2048 (`tools/build_wallpapers.py`): in the upscale, fine detail is partly the model's guess. one tap to download, or all at once as a zip.
 - **the phone** at `/phone`: the contacts app of the in-game phone, rebuilt from screenshots of the game, with every contact picture in it.
 - **a call screen maker** at `/call`: the game's call screen with any name, picture and wallpaper, as a png.
 - **a generator (experimental)**: make your own avatar in the same style. it needs a gpu, so it only runs locally. see below.
@@ -37,6 +37,7 @@ gives `avatars` (id, label, background colour, file names), `contacts` (the 82 g
 | contact, square | `/contacts/sq/<name>.webp` (1024 px), `/contacts/sq/thumb/<name>.webp` (480 px) |
 | contact, round | `/contacts/up/<name>.webp` (1024 px), `/contacts/up/thumb/<name>.webp` (384 px) |
 | contact, game file | `/contacts/<name>.png` (128 px) |
+| phone wallpaper, upscaled | `/wallpapers/img/up/<name>.webp` (1024 × 2048) |
 | phone wallpaper, game file | `/wallpapers/img/<name>.png` (512 × 1024), `/wallpapers/img/thumb/<name>.webp` (384 px wide) |
 | a page per picture | `/<id>`, `/contact/<name without contact_>` and `/wallpapers/<number, or jason / lucia>` |
 
