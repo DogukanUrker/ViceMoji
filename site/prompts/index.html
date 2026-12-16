@@ -43,11 +43,13 @@ main { --gut: max(16px, calc((100% - 760px) / 2)); }
 .picks img { position: absolute; left: 8%; right: 8%; bottom: 0; width: 84%; height: 84%; object-fit: contain; object-position: 50% 100%; }
 .picks button.on { box-shadow: inset 0 0 0 4px #fff; }
 .picks button:not(.on) img { opacity: .55; }
-/* examples: the photo, then what came out */
-.ex { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
-.ex figure { margin: 0; }
-.ex img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; border-radius: 14px; background: #111; }
-.ex figcaption { color: var(--dim); font-size: 13px; padding: 5px 2px 0; }
+/* examples: what came out. a row of four, on phones a row to swipe */
+.shots { margin: 22px var(--gut) 0; }
+.ex { display: flex; align-items: flex-start; gap: 8px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; }
+.ex::-webkit-scrollbar { display: none; }
+.ex img { flex: 1 1 0; min-width: 0; height: auto; aspect-ratio: 1; object-fit: cover; display: block; border-radius: 14px; background: #111; scroll-snap-align: start; }
+@media (max-width: 560px) { .ex img { flex: 0 0 40%; } }
+.shots .cap { color: var(--dim); font-size: 13px; margin: 8px 0 0; }
 .note { color: var(--dim); font-size: 13.5px; margin: 34px var(--gut) 0; }
 footer { margin-top: 48px; padding-top: 34px; }
 </style>
@@ -60,6 +62,11 @@ footer { margin-top: 48px; padding-top: 34px; }
   <h1><a href="/"><img src="/favicon.png" alt="">vicemoji <span>make yours</span></a></h1>
 </header>
 <p class="lead">turn a photo of you into a contact avatar like the ones in the game. paste one of these prompts into ChatGPT or Gemini, with your photo.</p>
+
+<section class="shots" aria-label="examples">
+  <div class="ex" id="ex"></div>
+  <p class="cap">made with these prompts in ChatGPT and Gemini. every run comes out a little different.</p>
+</section>
 
 <section class="step">
   <h2>with a style picture<small>works best. pick the avatar whose look you want, download it, and give it to the app with your photo.</small></h2>
@@ -76,10 +83,6 @@ footer { margin-top: 48px; padding-top: 34px; }
   <div class="row"><button type="button" class="main" data-copy="pb">copy prompt</button></div>
 </section>
 
-<section class="step" id="examples" hidden>
-  <h2>examples<small>made with these prompts. every run comes out a little different.</small></h2>
-  <div class="ex" id="ex"></div>
-</section>
 
 <p class="note">the pictures are made by ChatGPT or Gemini, not by this site, and they change every time. a clear photo from the front, in good light, works best. your photo goes to the app you use, never to us.</p>
 
@@ -91,18 +94,15 @@ footer { margin-top: 48px; padding-top: 34px; }
 <script>
 const $ = (id) => document.getElementById(id);
 const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
-// examples, when there are some: [photo, result, caption]. files in /prompts/ex/
-const EXAMPLES = [];
+// examples: what came out of the prompts, files in /prompts/ex/
+const EXAMPLES = ['1.webp', '2.webp', '3.webp', '4.webp'];
 const copyText = async (text) => {
   try { await navigator.clipboard.writeText(text); }
   catch { const t = el('textarea'); t.value = text; t.style.cssText = 'position:fixed;opacity:0'; document.body.append(t); t.select(); try { document.execCommand('copy'); } catch {} t.remove(); }
 };
 function flash(b, text) { const old = b.dataset.label || b.textContent; b.dataset.label = old; b.textContent = text; clearTimeout(b._t); b._t = setTimeout(() => (b.textContent = b.dataset.label), 1400); }
 for (const b of document.querySelectorAll('[data-copy]')) b.onclick = async () => { await copyText($(b.dataset.copy).textContent.trim()); flash(b, 'copied'); };
-if (EXAMPLES.length) {
-  $('examples').hidden = false;
-  for (const [photo, result, cap] of EXAMPLES) for (const [src, c] of [[photo, 'photo'], [result, cap]]) { const f = el('figure'), i = el('img'); i.src = '/prompts/ex/' + src; i.alt = c; i.loading = 'lazy'; f.append(i, el('figcaption', '', c)); $('ex').append(f); }
-}
+for (const f of EXAMPLES) { const i = el('img'); i.src = '/prompts/ex/' + f; i.alt = 'an avatar made with these prompts'; i.width = i.height = 800; $('ex').append(i); }
 // the style picture: one of the 16 avatars, the square file. a link can pick one: /prompts?a=lucia
 fetch('/data.json').then((r) => r.json()).then((D) => {
   const A = D.avatars, q = new URLSearchParams(location.search).get('a');
