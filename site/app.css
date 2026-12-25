@@ -56,9 +56,9 @@ p.lead code { color: #bbb; }
 .grid[data-mode="circle"] .ph img { object-position: 50% 50%; border-radius: 50%; aspect-ratio: 1; width: auto; max-width: 100%; margin: 0 auto; }
 /* the links to the other pages are tiles of the same wall: a name of two words on two lines, the picture lower */
 .more { margin-top: 52px; }
-/* five tiles: on phones the first one, make yours, runs across both columns. on wider screens all five sit in one row */
-.more .tile:first-child { grid-column: span 2; aspect-ratio: 2 / 1; }
-@media (min-width: 700px) { .more { --cols: 5; } .more .tile:first-child { grid-column: auto; aspect-ratio: 1; } }
+/* six tiles: on phones the first two, make yours and emojis, run across both columns. on wider screens all six sit in one row */
+.more .tile:nth-child(-n+2) { grid-column: span 2; aspect-ratio: 2 / 1; }
+@media (min-width: 700px) { .more { --cols: 6; } .more .tile:nth-child(-n+2) { grid-column: auto; aspect-ratio: 1; } }
 .more .tile .nm { white-space: normal; }
 .more .tile .ph { top: 34%; left: 6%; right: 6%; }
 .more .tile picture { display: contents; }

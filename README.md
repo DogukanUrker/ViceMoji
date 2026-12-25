@@ -12,6 +12,7 @@ the memoji-style contact avatars from GTA VI's in-game phone, in every format.
 - **a wallpaper maker** at `/wallpaper`: pick a few avatars, a layout and a size, and download a phone or desktop wallpaper in their colours.
 - **every contact picture in the game files**: all 82 `contact_*` textures as a wall of square tiles, with the round picture and the real 128 × 128 game file one tap away. the upscales are made here (`tools/build_contacts.py`): fine detail like faces and small text is partly the model's guess. the game stores the pictures round, so in the square version the round middle is the game's picture and the four corners are painted by an image model (`tools/square_contacts.py`).
 - **the phone's wallpapers** at `/wallpapers`: the 26 home screen backgrounds of the in-game phone (`phone_home_background_*`), as the game stores them (512 × 1024 png) and upscaled here to 1024 × 2048 (`tools/build_wallpapers.py`): in the upscale, fine detail is partly the model's guess. one tap to download, or all at once as a zip.
+- **the emojis** at `/emojis`: 124 emojis from the game files, stored there at 64 × 64. upscaled here to 1024 px and traced to svg (`tools/build_emojis.py`), one by one or as zips: png, svg, game files, Discord and Slack, Telegram, stickers.
 - **make yours** at `/prompts`: two prompts for ChatGPT and Gemini that turn a photo of you into an avatar in this style, one with an avatar from here as the style picture.
 - **the phone** at `/phone`: the contacts app of the in-game phone, rebuilt from screenshots of the game, with every contact picture in it.
 - **a call screen maker** at `/call`: the game's call screen with any name, picture and wallpaper, as a png.
@@ -27,7 +28,7 @@ everything on the site is a plain file, so it works as a small free api. no key,
 https://vicemoji.dogukanurker.com/data.json
 ```
 
-gives `avatars` (id, label, background colour, file names), `contacts` (the 82 game texture names) and `wallpapers` (the 26 game texture names). from there:
+gives `avatars` (id, label, background colour, file names), `contacts` (the 82 game texture names) `wallpapers` (the 26 game texture names) and `emojis` (id, name, group). from there:
 
 | what | address |
 |---|---|
@@ -40,7 +41,9 @@ gives `avatars` (id, label, background colour, file names), `contacts` (the 82 g
 | contact, game file | `/contacts/<name>.png` (128 px) |
 | phone wallpaper, upscaled | `/wallpapers/img/up/<name>.webp` (1024 × 2048) |
 | phone wallpaper, game file | `/wallpapers/img/<name>.png` (512 × 1024), `/wallpapers/img/thumb/<name>.webp` (384 px wide) |
-| a page per picture | `/<id>`, `/contact/<name without contact_>` and `/wallpapers/<number, or jason / lucia>` |
+| emoji | `/emojis/img/up/<id>.webp` (1024 px), `/emojis/img/thumb/<id>.webp` (192 px), `/emojis/img/svg/<id>.svg` |
+| emoji, game file | `/emojis/img/game/<id>.png` (64 px) |
+| a page per picture | `/<id>`, `/contact/<name without contact_>` `/wallpapers/<number, or jason / lucia>` and `/emojis/<id>` |
 
 example, a discord bot that posts Lucia: `https://vicemoji.dogukanurker.com/avatars/lucia/circle.png`.
 

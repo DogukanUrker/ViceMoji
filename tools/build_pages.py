@@ -9,11 +9,13 @@
   site/contact/<name>.html              the same for every contact picture, with site/contacts/up/og/<name>.jpg
   site/wallpapers/<short name>.html     a copy of site/wallpapers/index.html for every phone wallpaper, with
                                         site/wallpapers/img/og/<name>.jpg, and site/wallpapers/og.jpg for the page itself
+  site/emojis/<name>.html               a copy of site/emojis/index.html for every emoji, with
+                                        site/emojis/img/og/<name>.jpg, and site/emojis/og.jpg for the page itself
   site/sitemap.xml, site/robots.txt     every page, for search engines
 
     python tools/build_pages.py /path/to/Inter-variable.ttf [ids...]
 
-run it again after every change to site/index.html, site/wallpapers/index.html or data.json.
+run it again after every change to site/index.html, site/wallpapers/index.html, site/emojis/index.html or data.json.
 needs pillow and the Inter variable font (https://github.com/rsms/inter, OFL).
 """
 import os, re, sys, json, html
@@ -134,6 +136,33 @@ def walls_og(names):
     f = font(196, 900); dr.text((W / 2, 300 + (H - 300) / 2 + 8), 'wallpapers', font=f, fill=(255, 255, 255), anchor='mm')
     im.save(os.path.join(SITE, 'wallpapers', 'og.jpg'), quality=88, optimize=True)
 
+def emoji_page(e, shell):
+    # the emoji big on the right, its name on black next to it
+    n, name = e['id'], e['name']; d = os.path.join(SITE, 'emojis', 'img'); os.makedirs(os.path.join(d, 'og'), exist_ok=True)
+    W, H = 1200, 630
+    im = Image.new('RGB', (W, H), (0, 0, 0)); dr = ImageDraw.Draw(im)
+    ph = Image.open(os.path.join(d, 'up', n + '.webp')).convert('RGBA').resize((480, 480), Image.LANCZOS)
+    im.paste(ph, (W - 65 - 480, 75), ph)
+    room = W - 65 - 480 - 64 - 30; size = 170
+    while size > 50 and font(size, 900).getlength(name) > room: size -= 4
+    dr.text((60, 350), name, font=font(size, 900), fill=(255, 255, 255), anchor='ls')
+    dr.text((64, 420), 'vicemoji', font=font(54, 800), fill=(255, 255, 255), anchor='ls')
+    dr.text((64, 566), 'emoji · png · svg · sticker', font=font(30, 600), fill=(150, 150, 150), anchor='ls')
+    im.save(os.path.join(d, 'og', n + '.jpg'), quality=88, optimize=True)
+    s = meta(shell, f'{name} emoji · vicemoji', f'the {name} emoji from GTA VI: png up to 1024 px, svg, sticker and the 64 px game file. free to download.',
+             f'the {name} emoji from the game next to its name', f'{URL}/emojis/img/og/{n}.jpg', f'{URL}/emojis/{n}')
+    open(os.path.join(SITE, 'emojis', n + '.html'), 'w', encoding='utf8').write(s)
+
+def emojis_og(ids):
+    # the share picture of the emojis page: two rows of eight, the word under them
+    W, H = 1200, 630
+    im = Image.new('RGB', (W, H), (0, 0, 0)); dr = ImageDraw.Draw(im)
+    for i, n in enumerate(ids[:16]):
+        e = Image.open(os.path.join(SITE, 'emojis', 'img', 'up', n + '.webp')).convert('RGBA').resize((122, 122), Image.LANCZOS)
+        im.paste(e, (i % 8 * 145 + 32, i // 8 * 148 + 34), e)
+    dr.text((W / 2, 330 + (H - 330) / 2 + 8), 'emojis', font=font(230, 900), fill=(255, 255, 255), anchor='mm')
+    im.save(os.path.join(SITE, 'emojis', 'og.jpg'), quality=90, optimize=True)
+
 data = json.load(open(os.path.join(SITE, 'data.json'), encoding='utf8'))
 shell = open(os.path.join(SITE, 'index.html'), encoding='utf8').read()
 for a in data['avatars']:
@@ -151,12 +180,17 @@ if not ONLY:
     numbered = [n for n in data.get('wallpapers', []) if re.search(r'background_\d', n)]
     if numbered: walls_og(numbered[4:12])
     print(len(data.get('wallpapers', [])), 'wallpaper pages')
+    eshell = open(os.path.join(SITE, 'emojis', 'index.html'), encoding='utf8').read()
+    for e in data.get('emojis', []): emoji_page(e, eshell)
+    emojis_og(['joy', 'fire', 'swearing', 'devil_purple', 'intimacy_action03', 'mind_blown', 'sunglasses', 'cash_bag',
+               'police_officer', 'clown', 'heart_broken', 'water_pistol', 'money', 'temperament_crack02', 'poop', 'party'])
+    print(len(data.get('emojis', [])), 'emoji pages')
 
 # sitemap and robots, so search engines find every avatar page
 if not ONLY:
     import datetime
     day = datetime.date.today().isoformat()
-    urls = [URL + '/'] + [f"{URL}/{a['id']}" for a in data['avatars']] + [URL + '/wallpaper', URL + '/wallpapers', URL + '/prompts', URL + '/phone', URL + '/call', URL + '/about', URL + '/generator'] + [f"{URL}/contact/{n.replace('contact_', '')}" for n in data['contacts']] + [f"{URL}/wallpapers/{wall_key(n)}" for n in data.get('wallpapers', [])]
+    urls = [URL + '/'] + [f"{URL}/{a['id']}" for a in data['avatars']] + [URL + '/wallpaper', URL + '/wallpapers', URL + '/emojis', URL + '/prompts', URL + '/phone', URL + '/call', URL + '/about', URL + '/generator'] + [f"{URL}/contact/{n.replace('contact_', '')}" for n in data['contacts']] + [f"{URL}/wallpapers/{wall_key(n)}" for n in data.get('wallpapers', [])] + [f"{URL}/emojis/{e['id']}" for e in data.get('emojis', [])]
     xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{u}</loc><lastmod>{day}</lastmod></url>\n' for u in urls) + '</urlset>\n'
     open(os.path.join(SITE, 'sitemap.xml'), 'w', encoding='utf8').write(xml)
     open(os.path.join(SITE, 'robots.txt'), 'w', encoding='utf8').write(f'User-agent: *\nAllow: /\n\nSitemap: {URL}/sitemap.xml\n')

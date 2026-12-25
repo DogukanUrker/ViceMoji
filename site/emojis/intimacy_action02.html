@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>intimacy action 2 emoji · vicemoji</title>
+<meta name="description" content="the intimacy action 2 emoji from GTA VI: png up to 1024 px, svg, sticker and the 64 px game file. free to download.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://vicemoji.dogukanurker.com/emojis/intimacy_action02">
+<meta property="og:type" content="website">
+<meta property="og:title" content="intimacy action 2 emoji · vicemoji">
+<meta property="og:description" content="the intimacy action 2 emoji from GTA VI: png up to 1024 px, svg, sticker and the 64 px game file. free to download.">
+<meta property="og:image" content="https://vicemoji.dogukanurker.com/emojis/img/og/intimacy_action02.jpg">
+<meta property="og:url" content="https://vicemoji.dogukanurker.com/emojis/intimacy_action02">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="intimacy action 2 emoji · vicemoji">
+<meta name="twitter:description" content="the intimacy action 2 emoji from GTA VI: png up to 1024 px, svg, sticker and the 64 px game file. free to download.">
+<meta name="twitter:image:alt" content="the intimacy action 2 emoji from the game next to its name">
+<meta name="twitter:image" content="https://vicemoji.dogukanurker.com/emojis/img/og/intimacy_action02.jpg">
+<link rel="stylesheet" href="/app.css">
+<style>
+/* the game's emojis: one more wall, small tiles on black. the page shares the main page's styles (app.css) */
+h1 span { color: var(--dim); font-weight: 600; }
+.wbar { position: sticky; top: 0; z-index: 6; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px var(--gut); background: #000; }
+/* the groups: on phones the row is wider than the screen and scrolls sideways */
+.gs { min-width: 0; overflow-x: auto; scrollbar-width: none; border-radius: 999px; }
+.gs::-webkit-scrollbar { display: none; }
+.gs .seg button { white-space: nowrap; }
+.wall { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; padding: 0 max(6px, calc((100% - 1268px) / 2)); min-height: 60vh; align-content: start; }
+@media (min-width: 700px) { .wall { grid-template-columns: repeat(8, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .wall { grid-template-columns: repeat(12, minmax(0, 1fr)); } }
+/* the picture is placed inside the square, not padded: safari adds a padding in % on top of aspect-ratio, so the square grew */
+.em { position: relative; display: block; aspect-ratio: 1; cursor: pointer; }
+.em img { position: absolute; top: 14%; left: 14%; width: 72%; height: 72%; display: block; transition: transform .15s ease; }
+.em:hover img { transform: scale(1.22); }
+.em:focus-visible { outline: 3px solid #fff; outline-offset: -3px; border-radius: 14px; }
+/* an emoji opened: the same full screen view as an avatar, on black */
+#ev { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 20; background: #000; overflow-y: auto; -webkit-overflow-scrolling: touch; display: grid; }
+#ev[hidden] { display: none; }
+#ev .pic { max-width: min(100%, 66vh); overflow: visible; }
+#ev .pic img { top: 50%; left: 50%; width: min(100%, var(--px, 100%)); height: min(100%, var(--px, 100%)); transform: translate(-50%, -50%); -webkit-user-drag: none; user-select: none; -webkit-user-select: none; }
+#ev .side h2 { color: #fff; overflow-wrap: normal; font-size: clamp(40px, 5.4vw, 88px); }
+#ev .hint, #ev .opt { color: #9a9a9a; }
+#ev .act button.main, #ev .act button.main:hover { background: var(--acc); color: #000; }
+@media (max-width: 760px) { #ev .pic { max-width: min(76%, 36vh); } #ev .side h2 { font-size: clamp(36px, 12vw, 58px); } #ev .opt .seg button { padding: 6px 10px; } }
+footer { padding-top: 34px; }
+</style>
+<!-- visit counts (vercel web analytics, no cookies). only loads on the deployed https site -->
+<script>if (location.protocol === 'https:') { window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); }; var s = document.createElement('script'); s.defer = true; s.src = '/_vercel/insights/script.js'; document.head.appendChild(s); }</script>
+</head>
+<body>
+<main>
+<header>
+  <h1><a href="/"><img src="/favicon.png" alt="">vicemoji <span>emojis</span></a></h1>
+</header>
+<p class="lead">124 emojis from the game's own files. tap one to get it as png or svg, or take them all for your chats.</p>
+<div class="wbar"><div class="gs"><div class="seg" id="groups" role="group" aria-label="which emojis"></div></div><div class="all"><button type="button" id="all-btn" aria-haspopup="true" aria-expanded="false">download all</button><div id="all-menu" class="menu" hidden></div></div></div>
+<div class="wall" id="wall"></div>
+<footer>
+  <div class="fbar"><a href="/">all avatars</a><a href="/wallpapers">wallpapers</a><a href="/phone">the phone</a><a href="/about">about</a></div>
+  <p class="fline">fan-made. not affiliated with Rockstar Games.</p>
+</footer>
+</main>
+
+<div id="ev" hidden>
+  <div class="panel">
+    <div class="picwrap"><div class="pic"><img alt=""></div></div>
+    <div class="side">
+      <div class="top">
+        <h2 class="cap"></h2>
+        <span class="nav"><button type="button" id="ev-prev" aria-label="previous emoji"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="ev-next" aria-label="next emoji"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" id="ev-x" aria-label="close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span>
+      </div>
+      <p class="hint sub"></p>
+      <div class="opt"><div class="seg" id="ev-size"></div></div>
+      <div class="act">
+        <button type="button" class="main" id="ev-dl">download png</button>
+        <button type="button" id="ev-copy">copy image</button>
+        <button type="button" id="ev-stk">sticker</button>
+        <button type="button" id="ev-link">copy link</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+// the emojis keep the game's own names as their address, and get a plain name to read
+const $ = (id) => document.getElementById(id);
+const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+const load = (src) => new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = no; im.src = src; });
+const grab = async (src) => { const r = await fetch(src); if (!r.ok) throw new Error(src); return r.blob(); };
+function save(blob, name) {
+  const u = URL.createObjectURL(blob), x = el('a'); x.href = u; x.download = name; document.body.append(x); x.click(); x.remove();
+  setTimeout(() => URL.revokeObjectURL(u), 8000);
+}
+// a button says what happened for a moment, then goes back to its label
+function flash(b, text) { const old = b.dataset.label || b.textContent; b.dataset.label = old; b.textContent = text; clearTimeout(b._t); b._t = setTimeout(() => (b.textContent = b.dataset.label), 1400); }
+const copyText = async (text) => {
+  try { await navigator.clipboard.writeText(text); }
+  catch { const t = el('textarea'); t.value = text; t.style.cssText = 'position:fixed;opacity:0'; document.body.append(t); t.select(); try { document.execCommand('copy'); } catch {} t.remove(); }
+};
+const swipe = (node, go) => {
+  let sx = 0, sy = 0;
+  node.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  node.addEventListener('touchend', (e) => { const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) go(dx < 0 ? 1 : -1); }, { passive: true });
+};
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// the picture flies out of its tile (from) to its place (pic) in the view that opens, like the avatars do
+function fly(from, pic, view, round) {
+  if (calm || !from || !view.animate) return;
+  const a = from.getBoundingClientRect(), b = pic.getBoundingClientRect(); if (a.bottom < 0 || a.top > innerHeight || !b.width) return;
+  const g = el('img'); g.src = from.currentSrc || from.src; g.alt = '';
+  g.style.cssText = `position:fixed;left:0;top:0;width:${b.width}px;height:${b.height}px;object-fit:cover;z-index:26;pointer-events:none;transform-origin:0 0;will-change:transform;border-radius:${round ? '50%' : '0'}`;
+  document.body.append(g); pic.style.visibility = 'hidden';
+  view.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: 'ease-out' });
+  g.animate([{ transform: `translate(${a.left}px, ${a.top}px) scale(${a.width / b.width})` }, { transform: `translate(${b.left}px, ${b.top}px) scale(1)` }], { duration: 400, easing: 'cubic-bezier(.22, .9, .24, 1)', fill: 'forwards' }).onfinish = () => {
+    pic.style.visibility = ''; g.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 140 }).onfinish = () => g.remove();
+  };
+}
+
+// ---------- zip, stored without compression (png and jpg are already packed) ----------
+const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+const crc32 = (u) => { let c = 0xffffffff; for (let i = 0; i < u.length; i++) c = CRC[(c ^ u[i]) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; };
+function zip(files) {
+  const enc = new TextEncoder(), parts = [], central = []; let off = 0;
+  const d = new Date(), date = ((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate(), time = (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1);
+  for (const f of files) {
+    const n = enc.encode(f.name), crc = crc32(f.data), size = f.data.length;
+    const h = new DataView(new ArrayBuffer(30));
+    h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint16(10, time, true); h.setUint16(12, date, true);
+    h.setUint32(14, crc, true); h.setUint32(18, size, true); h.setUint32(22, size, true); h.setUint16(26, n.length, true);
+    parts.push(h.buffer, n, f.data);
+    const c = new DataView(new ArrayBuffer(46));
+    c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true); c.setUint16(12, time, true); c.setUint16(14, date, true);
+    c.setUint32(16, crc, true); c.setUint32(20, size, true); c.setUint32(24, size, true); c.setUint16(28, n.length, true); c.setUint32(42, off, true);
+    central.push(c.buffer, n); off += 30 + n.length + size;
+  }
+  const cs = central.reduce((s, b) => s + b.byteLength, 0), e = new DataView(new ArrayBuffer(22));
+  e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, cs, true); e.setUint32(16, off, true);
+  return new Blob([...parts, ...central, e.buffer], { type: 'application/zip' });
+}
+
+const TITLE = 'emojis · vicemoji';
+const WEBP = (() => { try { return document.createElement('canvas').toDataURL('image/webp').startsWith('data:image/webp'); } catch { return false; } })();
+fetch('/data.json').then((r) => r.json()).then((D) => {
+  const E = D.emojis || [], by = Object.fromEntries(E.map((e) => [e.id, e])), DIR = '/emojis/img/';
+  // four files per emoji: the small one for the wall, the upscale made here, the traced vector, and the game file
+  const src = (id, kind) => `${DIR}${kind}/${id}.${kind === 'svg' ? 'svg' : kind === 'game' ? 'png' : 'webp'}`;
+  // the upscale on a canvas of S px, with an empty edge of pad px
+  async function draw(id, S, pad = 0, type = 'image/png') {
+    const cv = document.createElement('canvas'); cv.width = cv.height = S; const g = cv.getContext('2d'); g.imageSmoothingQuality = 'high';
+    g.drawImage(await load(src(id, 'up')), pad, pad, S - 2 * pad, S - 2 * pad);
+    return new Promise((ok, no) => cv.toBlob((b) => (b ? ok(b) : no(new Error('blob'))), type, 0.95));
+  }
+  // ---------- the wall, one group or all ----------
+  const wall = $('wall'), groups = $('groups'); let G = 'all', list = E;
+  function fill() {
+    list = G === 'all' ? E : E.filter((e) => e.group === G);
+    wall.replaceChildren(...list.map((e) => {
+      const x = el('a', 'em'), i = el('img'); x.href = '/emojis/' + e.id; x.title = e.name; i.loading = 'lazy'; i.decoding = 'async'; i.alt = e.name; i.width = i.height = 192; i.src = src(e.id, 'thumb');
+      x.append(i); x.onclick = (ev) => { if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button) return; ev.preventDefault(); open(e.id, true, i); }; return x;
+    }));
+    [...groups.children].forEach((b) => b.classList.toggle('on', b.dataset.g === G));
+  }
+  for (const g of ['all', ...new Set(E.map((e) => e.group))]) {
+    const b = el('button', '', g); b.type = 'button'; b.dataset.g = g;
+    b.onclick = () => { G = g; fill(); const s = groups.parentNode; s.scrollTo({ left: b.offsetLeft - (s.clientWidth - b.offsetWidth) / 2, behavior: calm ? 'auto' : 'smooth' }); const top = wall.getBoundingClientRect().top + scrollY - 60; if (scrollY > top) scrollTo(0, top); };
+    groups.append(b);
+  }
+  // ---------- one emoji opened ----------
+  const ev = $('ev'), pic = ev.querySelector('.pic'), img = pic.querySelector('img'), sizes = $('ev-size'); let cur = null, tok = 0, Z = '1024';
+  const HINT = { svg: 'a traced vector. stays sharp at any size.', 64: 'the real game file, 64 × 64. this is all the game stores.' };
+  for (const z of ['1024', '512', '256', '64', 'svg']) { const b = el('button', '', z); b.type = 'button'; b.dataset.s = z; b.onclick = () => { Z = z; open(cur, false); }; sizes.append(b); }
+  function open(id, push = true, from = null) {
+    const fresh = ev.hidden, mine = ++tok, other = cur !== id; cur = id; const e = by[id], big = src(id, Z === 'svg' ? 'svg' : Z === '64' ? 'game' : 'up');
+    img.alt = e.name; if (fresh || other) img.src = src(id, 'thumb'); load(big).then(() => { if (mine === tok) img.src = big; }).catch(() => {});
+    pic.style.setProperty('--px', /^(256|512)$/.test(Z) ? Z + 'px' : '100%'); img.classList.toggle('px', Z === '64');
+    ev.querySelector('.cap').textContent = e.name; ev.querySelector('.sub').textContent = HINT[Z] || 'upscaled here from the 64 px game file. transparent background.';
+    $('ev-dl').dataset.label = $('ev-dl').textContent = Z === 'svg' ? 'download svg' : 'download png';
+    [...sizes.children].forEach((b) => b.classList.toggle('on', b.dataset.s === Z));
+    ev.hidden = false; document.body.classList.add('lock'); if (fresh) ev.scrollTop = 0; document.title = `${e.name} · vicemoji`;
+    if (push) history[fresh ? 'pushState' : 'replaceState']({}, '', '/emojis/' + id);
+    if (fresh) fly(from, img, ev, false);
+  }
+  function close(push = true) {
+    if (ev.hidden) return;
+    ev.hidden = true; tok++; document.body.classList.remove('lock'); document.title = TITLE;
+    if (push) history.pushState({}, '', '/emojis');
+  }
+  const step = (d) => { const L = list.includes(by[cur]) ? list : E; open(L[(L.indexOf(by[cur]) + d + L.length) % L.length].id); };
+  const say = async (b, done, job) => { try { await job(); flash(b, done); } catch { flash(b, 'that did not work'); } };
+  const pngNow = () => (Z === '64' ? grab(src(cur, 'game')) : draw(cur, Z === 'svg' ? 1024 : +Z));
+  $('ev-dl').onclick = () => say($('ev-dl'), 'saved', async () => (Z === 'svg' ? save(await grab(src(cur, 'svg')), `${cur}.svg`) : save(await pngNow(), `${cur}-${Z}.png`)));
+  // safari only allows the clipboard inside the tap, so it gets the promise and not the finished picture
+  $('ev-copy').onclick = () => say($('ev-copy'), 'copied', () => navigator.clipboard.write([new ClipboardItem({ 'image/png': pngNow() })]));
+  if (!navigator.clipboard || !window.ClipboardItem) $('ev-copy').hidden = true;
+  $('ev-stk').onclick = () => say($('ev-stk'), 'saved', async () => save(await draw(cur, 512, 16, WEBP ? 'image/webp' : 'image/png'), `${cur}-sticker.${WEBP ? 'webp' : 'png'}`));
+  $('ev-link').onclick = () => say($('ev-link'), 'link copied', () => copyText(location.origin + '/emojis/' + cur));
+  $('ev-x').onclick = () => close(); $('ev-prev').onclick = () => step(-1); $('ev-next').onclick = () => step(1);
+  swipe(pic, step); img.draggable = false;
+  // ---------- download all: a zip per use ----------
+  const all = $('all-btn'), menu = $('all-menu'), shut = () => { menu.hidden = true; all.setAttribute('aria-expanded', 'false'); };
+  const file = (kind) => (e) => grab(src(e.id, kind)), wx = WEBP ? 'webp' : 'png';
+  const PACKS = [
+    ['the files', [['png', 'png', '512 px', (e) => draw(e.id, 512), 'png'], ['svg', 'svg', 'vector', file('svg'), 'svg'], ['game-files', 'game files', 'png · 64', file('game'), 'png']]],
+    ['for chats', [['discord', 'discord and slack', 'png · 128', (e) => draw(e.id, 128), 'png', 'gta_'], ['telegram-emoji', 'telegram emoji', `${wx} · 100`, (e) => draw(e.id, 100, 0, 'image/' + wx), wx], ['stickers', 'stickers', `${wx} · 512`, (e) => draw(e.id, 512, 16, 'image/' + wx), wx]]],
+  ];
+  PACKS.forEach(([title, packs], n) => {
+    if (n) menu.append(el('hr')); menu.append(el('small', '', title));
+    for (const [key, name, info, get, ext, pre = ''] of packs) {
+      const b = el('button'); b.type = 'button'; b.append(name, el('span', '', info));
+      b.onclick = async () => {
+        shut(); all.disabled = true;
+        try {
+          const files = [];
+          for (const e of E) { all.textContent = `packing ${files.length + 1} / ${E.length}`; files.push({ name: `${pre}${e.id}.${ext}`, data: new Uint8Array(await (await get(e)).arrayBuffer()) }); }
+          save(zip(files), `vicemoji-emojis-${key}.zip`); all.textContent = 'saved';
+        } catch { all.textContent = 'try again'; }
+        setTimeout(() => { all.textContent = 'download all'; all.disabled = false; }, 1600);
+      };
+      menu.append(b);
+    }
+  });
+  all.onclick = (e) => { e.stopPropagation(); if (menu.hidden) { menu.hidden = false; all.setAttribute('aria-expanded', 'true'); } else shut(); };
+  addEventListener('click', (e) => { if (!menu.hidden && !menu.contains(e.target)) shut(); });
+  addEventListener('keydown', (e) => { if (ev.hidden) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); });
+  fill();
+  // every emoji has its own address: /emojis/fire
+  const route = () => { const id = location.pathname.replace(/^\/+|\/+$|\.html$/g, '').replace(/^emojis\/?/, ''); if (by[id]) open(id, false); else close(false); };
+  addEventListener('popstate', route); route();
+});
+</script>
+</body>
+</html>

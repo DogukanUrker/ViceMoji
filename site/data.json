@@ -818,5 +818,627 @@
   "phone_home_background_22",
   "phone_home_background_23",
   "phone_home_background_24"
+ ],
+ "emojis": [
+  {
+   "id": "smile",
+   "name": "smile",
+   "group": "faces"
+  },
+  {
+   "id": "smile_wide",
+   "name": "smile wide",
+   "group": "faces"
+  },
+  {
+   "id": "happy",
+   "name": "happy",
+   "group": "faces"
+  },
+  {
+   "id": "blushing",
+   "name": "blushing",
+   "group": "faces"
+  },
+  {
+   "id": "wink",
+   "name": "wink",
+   "group": "faces"
+  },
+  {
+   "id": "sunglasses",
+   "name": "sunglasses",
+   "group": "faces"
+  },
+  {
+   "id": "joy",
+   "name": "joy",
+   "group": "faces"
+  },
+  {
+   "id": "grinning",
+   "name": "grinning",
+   "group": "faces"
+  },
+  {
+   "id": "excited",
+   "name": "excited",
+   "group": "faces"
+  },
+  {
+   "id": "face_tongue",
+   "name": "face tongue",
+   "group": "faces"
+  },
+  {
+   "id": "face_hearts",
+   "name": "face hearts",
+   "group": "faces"
+  },
+  {
+   "id": "face_kiss",
+   "name": "face kiss",
+   "group": "faces"
+  },
+  {
+   "id": "silly",
+   "name": "upside down",
+   "group": "faces"
+  },
+  {
+   "id": "mischievous",
+   "name": "mischievous",
+   "group": "faces"
+  },
+  {
+   "id": "drool",
+   "name": "drool",
+   "group": "faces"
+  },
+  {
+   "id": "money",
+   "name": "money",
+   "group": "faces"
+  },
+  {
+   "id": "party",
+   "name": "party",
+   "group": "faces"
+  },
+  {
+   "id": "halo",
+   "name": "halo",
+   "group": "faces"
+  },
+  {
+   "id": "halo_high",
+   "name": "high halo",
+   "group": "faces"
+  },
+  {
+   "id": "halo_angel",
+   "name": "angel",
+   "group": "faces"
+  },
+  {
+   "id": "mind_blown",
+   "name": "mind blown",
+   "group": "faces"
+  },
+  {
+   "id": "shocked",
+   "name": "shocked",
+   "group": "faces"
+  },
+  {
+   "id": "worry",
+   "name": "worry",
+   "group": "faces"
+  },
+  {
+   "id": "sad",
+   "name": "sad",
+   "group": "faces"
+  },
+  {
+   "id": "cry",
+   "name": "cry",
+   "group": "faces"
+  },
+  {
+   "id": "annoyed_low",
+   "name": "annoyed",
+   "group": "faces"
+  },
+  {
+   "id": "expressionless",
+   "name": "expressionless",
+   "group": "faces"
+  },
+  {
+   "id": "grimacing",
+   "name": "grimacing",
+   "group": "faces"
+  },
+  {
+   "id": "shush",
+   "name": "shush",
+   "group": "faces"
+  },
+  {
+   "id": "sleep",
+   "name": "sleep",
+   "group": "faces"
+  },
+  {
+   "id": "annoyed_med",
+   "name": "angry",
+   "group": "faces"
+  },
+  {
+   "id": "swearing",
+   "name": "swearing",
+   "group": "faces"
+  },
+  {
+   "id": "devil_purple",
+   "name": "devil purple",
+   "group": "faces"
+  },
+  {
+   "id": "devil_red",
+   "name": "devil red",
+   "group": "faces"
+  },
+  {
+   "id": "clown",
+   "name": "clown",
+   "group": "faces"
+  },
+  {
+   "id": "skull",
+   "name": "skull",
+   "group": "faces"
+  },
+  {
+   "id": "alien",
+   "name": "alien",
+   "group": "faces"
+  },
+  {
+   "id": "poop",
+   "name": "poop",
+   "group": "faces"
+  },
+  {
+   "id": "smiling_moon",
+   "name": "smiling moon",
+   "group": "faces"
+  },
+  {
+   "id": "thumbs_up",
+   "name": "thumbs up",
+   "group": "hands"
+  },
+  {
+   "id": "thumbs_down",
+   "name": "thumbs down",
+   "group": "hands"
+  },
+  {
+   "id": "fist",
+   "name": "fist",
+   "group": "hands"
+  },
+  {
+   "id": "flex",
+   "name": "flex",
+   "group": "hands"
+  },
+  {
+   "id": "high_five",
+   "name": "high five",
+   "group": "hands"
+  },
+  {
+   "id": "wave",
+   "name": "wave",
+   "group": "hands"
+  },
+  {
+   "id": "okhand",
+   "name": "ok hand",
+   "group": "hands"
+  },
+  {
+   "id": "rock_hand",
+   "name": "rock hand",
+   "group": "hands"
+  },
+  {
+   "id": "middle_finger",
+   "name": "middle finger",
+   "group": "hands"
+  },
+  {
+   "id": "praying",
+   "name": "praying",
+   "group": "hands"
+  },
+  {
+   "id": "raise_hands",
+   "name": "raise hands",
+   "group": "hands"
+  },
+  {
+   "id": "point_up",
+   "name": "point up",
+   "group": "hands"
+  },
+  {
+   "id": "point_down",
+   "name": "point down",
+   "group": "hands"
+  },
+  {
+   "id": "point_left",
+   "name": "point left",
+   "group": "hands"
+  },
+  {
+   "id": "point_right",
+   "name": "point right",
+   "group": "hands"
+  },
+  {
+   "id": "nails",
+   "name": "nails",
+   "group": "hands"
+  },
+  {
+   "id": "heart",
+   "name": "heart",
+   "group": "hearts"
+  },
+  {
+   "id": "heart_plus",
+   "name": "heart plus",
+   "group": "hearts"
+  },
+  {
+   "id": "heart_broken",
+   "name": "heart broken",
+   "group": "hearts"
+  },
+  {
+   "id": "heart_destroyed",
+   "name": "heart destroyed",
+   "group": "hearts"
+  },
+  {
+   "id": "green_heart",
+   "name": "green heart",
+   "group": "hearts"
+  },
+  {
+   "id": "black_heart",
+   "name": "black heart",
+   "group": "hearts"
+  },
+  {
+   "id": "black_heart_broken",
+   "name": "black heart broken",
+   "group": "hearts"
+  },
+  {
+   "id": "kiss",
+   "name": "kiss",
+   "group": "hearts"
+  },
+  {
+   "id": "lips",
+   "name": "lips",
+   "group": "hearts"
+  },
+  {
+   "id": "intimacy_golden",
+   "name": "golden heart",
+   "group": "hearts"
+  },
+  {
+   "id": "intimacy_hug_kiss",
+   "name": "hug and kiss",
+   "group": "hearts"
+  },
+  {
+   "id": "intimacy_action01",
+   "name": "intimacy action 1",
+   "group": "hearts"
+  },
+  {
+   "id": "intimacy_action02",
+   "name": "intimacy action 2",
+   "group": "hearts"
+  },
+  {
+   "id": "intimacy_action03",
+   "name": "intimacy action 3",
+   "group": "hearts"
+  },
+  {
+   "id": "relationship04",
+   "name": "relationship 4",
+   "group": "hearts"
+  },
+  {
+   "id": "relationship03",
+   "name": "relationship 3",
+   "group": "hearts"
+  },
+  {
+   "id": "relationship02",
+   "name": "relationship 2",
+   "group": "hearts"
+  },
+  {
+   "id": "relationship01",
+   "name": "relationship 1",
+   "group": "hearts"
+  },
+  {
+   "id": "relationship_broken01",
+   "name": "relationship broken 1",
+   "group": "hearts"
+  },
+  {
+   "id": "relationship_broken02",
+   "name": "relationship broken 2",
+   "group": "hearts"
+  },
+  {
+   "id": "relationship_very_positive",
+   "name": "relationship very positive",
+   "group": "hearts"
+  },
+  {
+   "id": "relationship_positive",
+   "name": "relationship positive",
+   "group": "hearts"
+  },
+  {
+   "id": "relationship_negative",
+   "name": "relationship negative",
+   "group": "hearts"
+  },
+  {
+   "id": "relationship_very_negative",
+   "name": "relationship very negative",
+   "group": "hearts"
+  },
+  {
+   "id": "temperament_very_positive",
+   "name": "mood very positive",
+   "group": "moods"
+  },
+  {
+   "id": "temperament05",
+   "name": "mood 5",
+   "group": "moods"
+  },
+  {
+   "id": "temperament04",
+   "name": "mood 4",
+   "group": "moods"
+  },
+  {
+   "id": "temperament_positive",
+   "name": "mood positive",
+   "group": "moods"
+  },
+  {
+   "id": "temperament_small_positive",
+   "name": "mood small positive",
+   "group": "moods"
+  },
+  {
+   "id": "temperament03",
+   "name": "mood 3",
+   "group": "moods"
+  },
+  {
+   "id": "temperament02",
+   "name": "mood 2",
+   "group": "moods"
+  },
+  {
+   "id": "temperament_negative",
+   "name": "mood negative",
+   "group": "moods"
+  },
+  {
+   "id": "temperament01",
+   "name": "mood 1",
+   "group": "moods"
+  },
+  {
+   "id": "temperament_very_negative",
+   "name": "mood very negative",
+   "group": "moods"
+  },
+  {
+   "id": "temperament_crack01",
+   "name": "mood crack 1",
+   "group": "moods"
+  },
+  {
+   "id": "temperament_crack02",
+   "name": "mood crack 2",
+   "group": "moods"
+  },
+  {
+   "id": "temperament_irredeemable",
+   "name": "irredeemable",
+   "group": "moods"
+  },
+  {
+   "id": "temperament_inc_irredeemable",
+   "name": "nearly irredeemable",
+   "group": "moods"
+  },
+  {
+   "id": "100",
+   "name": "100",
+   "group": "things"
+  },
+  {
+   "id": "fire",
+   "name": "fire",
+   "group": "things"
+  },
+  {
+   "id": "star",
+   "name": "star",
+   "group": "things"
+  },
+  {
+   "id": "cash_stash",
+   "name": "cash",
+   "group": "things"
+  },
+  {
+   "id": "cash_bag",
+   "name": "cash bag",
+   "group": "things"
+  },
+  {
+   "id": "diamond",
+   "name": "diamond",
+   "group": "things"
+  },
+  {
+   "id": "gun",
+   "name": "gun",
+   "group": "things"
+  },
+  {
+   "id": "knife",
+   "name": "knife",
+   "group": "things"
+  },
+  {
+   "id": "bomb",
+   "name": "bomb",
+   "group": "things"
+  },
+  {
+   "id": "water_pistol",
+   "name": "water pistol",
+   "group": "things"
+  },
+  {
+   "id": "vehicle",
+   "name": "car",
+   "group": "things"
+  },
+  {
+   "id": "police_officer",
+   "name": "police officer",
+   "group": "things"
+  },
+  {
+   "id": "cap",
+   "name": "cap",
+   "group": "things"
+  },
+  {
+   "id": "camera",
+   "name": "camera",
+   "group": "things"
+  },
+  {
+   "id": "beer",
+   "name": "beer",
+   "group": "things"
+  },
+  {
+   "id": "cheers",
+   "name": "cheers",
+   "group": "things"
+  },
+  {
+   "id": "popping_champagne",
+   "name": "popping champagne",
+   "group": "things"
+  },
+  {
+   "id": "burger",
+   "name": "burger",
+   "group": "things"
+  },
+  {
+   "id": "hot_dog",
+   "name": "hot dog",
+   "group": "things"
+  },
+  {
+   "id": "pie",
+   "name": "pie",
+   "group": "things"
+  },
+  {
+   "id": "peach",
+   "name": "peach",
+   "group": "things"
+  },
+  {
+   "id": "eggplant",
+   "name": "eggplant",
+   "group": "things"
+  },
+  {
+   "id": "rose",
+   "name": "rose",
+   "group": "things"
+  },
+  {
+   "id": "tongue",
+   "name": "tongue",
+   "group": "things"
+  },
+  {
+   "id": "eyes",
+   "name": "eyes",
+   "group": "things"
+  },
+  {
+   "id": "sweat",
+   "name": "sweat",
+   "group": "things"
+  },
+  {
+   "id": "ocean",
+   "name": "ocean",
+   "group": "things"
+  },
+  {
+   "id": "snowflake",
+   "name": "snowflake",
+   "group": "things"
+  },
+  {
+   "id": "silver_moon",
+   "name": "silver moon",
+   "group": "things"
+  },
+  {
+   "id": "yellow_moon",
+   "name": "yellow moon",
+   "group": "things"
+  },
+  {
+   "id": "paw_prints",
+   "name": "paw prints",
+   "group": "things"
+  }
  ]
 }
