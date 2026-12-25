@@ -163,6 +163,16 @@ def emojis_og(ids):
     dr.text((W / 2, 330 + (H - 330) / 2 + 8), 'emojis', font=font(230, 900), fill=(255, 255, 255), anchor='mm')
     im.save(os.path.join(SITE, 'emojis', 'og.jpg'), quality=90, optimize=True)
 
+def icons_og(names):
+    # the share picture of the icons page: two rows of eight, the word under them
+    W, H = 1200, 630
+    im = Image.new('RGB', (W, H), (0, 0, 0)); dr = ImageDraw.Draw(im)
+    for i, n in enumerate(names[:16]):
+        e = Image.open(os.path.join(SITE, 'icons', 'png', n + '.png')).convert('RGBA').resize((122, 122), Image.LANCZOS)
+        im.paste(e, (i % 8 * 145 + 32, i // 8 * 148 + 34), e)
+    dr.text((W / 2, 330 + (H - 330) / 2 + 8), 'icons', font=font(230, 900), fill=(255, 255, 255), anchor='mm')
+    im.save(os.path.join(SITE, 'icons', 'og.jpg'), quality=90, optimize=True)
+
 data = json.load(open(os.path.join(SITE, 'data.json'), encoding='utf8'))
 shell = open(os.path.join(SITE, 'index.html'), encoding='utf8').read()
 for a in data['avatars']:
@@ -185,12 +195,15 @@ if not ONLY:
     emojis_og(['joy', 'fire', 'swearing', 'devil_purple', 'intimacy_action03', 'mind_blown', 'sunglasses', 'cash_bag',
                'police_officer', 'clown', 'heart_broken', 'water_pistol', 'money', 'temperament_crack02', 'poop', 'party'])
     print(len(data.get('emojis', [])), 'emoji pages')
+    if os.path.isdir(os.path.join(SITE, 'icons', 'png')):
+        icons_og(['Special-GangOperation-Kingfishers-Yellow', 'LocationStore-Barber', 'Mission-CarMuscle-Pink', 'App-Taxi', 'Special-GangOperation-GuardiaBrothers-Yellow', 'LocationStore-Tattoo', 'App-SocialMedia', 'Mission-J-Purple',
+                  'App-Payment', 'Special-GangOperation-FinalChapter-Yellow', 'Location-Helipad', 'Mission-L-Pink', 'LocationActivity-Golf', 'App-Weather', 'Special-GangOperation-LaPolillaNegra-Yellow', 'LocationStore-FoodPolloDiablo'])
 
 # sitemap and robots, so search engines find every avatar page
 if not ONLY:
     import datetime
     day = datetime.date.today().isoformat()
-    urls = [URL + '/'] + [f"{URL}/{a['id']}" for a in data['avatars']] + [URL + '/wallpaper', URL + '/wallpapers', URL + '/emojis', URL + '/prompts', URL + '/phone', URL + '/call', URL + '/about', URL + '/generator'] + [f"{URL}/contact/{n.replace('contact_', '')}" for n in data['contacts']] + [f"{URL}/wallpapers/{wall_key(n)}" for n in data.get('wallpapers', [])] + [f"{URL}/emojis/{e['id']}" for e in data.get('emojis', [])]
+    urls = [URL + '/'] + [f"{URL}/{a['id']}" for a in data['avatars']] + [URL + '/wallpaper', URL + '/wallpapers', URL + '/emojis', URL + '/icons', URL + '/prompts', URL + '/phone', URL + '/call', URL + '/about', URL + '/generator'] + [f"{URL}/contact/{n.replace('contact_', '')}" for n in data['contacts']] + [f"{URL}/wallpapers/{wall_key(n)}" for n in data.get('wallpapers', [])] + [f"{URL}/emojis/{e['id']}" for e in data.get('emojis', [])]
     xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{u}</loc><lastmod>{day}</lastmod></url>\n' for u in urls) + '</urlset>\n'
     open(os.path.join(SITE, 'sitemap.xml'), 'w', encoding='utf8').write(xml)
     open(os.path.join(SITE, 'robots.txt'), 'w', encoding='utf8').write(f'User-agent: *\nAllow: /\n\nSitemap: {URL}/sitemap.xml\n')

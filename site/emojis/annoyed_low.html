@@ -23,7 +23,7 @@
 <link rel="stylesheet" href="/app.css">
 <style>
 /* the game's emojis: one more wall, small tiles on black. the page shares the main page's styles (app.css) */
-h1 span { color: var(--dim); font-weight: 600; }
+header a.wp2 { color: #fff; background: var(--chip); }
 .wbar { position: sticky; top: 0; z-index: 6; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px var(--gut); background: #000; }
 /* the groups: on phones the row is wider than the screen and scrolls sideways */
 .gs { min-width: 0; overflow-x: auto; scrollbar-width: none; border-radius: 999px; }
@@ -54,9 +54,10 @@ footer { padding-top: 34px; }
 <body>
 <main>
 <header>
-  <h1><a href="/"><img src="/favicon.png" alt="">vicemoji <span>emojis</span></a></h1>
+  <h1><a href="/"><img src="/favicon.png" alt="">vicemoji</a></h1>
+  <nav><a class="gh" href="/emojis" aria-current=page>emojis</a><a class="wp2" href="/icons">icons</a></nav>
 </header>
-<p class="lead">124 emojis from the game's own files. tap one to get it as png or svg, or take them all for your chats.</p>
+<p class="lead">134 emojis from the game's own files. tap one to get it as png or svg, or take them all for your chats.</p>
 <div class="wbar"><div class="gs"><div class="seg" id="groups" role="group" aria-label="which emojis"></div></div><div class="all"><button type="button" id="all-btn" aria-haspopup="true" aria-expanded="false">download all</button><div id="all-menu" class="menu" hidden></div></div></div>
 <div class="wall" id="wall"></div>
 <footer>

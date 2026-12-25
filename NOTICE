@@ -5,7 +5,7 @@ The Apache License 2.0 in LICENSE covers the code in this repository only
 (the site, the generator server and the tools).
 
 It does NOT cover the pictures under site/avatars, site/contacts,
-site/wallpapers and site/emojis, the
+site/wallpapers, site/emojis and site/icons, the
 share image, or the favicon. Those show characters and artwork from
 Grand Theft Auto VI, which belong to Rockstar Games / Take-Two Interactive.
 They are shown here as fan content. This project is not affiliated with or
@@ -15,7 +15,7 @@ Picture sources:
 - upscale.jpg (1000 px avatars): fan upscales posted on X by @SourceVI
   https://x.com/SourceVI/status/2131827980569583641
 - original.png and site/contacts (128 px game textures): extracted from the game files by
-  GTA VI Explorer, https://six.mics.dev/phone-pictures
+  GTA VI Explorer, https://six.mics.dev (the page with the pictures was taken down in December 2026)
 - site/wallpapers/img (the phone's wallpapers, 512 x 1024 game textures phone_home_background_*):
   same source, unchanged
   (site/wallpapers/img/up: the same, upscaled to 1024 x 2048 with tools/build_wallpapers.py)
@@ -23,6 +23,8 @@ Picture sources:
   tools/build_wallpapers.py)
 - site/emojis/img/game (64 px emojis, game textures): from GTA Wiki, https://gta.wiki, unchanged
   (site/emojis/img/up, thumb and svg: the same, upscaled and traced with tools/build_emojis.py)
+- site/icons/game (64 and 128 px map and app icons, game textures): from GTA Wiki, unchanged
+  (site/icons/svg, up and packs: the same, upscaled and traced with tools/build_icons.py)
 - cutouts, flat squares, circles and svg tracings: made with tools/build_gallery.py
 
 If you own any of this material and want it removed, open an issue.

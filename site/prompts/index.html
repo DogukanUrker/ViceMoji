@@ -50,6 +50,7 @@ main { --gut: max(16px, calc((100% - 760px) / 2)); }
 .ex img { flex: 1 1 0; min-width: 0; height: auto; aspect-ratio: 1; object-fit: cover; display: block; border-radius: 14px; background: #111; scroll-snap-align: start; }
 @media (max-width: 560px) { .ex img { flex: 0 0 40%; } }
 .shots .cap { color: var(--dim); font-size: 13px; margin: 8px 0 0; }
+.tip { color: var(--dim); font-size: 13.5px; margin: 0; }
 .note { color: var(--dim); font-size: 13.5px; margin: 34px var(--gut) 0; }
 footer { margin-top: 48px; padding-top: 34px; }
 </style>
@@ -74,13 +75,15 @@ footer { margin-top: 48px; padding-top: 34px; }
   <div class="row"><a class="main" id="style-dl" download>download the style picture</a></div>
   <ol class="how"><li>attach your photo first</li><li>then attach the style picture</li><li>paste this and send</li></ol>
   <p class="prompt" id="pa">Turn the person in the first image into a 3D cartoon avatar in exactly the style of the second image: the same rendering, lighting, proportions and framing. Keep the person recognisable: face shape, skin tone, hairstyle, facial hair, glasses and jewellery. Only the head, no neck or shoulders, turned slightly to one side, with a confident, slightly cocky look. One flat pastel background colour filling the whole square image. No text, no border.</p>
-  <div class="row"><button type="button" class="main" data-copy="pa">copy prompt</button></div>
+  <div class="row"><button type="button" class="main" data-copy="pa">copy prompt</button><a data-open="chatgpt" data-p="pa" href="https://chatgpt.com/" target="_blank" rel="noopener">open ChatGPT</a><a data-open="gemini" data-p="pa" href="https://gemini.google.com/app" target="_blank" rel="noopener">open Gemini</a></div>
+  <p class="tip">the open buttons copy the prompt too. add your photo first, then the style picture, and paste the prompt if it is not there yet.</p>
 </section>
 
 <section class="step">
   <h2>with only your photo<small>quicker: one picture, one prompt.</small></h2>
   <p class="prompt" id="pb">Turn the person in this photo into a 3D cartoon avatar in the style of Apple Memoji, like the contact pictures on the phone in GTA VI: a smooth, rounded 3D head with soft matte skin, big glossy eyes, bold eyebrows and slightly exaggerated features, soft studio lighting. Keep the person recognisable: face shape, skin tone, hairstyle, facial hair, glasses and jewellery. Only the head, no neck or shoulders, turned slightly to one side, with a confident, slightly cocky look. One flat pastel background colour filling the whole square image. No text, no border.</p>
-  <div class="row"><button type="button" class="main" data-copy="pb">copy prompt</button></div>
+  <div class="row"><button type="button" class="main" data-copy="pb">copy prompt</button><a data-open="chatgpt" data-p="pb" href="https://chatgpt.com/" target="_blank" rel="noopener">open ChatGPT</a><a data-open="gemini" data-p="pb" href="https://gemini.google.com/app" target="_blank" rel="noopener">open Gemini</a></div>
+  <p class="tip">the open buttons copy the prompt too. add your photo, and paste the prompt if it is not there yet.</p>
 </section>
 
 
@@ -102,6 +105,11 @@ const copyText = async (text) => {
 };
 function flash(b, text) { const old = b.dataset.label || b.textContent; b.dataset.label = old; b.textContent = text; clearTimeout(b._t); b._t = setTimeout(() => (b.textContent = b.dataset.label), 1400); }
 for (const b of document.querySelectorAll('[data-copy]')) b.onclick = async () => { await copyText($(b.dataset.copy).textContent.trim()); flash(b, 'copied'); };
+// a link can only carry text, never a picture. chatgpt fills its box from ?q=, gemini takes nothing, so the prompt is always copied as well
+for (const a of document.querySelectorAll('[data-open]')) {
+  const text = $(a.dataset.p).textContent.trim(); if (a.dataset.open === 'chatgpt') a.href = 'https://chatgpt.com/?q=' + encodeURIComponent(text);
+  a.addEventListener('click', () => { copyText(text); flash(a, 'prompt copied'); });
+}
 for (const f of EXAMPLES) { const i = el('img'); i.src = '/prompts/ex/' + f; i.alt = 'an avatar made with these prompts'; i.width = i.height = 800; $('ex').append(i); }
 // the style picture: one of the 16 avatars, the square file. a link can pick one: /prompts?a=lucia
 fetch('/data.json').then((r) => r.json()).then((D) => {

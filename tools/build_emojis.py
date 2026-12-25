@@ -16,7 +16,8 @@ from PIL import Image
 from scipy import ndimage
 IMG = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'site', 'emojis', 'img')
 S, P = 64, 8; W = S + 2 * P
-names = sorted(os.path.basename(f)[:-4] for f in glob.glob(os.path.join(IMG, 'game', '*.png')))
+# the ids after the folder limit a run to those emojis (all three steps need the same list)
+names = sys.argv[3:] or sorted(os.path.basename(f)[:-4] for f in glob.glob(os.path.join(IMG, 'game', '*.png')))
 
 def cell(n):
     a = np.zeros((W, W, 4), np.uint8); a[P:-P, P:-P] = np.array(Image.open(os.path.join(IMG, 'game', n + '.png')).convert('RGBA'))
@@ -36,6 +37,13 @@ def sheet(f): return Image.open(f).convert('RGB')
 def cut(kind, C, w, n, out):
     s, k = divmod(names.index(n), C * C); b = (k % C * w, k // C * w, k % C * w + w, k // C * w + w)
     return tuple(sheet(os.path.join(out, f'{kind}_{key}{s:02d}_x4.png')).crop(b) for key in ('rgb', 'al'))
+
+def edge(s, m):
+    # emojis with one dark line all around (moods, buckme): the lowest shape has the inside's colour and would shine through around
+    # that line as a hair line, so it gets an edge in the line's colour
+    solid = m[..., 3] > 0; ring = solid & ~ndimage.binary_erosion(ndimage.binary_erosion(solid, iterations=2), iterations=3); c = m[ring][:, :3]
+    if (c.max(1) < 80).mean() < .8: return s
+    return s.replace('<path ', '<path stroke="#%02x%02x%02x" stroke-width="2" ' % tuple(int(v) for v in np.median(c, 0)), 1)
 
 def main(step, out):
     os.makedirs(out, exist_ok=True)
@@ -60,7 +68,8 @@ def main(step, out):
         v = im.resize((512, 512), Image.LANCZOS); m = np.array(v); m[..., 3] = np.where(m[..., 3] > 127, 255, 0); tmp = os.path.join(out, 'v.png'); Image.fromarray(m).save(tmp)
         f = os.path.join(IMG, 'svg', n + '.svg')
         vtracer.convert_file(tmp, f, vtracer.Config(hierarchical='stacked', mode='spline', filter_speckle=6, color_precision=7, layer_difference=10, corner_threshold=70, length_threshold=4, splice_threshold=45, path_precision=1))
-        s = open(f, encoding='utf8').read().replace('width="512" height="512"', 'viewBox="0 0 512 512"', 1); open(f, 'w', encoding='utf8').write(s)
+        s = open(f, encoding='utf8').read().replace('width="512" height="512"', 'viewBox="0 0 512 512"', 1)
+        open(f, 'w', encoding='utf8').write(edge(s, m))
     print(len(names), 'emojis done')
 
 main(sys.argv[1], sys.argv[2])
